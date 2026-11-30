@@ -71,9 +71,9 @@ export interface CreateCsvRequest {
     region?: string;
     /** Filter by model provider */
     provider?: string;
-    /** Maximum number of results to return */
+    /** Maximum number of rows to export. */
     limit?: number;
-    /** Number of results to skip for pagination */
+    /** Number of rows to skip. */
     offset?: number;
     /**
      * Sort results by specified field. Prefix with `+` for ascending order, `-` or no prefix for descending.
