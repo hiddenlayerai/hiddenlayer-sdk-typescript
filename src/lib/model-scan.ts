@@ -12,6 +12,7 @@ import type { newPipeline } from "@azure/storage-blob";
 import type { downloadFile, listFiles } from "@huggingface/hub";
 import * as fs from "fs";
 import { minimatch } from "minimatch";
+import * as os from "os";
 import * as path from "path";
 import type * as HiddenLayerApi from "../api/index.js";
 import type { HiddenLayerClient } from "../Client.js";
@@ -108,6 +109,12 @@ export interface ScanHuggingFaceModelOptions {
     allowFilePatterns?: string[];
     ignoreFilePatterns?: string[];
     forceDownload?: boolean;
+    /**
+     * The Hugging Face token sent when listing and downloading the repository's files. `true` uses the token configured
+     * on this machine, found where `huggingface_hub` looks: `HF_TOKEN`, then `HUGGING_FACE_HUB_TOKEN`, then the file
+     * `hf auth login` saves, at `HF_TOKEN_PATH` or else `$HF_HOME/token`; the scan rejects before downloading anything
+     * when none is set. `false`, an empty string or no value sends no token.
+     */
     hfToken?: string | boolean;
     waitForResults?: boolean;
     requestSource?: HiddenLayerApi.ScanJobRequestSource;
@@ -374,14 +381,14 @@ export class ModelScanner {
             requestSource = "API Upload",
         } = options;
 
-        // Before the temp dir, so a missing @huggingface/hub leaves nothing behind.
+        // Before the temp dir, so a missing token or @huggingface/hub leaves nothing behind.
+        const accessToken = await resolveHfToken(hfToken);
         const hub = await importPeer("@huggingface/hub", () => import("@huggingface/hub"));
         const isTempDir = !localDir;
         const finalLocalDir = localDir ?? PathValidator.createSafeTempDir(repoId);
         const finalIgnorePatterns = ignoreFilePatterns
             ? [...EXCLUDE_FILE_TYPES, ...ignoreFilePatterns]
             : EXCLUDE_FILE_TYPES;
-        const accessToken = typeof hfToken === "string" && hfToken ? hfToken : undefined;
         await fs.promises.mkdir(finalLocalDir, { recursive: true });
 
         try {
@@ -501,6 +508,57 @@ export class ModelScanner {
 
 function errorMessage(error: unknown): string {
     return error instanceof Error ? error.message : String(error);
+}
+
+/** `true` resolves the way `huggingface_hub.get_token()` does, since `@huggingface/hub` reads no configured token. */
+async function resolveHfToken(hfToken: string | boolean | undefined): Promise<string | undefined> {
+    if (hfToken !== true) {
+        return typeof hfToken === "string" && hfToken ? hfToken : undefined;
+    }
+    const envToken = cleanHfToken(process.env.HF_TOKEN) ?? cleanHfToken(process.env.HUGGING_FACE_HUB_TOKEN);
+    if (envToken) {
+        return envToken;
+    }
+    const tokenPath = hfTokenPath();
+    const savedToken = await readSavedHfToken(tokenPath);
+    if (savedToken) {
+        return savedToken;
+    }
+    throw new Error(
+        `hfToken is true, but no Hugging Face token is configured: HF_TOKEN and HUGGING_FACE_HUB_TOKEN are unset or empty, ` +
+            `and ${tokenPath} is missing or empty. Set HF_TOKEN, run \`hf auth login\`, or pass the token as hfToken.`,
+    );
+}
+
+function cleanHfToken(token: string | undefined): string | undefined {
+    return token?.replace(/[\r\n]/g, "").trim() || undefined;
+}
+
+function hfTokenPath(): string {
+    if (process.env.HF_TOKEN_PATH) {
+        return expandHomeDir(process.env.HF_TOKEN_PATH);
+    }
+    const cacheHome = process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache");
+    return path.join(expandHomeDir(process.env.HF_HOME || path.join(cacheHome, "huggingface")), "token");
+}
+
+/** Expands a leading `~`, as Python's `os.path.expanduser` does for `huggingface_hub`'s paths. */
+function expandHomeDir(filePath: string): string {
+    if (filePath === "~" || filePath.startsWith("~/") || filePath.startsWith(`~${path.sep}`)) {
+        return path.join(os.homedir(), filePath.slice(1));
+    }
+    return filePath;
+}
+
+async function readSavedHfToken(tokenPath: string): Promise<string | undefined> {
+    try {
+        return cleanHfToken(await fs.promises.readFile(tokenPath, "utf8"));
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+            return undefined;
+        }
+        throw new Error(`Couldn't read the Hugging Face token file ${tokenPath}: ${errorMessage(error)}`);
+    }
 }
 
 /** Names the model in a failed download's error, leaving the scan's own errors, such as API errors, untouched. */
