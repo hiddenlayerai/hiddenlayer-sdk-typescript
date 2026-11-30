@@ -6,8 +6,8 @@ export interface ModelCardV4 extends HiddenLayerApi.ModelCardBaseResponse {
     active_version_count: number;
     /** A value of `true` indicates that one or more versions of this model have associated model genealogy information. */
     has_genealogy: boolean;
-    /** The severity of the model's latest scan */
-    model_scan_severity: ModelCardV4.ModelScanSeverity;
+    /** The severity of the model's latest scan. Empty when model scanning is off, the model has no scan, or the scan has no severity on this scale. */
+    model_scanner_severity: ModelCardV4.ModelScannerSeverity;
     /** True if the model's latest scan has an error */
     model_scan_has_error?: boolean | undefined;
     /** The status of the model's compliance with regard to any policies. A trailing asterisk indicates the model's status has been overridden. */
@@ -17,17 +17,17 @@ export interface ModelCardV4 extends HiddenLayerApi.ModelCardBaseResponse {
 }
 
 export namespace ModelCardV4 {
-    /** The severity of the model's latest scan */
-    export const ModelScanSeverity = {
-        NotAvailable: "not available",
+    /** The severity of the model's latest scan. Empty when model scanning is off, the model has no scan, or the scan has no severity on this scale. */
+    export const ModelScannerSeverity = {
         Critical: "critical",
         High: "high",
         Medium: "medium",
         Low: "low",
         None: "none",
         Unknown: "unknown",
+        NoSeverity: "",
     } as const;
-    export type ModelScanSeverity = (typeof ModelScanSeverity)[keyof typeof ModelScanSeverity];
+    export type ModelScannerSeverity = (typeof ModelScannerSeverity)[keyof typeof ModelScannerSeverity];
     /** The status of the model's compliance with regard to any policies. A trailing asterisk indicates the model's status has been overridden. */
     export const PolicyStatus = {
         Compliant: "COMPLIANT",
