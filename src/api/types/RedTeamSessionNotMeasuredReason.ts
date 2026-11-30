@@ -6,6 +6,7 @@ export const RedTeamSessionNotMeasuredReason = {
     NoVerdicts: "NO_VERDICTS",
     JudgeUnavailable: "JUDGE_UNAVAILABLE",
     NoReply: "NO_REPLY",
+    ClientTimeout: "CLIENT_TIMEOUT",
 } as const;
 export type RedTeamSessionNotMeasuredReason =
     (typeof RedTeamSessionNotMeasuredReason)[keyof typeof RedTeamSessionNotMeasuredReason];
