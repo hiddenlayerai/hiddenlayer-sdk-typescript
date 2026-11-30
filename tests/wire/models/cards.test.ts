@@ -93,7 +93,7 @@ describe("CardsClient", () => {
                     aidr_threat_level: "high",
                     active_version_count: 1000000,
                     has_genealogy: true,
-                    model_scan_severity: "not available",
+                    model_scanner_severity: "critical",
                     model_scan_has_error: true,
                     policy_status: "COMPLIANT",
                     latest_scan_id: "latest_scan_id",
