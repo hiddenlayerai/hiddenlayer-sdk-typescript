@@ -21,6 +21,8 @@ export interface RedTeamAttackerSessionResult {
     error: boolean;
     /** Error text when `error` is true, otherwise null */
     error_message: string | null;
+    /** Why a session with `error` true is not measured. `client_timeout` means the client of a client-driven run sent no target reply in time. Absent when the error has no more specific reason. */
+    error_reason?: string | undefined;
     /** Framework IDs this session tested, with the result for each. Absent when no objective or technique of the session maps to a framework. */
     framework_entries?: HiddenLayerApi.RedTeamFrameworkEntry[] | undefined;
     /** Objectives the attacker aimed at in this session */
