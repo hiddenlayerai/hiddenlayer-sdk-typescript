@@ -1,6 +1,39 @@
 # Changelog
 
 
+## 4.3.0
+
+### Minor Changes
+
+- [#389](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/389) [`30226eb`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/30226eb2db52449ef02d019c9bcca35bfd9a4256) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - added: client.compliance.projects.list query parameter detection_count_start_at
+
+- [#393](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/393) [`a8abe26`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/a8abe264a15b9ca3652bbbc01a2c881c42ded578) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - added: enum type RedTeamSessionNotMeasuredReason member CLIENT_TIMEOUT (beta)
+
+### Patch Changes
+
+- [#386](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/386) [`7801707`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/7801707eb3f91149e94d8858a429aa04c50c4f23) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#387](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/387) [`66f5371`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/66f5371dbf1a0b1db977cf3932dfc0a3137580d5) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#388](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/388) [`a13a450`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/a13a4504e37e3ba18216184dce53c9764a7a40cb) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#390](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/390) [`b8b6b1f`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/b8b6b1f4963b8590079a99ddf283c4768c4e0f95) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generator updates
+  
+  - generator: fernapi/fern-typescript-sdk 3.109.1 → 3.109.3
+
+- [#392](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/392) [`d6b345c`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/d6b345c5e4fbfa6bd1b9667e64760a1d82946642) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#395](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/395) [`531b1a5`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/531b1a541bbe7fe669d16dd81a65f4ae6768446b) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#394](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/394) [`1dbe1a3`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/1dbe1a36c916775b00f82bea292e75a249c25f3f) Thanks [@hl-dbohling](https://github.com/hl-dbohling)! - `scanHuggingFaceModel` sends the Hugging Face token configured on the machine when `hfToken` is `true`
+  
+  - fixed: `hfToken: true` now sends the token configured on the machine: `HF_TOKEN`, then `HUGGING_FACE_HUB_TOKEN`, then the file `hf auth login` saves (`HF_TOKEN_PATH`, else `$HF_HOME/token`), as `hf_token=True` does in the Python SDK. It used to send no token, so a private or gated repository failed as an anonymous request. A string token, `false` and no value behave as before.
+  - fixed: with `hfToken: true` and no token configured, the scan now rejects before downloading anything, with an error naming where it looked, instead of scanning anonymously. Leave `hfToken` out to scan a public repository without a token.
+
 ## 4.2.0
 
 ### Minor Changes

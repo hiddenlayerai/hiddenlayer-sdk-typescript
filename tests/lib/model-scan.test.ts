@@ -1,5 +1,6 @@
 import type { S3Client } from "@aws-sdk/client-s3";
 import type { BlobServiceClient } from "@azure/storage-blob";
+import { downloadFile, listFiles } from "@huggingface/hub";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
@@ -398,6 +399,183 @@ describe("ModelScanner", () => {
                 expect.objectContaining({ model_name: "test/model", origin: "Hugging Face" }),
             );
             expect(mockFileAdd).toHaveBeenCalledWith(expect.objectContaining({ "file-name": "model.bin" }));
+        });
+    });
+
+    describe("scanHuggingFaceModel hfToken", () => {
+        const envToken = "hf_FromEnvironmentVariable";
+        const savedToken = "hf_SavedByHfAuthLogin";
+        let hfHome: string;
+
+        beforeEach(() => {
+            mockedFs.statSync.mockReturnValue({ size: 1000, isDirectory: () => false });
+            mockedFs.open.mockResolvedValue(emptyFileHandle());
+            mockedFs.mkdir.mockResolvedValue(undefined);
+            mockedFs.writeFile.mockResolvedValue(undefined);
+            mockedFs.readdirSync.mockImplementation((dir: string) =>
+                path.basename(dir) === "models" ? [dirent("model.bin")] : [dirent("models", true)],
+            );
+            mockStart.mockResolvedValue({ scan_id: "scan-123" });
+            mockFileAdd.mockResolvedValue({ upload_id: "upload-123", parts: [] });
+            mockRetrieveSummary.mockResolvedValue(partialSummary({ status: "done" }));
+
+            hfHome = fs.mkdtempSync(path.join(os.tmpdir(), "hf-home-"));
+            vi.stubEnv("HF_TOKEN", undefined);
+            vi.stubEnv("HUGGING_FACE_HUB_TOKEN", undefined);
+            vi.stubEnv("HF_TOKEN_PATH", undefined);
+            vi.stubEnv("XDG_CACHE_HOME", undefined);
+            vi.stubEnv("HF_HOME", hfHome);
+        });
+
+        afterEach(() => {
+            vi.unstubAllEnvs();
+            fs.rmSync(hfHome, { recursive: true, force: true });
+        });
+
+        function saveToken(contents: string, tokenPath = path.join(hfHome, "token")): void {
+            fs.mkdirSync(path.dirname(tokenPath), { recursive: true });
+            fs.writeFileSync(tokenPath, contents);
+        }
+
+        function scanPrivateRepo(hfToken: string | boolean | undefined): Promise<unknown> {
+            return scanner.scanHuggingFaceModel({ repoId: "acme/private-model", hfToken, waitForResults: false });
+        }
+
+        /** The `accessToken` of each Hugging Face request: the file listing, then each download. */
+        function sentTokens(): (string | undefined)[] {
+            const requests = [...vi.mocked(listFiles).mock.calls, ...vi.mocked(downloadFile).mock.calls];
+            return requests.map(([params]) => params.accessToken);
+        }
+
+        it("sends HF_TOKEN on every list and download request when hfToken is true", async () => {
+            vi.stubEnv("HF_TOKEN", envToken);
+            saveToken(savedToken);
+
+            await scanPrivateRepo(true);
+
+            expect(sentTokens()).toEqual([envToken, envToken]);
+        });
+
+        it("falls back to the legacy HUGGING_FACE_HUB_TOKEN when HF_TOKEN is unset", async () => {
+            vi.stubEnv("HUGGING_FACE_HUB_TOKEN", envToken);
+            saveToken(savedToken);
+
+            await scanPrivateRepo(true);
+
+            expect(sentTokens()).toEqual([envToken, envToken]);
+        });
+
+        it.each([
+            { location: "$HF_HOME/token", setUp: () => saveToken(`${savedToken}\n`) },
+            {
+                location: "HF_TOKEN_PATH",
+                setUp: () => {
+                    const tokenPath = path.join(hfHome, "elsewhere", "hf-token");
+                    vi.stubEnv("HF_TOKEN_PATH", tokenPath);
+                    saveToken("hf_IgnoredForHfTokenPath");
+                    saveToken(`${savedToken}\n`, tokenPath);
+                },
+            },
+            {
+                location: "$XDG_CACHE_HOME/huggingface/token",
+                setUp: () => {
+                    vi.stubEnv("HF_HOME", undefined);
+                    vi.stubEnv("XDG_CACHE_HOME", hfHome);
+                    saveToken(`${savedToken}\n`, path.join(hfHome, "huggingface", "token"));
+                },
+            },
+            {
+                location: "$HF_HOME/token when HF_HOME starts with ~/",
+                setUp: () => {
+                    vi.stubEnv("HOME", hfHome);
+                    vi.stubEnv("USERPROFILE", hfHome);
+                    vi.stubEnv("HF_HOME", "~/hf");
+                    saveToken(`${savedToken}\n`, path.join(hfHome, "hf", "token"));
+                },
+            },
+            {
+                location: "$HF_HOME/token when HF_HOME uses $VAR",
+                setUp: () => {
+                    vi.stubEnv("HF_TEST_ROOT", hfHome);
+                    vi.stubEnv("HF_HOME", "$HF_TEST_ROOT/hf");
+                    saveToken(`${savedToken}\n`, path.join(hfHome, "hf", "token"));
+                },
+            },
+            {
+                location: "HF_TOKEN_PATH when it uses ${VAR}",
+                setUp: () => {
+                    vi.stubEnv("HF_TEST_ROOT", hfHome);
+                    vi.stubEnv("HF_TOKEN_PATH", "${HF_TEST_ROOT}/elsewhere/hf-token");
+                    saveToken(`${savedToken}\n`, path.join(hfHome, "elsewhere", "hf-token"));
+                },
+            },
+            {
+                location: "$HF_HOME/token when HF_HOME names an unset $VAR, which stays as written",
+                setUp: () => {
+                    vi.stubEnv("HF_TEST_UNSET", undefined);
+                    vi.stubEnv("HF_HOME", path.join(hfHome, "$HF_TEST_UNSET"));
+                    saveToken(`${savedToken}\n`, path.join(hfHome, "$HF_TEST_UNSET", "token"));
+                },
+            },
+            {
+                location: "$HF_HOME/token when HF_TOKEN is blank, skipping HUGGING_FACE_HUB_TOKEN",
+                setUp: () => {
+                    vi.stubEnv("HF_TOKEN", "  ");
+                    vi.stubEnv("HUGGING_FACE_HUB_TOKEN", envToken);
+                    saveToken(`${savedToken}\n`);
+                },
+            },
+        ])("sends the token saved at $location when hfToken is true", async ({ setUp }) => {
+            setUp();
+
+            await scanPrivateRepo(true);
+
+            expect(sentTokens()).toEqual([savedToken, savedToken]);
+        });
+
+        it("rejects before creating a temp folder or downloading when hfToken is true and no token is configured", async () => {
+            saveToken(" \n");
+
+            const scan = scanPrivateRepo(true);
+
+            await expect(scan).rejects.toThrow(/HF_TOKEN and HUGGING_FACE_HUB_TOKEN are unset or empty/);
+            await expect(scan).rejects.toThrow(`${path.join(hfHome, "token")} is missing or empty`);
+            expect(mockedFs.mkdir).not.toHaveBeenCalled();
+            expect(listFiles).not.toHaveBeenCalled();
+            expect(downloadFile).not.toHaveBeenCalled();
+            expect(mockStart).not.toHaveBeenCalled();
+        });
+
+        it("names the token file, keeping the original error as the cause, when it can't be read", async () => {
+            vi.stubEnv("HF_TOKEN_PATH", hfHome);
+
+            const scan = scanPrivateRepo(true);
+
+            await expect(scan).rejects.toThrow(`Couldn't read the Hugging Face token file ${hfHome}: EISDIR`);
+            await expect(scan).rejects.toMatchObject({ cause: { code: "EISDIR" } });
+            expect(listFiles).not.toHaveBeenCalled();
+        });
+
+        it("sends a string hfToken as given, even with a token configured", async () => {
+            vi.stubEnv("HF_TOKEN", envToken);
+            saveToken(savedToken);
+
+            await scanPrivateRepo("hf_PassedByTheCaller");
+
+            expect(sentTokens()).toEqual(["hf_PassedByTheCaller", "hf_PassedByTheCaller"]);
+        });
+
+        it.each([
+            { label: "omitted", hfToken: undefined },
+            { label: "false", hfToken: false },
+            { label: "an empty string", hfToken: "" },
+        ])("sends no token when hfToken is $label, even with a token configured", async ({ hfToken }) => {
+            vi.stubEnv("HF_TOKEN", envToken);
+            saveToken(savedToken);
+
+            await scanPrivateRepo(hfToken);
+
+            expect(sentTokens()).toEqual([undefined, undefined]);
         });
     });
 
