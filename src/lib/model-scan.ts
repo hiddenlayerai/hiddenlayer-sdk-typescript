@@ -112,8 +112,9 @@ export interface ScanHuggingFaceModelOptions {
     /**
      * The Hugging Face token sent when listing and downloading the repository's files. `true` uses the token configured
      * on this machine, found where `huggingface_hub` looks: `HF_TOKEN`, then `HUGGING_FACE_HUB_TOKEN`, then the file
-     * `hf auth login` saves, at `HF_TOKEN_PATH` or else `$HF_HOME/token`; the scan rejects before downloading anything
-     * when none is set. `false`, an empty string or no value sends no token.
+     * `hf auth login` saves, at `HF_TOKEN_PATH` or else `$HF_HOME/token`, expanding `~`, `$VAR` and `${VAR}` but not
+     * Windows' `%VAR%`; the scan rejects before downloading anything when none is set. `false`, an empty string or no
+     * value sends no token. Unlike the Python SDK, no value does not use the configured token.
      */
     hfToken?: string | boolean;
     waitForResults?: boolean;
@@ -515,7 +516,7 @@ async function resolveHfToken(hfToken: string | boolean | undefined): Promise<st
     if (hfToken !== true) {
         return typeof hfToken === "string" && hfToken ? hfToken : undefined;
     }
-    const envToken = cleanHfToken(process.env.HF_TOKEN) ?? cleanHfToken(process.env.HUGGING_FACE_HUB_TOKEN);
+    const envToken = cleanHfToken(process.env.HF_TOKEN || process.env.HUGGING_FACE_HUB_TOKEN);
     if (envToken) {
         return envToken;
     }
@@ -536,18 +537,21 @@ function cleanHfToken(token: string | undefined): string | undefined {
 
 function hfTokenPath(): string {
     if (process.env.HF_TOKEN_PATH) {
-        return expandHomeDir(process.env.HF_TOKEN_PATH);
+        return expandPath(process.env.HF_TOKEN_PATH);
     }
     const cacheHome = process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache");
-    return path.join(expandHomeDir(process.env.HF_HOME || path.join(cacheHome, "huggingface")), "token");
+    return path.join(expandPath(process.env.HF_HOME || path.join(cacheHome, "huggingface")), "token");
 }
 
-/** Expands a leading `~`, as Python's `os.path.expanduser` does for `huggingface_hub`'s paths. */
-function expandHomeDir(filePath: string): string {
-    if (filePath === "~" || filePath.startsWith("~/") || filePath.startsWith(`~${path.sep}`)) {
-        return path.join(os.homedir(), filePath.slice(1));
-    }
-    return filePath;
+/** Expands a leading `~`, then `$VAR` and `${VAR}`, as `huggingface_hub` does with `expanduser` and `expandvars`. */
+function expandPath(filePath: string): string {
+    const isHomeRelative = filePath === "~" || filePath.startsWith("~/") || filePath.startsWith(`~${path.sep}`);
+    const withHome = isHomeRelative ? path.join(os.homedir(), filePath.slice(1)) : filePath;
+    return withHome.replace(
+        /\$(\w+)|\$\{([^}]*)\}/g,
+        (reference: string, name: string | undefined, bracedName: string | undefined) =>
+            process.env[name ?? bracedName ?? ""] ?? reference,
+    );
 }
 
 async function readSavedHfToken(tokenPath: string): Promise<string | undefined> {
@@ -557,7 +561,9 @@ async function readSavedHfToken(tokenPath: string): Promise<string | undefined> 
         if ((error as NodeJS.ErrnoException).code === "ENOENT") {
             return undefined;
         }
-        throw new Error(`Couldn't read the Hugging Face token file ${tokenPath}: ${errorMessage(error)}`);
+        const readError = new Error(`Couldn't read the Hugging Face token file ${tokenPath}: ${errorMessage(error)}`);
+        // Object.assign, since the ES6 lib this package compiles against doesn't type Error's `cause` option.
+        throw Object.assign(readError, { cause: error });
     }
 }
 

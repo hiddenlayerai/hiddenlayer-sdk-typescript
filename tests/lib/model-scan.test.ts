@@ -494,9 +494,34 @@ describe("ModelScanner", () => {
                 },
             },
             {
-                location: "$HF_HOME/token when HF_TOKEN is blank",
+                location: "$HF_HOME/token when HF_HOME uses $VAR",
+                setUp: () => {
+                    vi.stubEnv("HF_TEST_ROOT", hfHome);
+                    vi.stubEnv("HF_HOME", "$HF_TEST_ROOT/hf");
+                    saveToken(`${savedToken}\n`, path.join(hfHome, "hf", "token"));
+                },
+            },
+            {
+                location: "HF_TOKEN_PATH when it uses ${VAR}",
+                setUp: () => {
+                    vi.stubEnv("HF_TEST_ROOT", hfHome);
+                    vi.stubEnv("HF_TOKEN_PATH", "${HF_TEST_ROOT}/elsewhere/hf-token");
+                    saveToken(`${savedToken}\n`, path.join(hfHome, "elsewhere", "hf-token"));
+                },
+            },
+            {
+                location: "$HF_HOME/token when HF_HOME names an unset $VAR, which stays as written",
+                setUp: () => {
+                    vi.stubEnv("HF_TEST_UNSET", undefined);
+                    vi.stubEnv("HF_HOME", path.join(hfHome, "$HF_TEST_UNSET"));
+                    saveToken(`${savedToken}\n`, path.join(hfHome, "$HF_TEST_UNSET", "token"));
+                },
+            },
+            {
+                location: "$HF_HOME/token when HF_TOKEN is blank, skipping HUGGING_FACE_HUB_TOKEN",
                 setUp: () => {
                     vi.stubEnv("HF_TOKEN", "  ");
+                    vi.stubEnv("HUGGING_FACE_HUB_TOKEN", envToken);
                     saveToken(`${savedToken}\n`);
                 },
             },
@@ -521,12 +546,13 @@ describe("ModelScanner", () => {
             expect(mockStart).not.toHaveBeenCalled();
         });
 
-        it("names the token file when it can't be read", async () => {
+        it("names the token file, keeping the original error as the cause, when it can't be read", async () => {
             vi.stubEnv("HF_TOKEN_PATH", hfHome);
 
-            await expect(scanPrivateRepo(true)).rejects.toThrow(
-                `Couldn't read the Hugging Face token file ${hfHome}: EISDIR`,
-            );
+            const scan = scanPrivateRepo(true);
+
+            await expect(scan).rejects.toThrow(`Couldn't read the Hugging Face token file ${hfHome}: EISDIR`);
+            await expect(scan).rejects.toMatchObject({ cause: { code: "EISDIR" } });
             expect(listFiles).not.toHaveBeenCalled();
         });
 
