@@ -8,27 +8,27 @@ export interface ScanDetectionV3 {
     /** unique identifier for the rule that sourced the detection */
     rule_id: string;
     /** Legacy risk classification. Use threat_type instead. */
-    risk: ScanDetectionV3.Risk;
+    risk?: ScanDetectionV3.Risk | undefined;
     /** Vulnerability category for the detection */
     category: string;
     /** detection description */
     description: string;
     /** detection likelihood */
-    likelihood: string;
+    likelihood?: string | undefined;
     /** detection impact */
-    impact: string;
+    impact?: string | undefined;
     severity: HiddenLayerApi.ScanDetectionSeverity;
     threat_type?: HiddenLayerApi.ScanThreatType | undefined;
     rule_details?: ScanDetectionV3.RuleDetails.Item[] | undefined;
     mitre_atlas: ScanDetectionV3.MitreAtlas.Item[];
     /** Legacy OWASP identifiers. Use owasp_issues for identifiers and reference links. */
-    owasp: string[];
+    owasp?: string[] | undefined;
     owasp_issues?: HiddenLayerApi.ScanOwaspIssues | undefined;
     evidence?: HiddenLayerApi.ScanFindingEvidence | undefined;
-    cve: string[];
-    cwe: string;
+    cve?: string[] | undefined;
+    cwe?: string | undefined;
     /** CWE URL for the detection */
-    cwe_href: string;
+    cwe_href?: string | undefined;
     /** Hiddenlayer Technical Blog URLs for the detection */
     technical_blog_hrefs?: string[] | undefined;
     /** Hiddenlayer Technical Blog URL for the detection */

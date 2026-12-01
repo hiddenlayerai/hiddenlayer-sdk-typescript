@@ -44,7 +44,6 @@ describe("ResultsClient", () => {
                         {
                             detection_id: "00000000-0000-0000-0000-000000000000",
                             rule_id: "PICKLE_0055_202408",
-                            risk: "MALICIOUS",
                             category: "Arbitrary Code Execution",
                             description:
                                 "Found lambda embedded in keras model allowing custom layers that support  arbitrary expression execution",
@@ -52,10 +51,6 @@ describe("ResultsClient", () => {
                             impact: "critical",
                             severity: "critical",
                             mitre_atlas: [{ technique: "AML.T0003.45", tactic: "AML.TA0001" }],
-                            owasp: ["owasp"],
-                            cve: ["cve"],
-                            cwe: "cwe",
-                            cwe_href: "cwe_href",
                         },
                     ],
                     advisories: [
@@ -189,7 +184,7 @@ describe("ResultsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = "string";
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

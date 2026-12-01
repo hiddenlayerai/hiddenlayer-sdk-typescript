@@ -12710,7 +12710,7 @@ const response = page.response;
 </dl>
 </details>
 
-<details><summary><code>client.scans.results.<a href="/src/api/resources/scans/resources/results/client/Client.ts">sarif</a>({ ...params }) -> string</code></summary>
+<details><summary><code>client.scans.results.<a href="/src/api/resources/scans/resources/results/client/Client.ts">sarif</a>({ ...params }) -> Record&lt;string, unknown&gt;</code></summary>
 <dl>
 <dd>
 
