@@ -9,8 +9,8 @@ export interface ScanFileResultV3 {
     file_location: string;
     /** time the scan started */
     start_time: string;
-    /** time the scan ended */
-    end_time: string;
+    /** time the scan ended, absent while the file's scan has no end time, such as while it is pending or running */
+    end_time?: string | undefined;
     details: HiddenLayerApi.FileDetailsV3;
     /** status of the scan */
     status: ScanFileResultV3.Status;

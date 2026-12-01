@@ -164,14 +164,14 @@ export class ResultsClient {
     public sarif(
         request: HiddenLayerApi.scans.SarifResultsRequest,
         requestOptions?: ResultsClient.RequestOptions,
-    ): core.HttpResponsePromise<string> {
+    ): core.HttpResponsePromise<Record<string, unknown>> {
         return core.HttpResponsePromise.fromPromise(this.__sarif(request, requestOptions));
     }
 
     private async __sarif(
         request: HiddenLayerApi.scans.SarifResultsRequest,
         requestOptions?: ResultsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<string>> {
+    ): Promise<core.WithRawResponse<Record<string, unknown>>> {
         const { scan_id: scanId, include_threat_types: includeThreatTypes } = request;
         const _queryParams: Record<string, unknown> = {
             include_threat_types: includeThreatTypes,
@@ -203,7 +203,7 @@ export class ResultsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as string, rawResponse: _response.rawResponse };
+            return { data: _response.body as Record<string, unknown>, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
