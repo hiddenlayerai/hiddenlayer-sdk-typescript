@@ -87,9 +87,9 @@ type Credentials =
 
 /** Credentials as the generated client's `auth` option takes them, in an object. */
 type AuthCredentials = {
-    token?: core.Supplier<string>;
-    clientId?: core.Supplier<string>;
-    clientSecret?: core.Supplier<string>;
+    token?: core.Supplier<string> | undefined;
+    clientId?: core.Supplier<string> | undefined;
+    clientSecret?: core.Supplier<string> | undefined;
 };
 
 /** The credentials in an `auth` object, or undefined when `auth` is `false`, a function or an `AuthProvider`. */
