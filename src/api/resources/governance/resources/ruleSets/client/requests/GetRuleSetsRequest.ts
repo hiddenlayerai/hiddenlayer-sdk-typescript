@@ -10,5 +10,5 @@ export interface GetRuleSetsRequest {
     /** Unique identifier for the rule set to retrieve */
     rule_set_id: string;
     /** When `true`, the returned rule set's `rules` includes disabled rules alongside enabled ones. Defaults to `false`, which returns only enabled rules. */
-    include_disabled?: boolean;
+    include_disabled?: boolean | undefined;
 }

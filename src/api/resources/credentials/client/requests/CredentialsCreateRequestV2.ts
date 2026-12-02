@@ -13,7 +13,7 @@ export interface CredentialsCreateRequestV2 {
      * In accordance with standard industry best practices, it is not recommended to set an expiration date-time
      * more than 365 days in the future.
      */
-    expires_at?: string;
+    expires_at?: string | undefined;
     /** Specifies permissions granted to the credential. If this property is omitted, then the credential will effectively have administrator permissions. */
-    permissions?: string[];
+    permissions?: string[] | undefined;
 }

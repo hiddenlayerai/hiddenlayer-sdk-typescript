@@ -12,5 +12,5 @@ export interface GetV1AssetsRequest {
     /** The ID of the AI asset */
     asset_id: string;
     /** Sub-resources to include in the response */
-    embed?: HiddenLayerApi.Embed | HiddenLayerApi.Embed[];
+    embed?: HiddenLayerApi.Embed | HiddenLayerApi.Embed[] | undefined;
 }

@@ -117,11 +117,11 @@ import type * as HiddenLayerApi from "../../../../index.js";
  */
 export interface EvaluateRequestRuntimeRequest {
     /** The ID or alias for the Project to govern the request processing. */
-    "HL-Project-Id"?: string;
+    "HL-Project-Id"?: string | undefined;
     /**
      * An externally-defined session identifier to group interactions in separate requests into a
      * single session. The identifier should be unique across the all sessions.
      */
-    "HL-Runtime-Session-Id"?: string;
+    "HL-Runtime-Session-Id"?: string | undefined;
     body: HiddenLayerApi.ProviderPayload;
 }

@@ -10,5 +10,5 @@ export interface GraphAssetsRequest {
     /** The ID of the root AI asset */
     asset_id: string;
     /** The depth of the graph to return */
-    depth?: number;
+    depth?: number | undefined;
 }

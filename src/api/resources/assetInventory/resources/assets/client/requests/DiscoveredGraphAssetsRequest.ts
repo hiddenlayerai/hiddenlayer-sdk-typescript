@@ -13,5 +13,5 @@ export interface DiscoveredGraphAssetsRequest {
      * Maximum number of outbound hops to traverse from the root
      * asset.
      */
-    depth?: number;
+    depth?: number | undefined;
 }

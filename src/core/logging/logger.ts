@@ -47,17 +47,17 @@ export interface LogConfig {
      * Minimum log level to output.
      * @default LogLevel.Info
      */
-    level?: LogLevel;
+    level?: LogLevel | undefined;
     /**
      * Logger implementation to use.
      * @default new ConsoleLogger()
      */
-    logger?: ILogger;
+    logger?: ILogger | undefined;
     /**
      * Whether logging should be silenced.
      * @default true
      */
-    silent?: boolean;
+    silent?: boolean | undefined;
 }
 
 /**
@@ -90,7 +90,11 @@ export class Logger {
      * Creates a new logger instance.
      * @param config - Logger configuration
      */
-    constructor(config: Required<LogConfig>) {
+    constructor(
+        config: {
+            [K in keyof LogConfig]-?: {} extends Pick<LogConfig, K> ? Exclude<LogConfig[K], undefined> : LogConfig[K];
+        },
+    ) {
         this.level = logLevelMap[config.level];
         this.logger = config.logger;
         this.silent = config.silent;
@@ -193,7 +197,11 @@ export function createLogger(config?: LogConfig | Logger): Logger {
     config.level ??= LogLevel.Info;
     config.logger ??= new ConsoleLogger();
     config.silent ??= true;
-    return new Logger(config as Required<LogConfig>);
+    return new Logger(
+        config as {
+            [K in keyof LogConfig]-?: {} extends Pick<LogConfig, K> ? Exclude<LogConfig[K], undefined> : LogConfig[K];
+        },
+    );
 }
 
 const defaultLogger: Logger = new Logger({

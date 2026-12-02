@@ -23,5 +23,6 @@ export interface GetAnnotationsRequest {
     /** Sub-resources to include in the response. */
     embed?:
         | HiddenLayerApi.assetInventory.GetAnnotationsRequestEmbedItem
-        | HiddenLayerApi.assetInventory.GetAnnotationsRequestEmbedItem[];
+        | HiddenLayerApi.assetInventory.GetAnnotationsRequestEmbedItem[]
+        | undefined;
 }

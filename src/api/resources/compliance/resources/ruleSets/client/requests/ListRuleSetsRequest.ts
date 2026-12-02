@@ -11,17 +11,17 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListRuleSetsRequest {
     /** filter by the name */
-    name?: HiddenLayerApi.ListRuleSetsRequestName;
+    name?: HiddenLayerApi.ListRuleSetsRequestName | undefined;
     /** Default search parameter for general searching */
-    q?: string;
+    q?: string | undefined;
     /** Select cursor pagination for this endpoint. Required for cursor pagination while the legacy list response remains available. */
-    feature?: HiddenLayerApi.compliance.ListRuleSetsRequestFeature;
+    feature?: HiddenLayerApi.compliance.ListRuleSetsRequestFeature | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Deprecated alias for `limit`; use `limit` instead. */
-    page_size?: number;
+    page_size?: number | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** allow sorting by name, ascending (+) or the default descending (-) */
-    sort?: string;
+    sort?: string | undefined;
 }

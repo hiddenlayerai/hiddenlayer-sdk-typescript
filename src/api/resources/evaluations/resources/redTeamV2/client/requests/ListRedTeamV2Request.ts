@@ -10,19 +10,19 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListRedTeamV2Request {
     /** Only runs against this target model */
-    target_model?: string;
+    target_model?: string | undefined;
     /** Only runs with this status */
-    status?: HiddenLayerApi.RedTeamRunStatus;
+    status?: HiddenLayerApi.RedTeamRunStatus | undefined;
     /** Only runs of this workflow type */
-    workflow_type?: HiddenLayerApi.RedTeamWorkflowType;
+    workflow_type?: HiddenLayerApi.RedTeamWorkflowType | undefined;
     /** Only runs started at or after this time */
-    start_time_from?: string;
+    start_time_from?: string | undefined;
     /** Only runs started at or before this time */
-    start_time_to?: string;
+    start_time_to?: string | undefined;
     /** Only runs started under one of these HiddenLayer projects */
-    project_id?: HiddenLayerApi.ListRedTeamV2RequestProjectId;
+    project_id?: HiddenLayerApi.ListRedTeamV2RequestProjectId | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
 }

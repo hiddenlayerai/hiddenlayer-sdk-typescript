@@ -13,17 +13,17 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListJobsRequest {
     /** With true, the response keeps findings' threat types and advisories' severities, each file's `top_threat_type` and `top_severity` on the files endpoint, and each scan's `top_threat_type`, `findings_count` and `threat_types`, SARIF reports advisories that have a threat type, and the supply chain CSV export fills its `threat_type` column. Without it, they are left out, as they were before threat types. Ignored when threat types are disabled. Filters and sorts on threat types work without it. Any value other than true or false returns 400. Even with true, findings from scanners that predate threat types may have no `threat_type`. */
-    include_threat_types?: HiddenLayerApi.IncludeThreatTypes;
+    include_threat_types?: HiddenLayerApi.IncludeThreatTypes | undefined;
     /** Model Version IDs */
-    model_version_ids?: string | string[];
+    model_version_ids?: string | string[] | undefined;
     /** Model ID */
-    model_ids?: string | string[];
+    model_ids?: string | string[] | undefined;
     /** Start Time */
-    start_time?: string;
+    start_time?: string | undefined;
     /** End Time */
-    end_time?: string;
+    end_time?: string | undefined;
     /** Comma-separated severities. A scan matches when its highest detection severity is a listed severity. Advisories don't count. */
-    severity?: HiddenLayerApi.ListJobsRequestSeverity;
+    severity?: HiddenLayerApi.ListJobsRequestSeverity | undefined;
     /**
      * Comma-separated threat types. Returns 400 for an unknown value, when threat types are disabled, or with `severity`.
      * A scan matches when it has a finding of a listed type. `none` matches a done scan with no findings.
@@ -32,7 +32,7 @@ export interface ListJobsRequest {
      * `sort` also accepts `threat_type`, which orders scans by top threat type. Descending puts them in the order that ranks the top threat type: malicious, suspicious, unclassified, vulnerable, advisory, none.
      * `sort` also accepts `top_severity`, which orders scans by the highest severity across all findings. Sorting by `severity` uses the scan's highest detection severity.
      */
-    threat_type?: HiddenLayerApi.ScanTopThreatType | HiddenLayerApi.ScanTopThreatType[];
+    threat_type?: HiddenLayerApi.ScanTopThreatType | HiddenLayerApi.ScanTopThreatType[] | undefined;
     /**
      * Comma-separated severities: critical, high, medium, low, safe. Returns 400 for any other value, when threat types are disabled, or with `severity`.
      * Alone it matches when any of the scan's threat types has a listed highest severity.
@@ -41,35 +41,36 @@ export interface ListJobsRequest {
      */
     finding_severity?:
         | HiddenLayerApi.scans.ListJobsRequestFindingSeverityItem
-        | HiddenLayerApi.scans.ListJobsRequestFindingSeverityItem[];
+        | HiddenLayerApi.scans.ListJobsRequestFindingSeverityItem[]
+        | undefined;
     /** Statuses */
-    status?: string | string[];
+    status?: string | string[] | undefined;
     /** Filter by request source using a comma-separated list */
-    request_source?: HiddenLayerApi.ScanJobRequestSource | HiddenLayerApi.ScanJobRequestSource[];
+    request_source?: HiddenLayerApi.ScanJobRequestSource | HiddenLayerApi.ScanJobRequestSource[] | undefined;
     /** Filter by region of the discovered asset */
-    region?: string | string[];
+    region?: string | string[] | undefined;
     /** Filter by model provider name */
-    provider?: string | string[];
-    limit?: number;
-    offset?: number;
+    provider?: string | string[] | undefined;
+    limit?: number | undefined;
+    offset?: number | undefined;
     /**
      * allow sorting by model name, status, severity, scan start time, asset region, model provider, or policy status ascending (+) or the default descending (-)
      *
      * `policy_status` sorts by the scan's policy verdict. Descending puts `NONCOMPLIANT` first, then `COMPLIANT`, then scans without a verdict; ascending is the reverse.
      */
-    sort?: string;
+    sort?: string | undefined;
     /** only return latest result per model version */
-    latest_per_model_version_only?: boolean;
+    latest_per_model_version_only?: boolean | undefined;
     /** source of model related to scans */
-    source?: HiddenLayerApi.ListJobsRequestSource;
+    source?: HiddenLayerApi.ListJobsRequestSource | undefined;
     /** filter by version of the scanner */
-    scanner_version?: string;
+    scanner_version?: string | undefined;
     /** filter by a single detection category */
-    detection_category?: string;
+    detection_category?: string | undefined;
     /** filter by the model name */
-    model_name?: HiddenLayerApi.ListJobsRequestModelName;
+    model_name?: HiddenLayerApi.ListJobsRequestModelName | undefined;
     /** A comma separated list of rule set evaluation statuses to include */
-    compliance_status?: HiddenLayerApi.PolicyStatus | HiddenLayerApi.PolicyStatus[];
+    compliance_status?: HiddenLayerApi.PolicyStatus | HiddenLayerApi.PolicyStatus[] | undefined;
     /** When true, returns only scans that with files. When false, returns only scans without files. When not provided, returns all scans. */
-    deep_scan?: boolean;
+    deep_scan?: boolean | undefined;
 }

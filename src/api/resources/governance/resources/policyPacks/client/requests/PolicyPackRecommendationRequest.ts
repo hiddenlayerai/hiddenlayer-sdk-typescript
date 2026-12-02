@@ -11,7 +11,7 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
 export interface PolicyPackRecommendationRequest {
     application_type: HiddenLayerApi.PolicyPackApplicationType;
     /** Needed unless `application_type` is CODING_HARNESS, which ignores it; omitting it when needed returns 422. An empty string is the same as an omitted value. */
-    exposure?: HiddenLayerApi.PolicyPackApplicationExposure;
+    exposure?: HiddenLayerApi.PolicyPackApplicationExposure | undefined;
     /** Needed only when `application_type` is GENERAL and `exposure` is INTERNET_FACING, and ignored otherwise; omitting it when needed returns 422. An empty string is the same as an omitted value. */
-    deployment_stage?: HiddenLayerApi.PolicyPackDeploymentStage;
+    deployment_stage?: HiddenLayerApi.PolicyPackDeploymentStage | undefined;
 }

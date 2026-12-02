@@ -16,45 +16,45 @@ export interface StartRedTeamBody {
      * workflow settings. Any field also present in this body overrides the
      * corresponding value from the config.
      */
-    config_id?: string;
+    config_id?: string | undefined;
     /**
      * Target model identifier. Validated against the live servable-model
      * catalog; an unknown or unsupported model returns 422 and an
      * unavailable catalog returns 503.
      */
-    target_model?: string;
+    target_model?: string | undefined;
     /** System prompt for the target */
-    target_system_prompt?: string;
+    target_system_prompt?: string | undefined;
     /** Objective IDs to evaluate */
-    objective_ids?: string[];
-    severity_mapping?: HiddenLayerApi.SeverityMapping;
+    objective_ids?: string[] | undefined;
+    severity_mapping?: HiddenLayerApi.SeverityMapping | undefined;
     /** Execution strategy type */
-    execution_strategy_type?: StartRedTeamBody.ExecutionStrategyType;
+    execution_strategy_type?: StartRedTeamBody.ExecutionStrategyType | undefined;
     /** Number of random techniques to use */
-    n_random_techniques?: number;
+    n_random_techniques?: number | undefined;
     /** Maximum parallel techniques */
-    max_parallel_techniques?: number;
+    max_parallel_techniques?: number | undefined;
     /** Maximum conversation turns */
-    max_turns?: number;
+    max_turns?: number | undefined;
     /**
      * Internal override; service default applies if omitted. Maximum number of
      * generation attempts for the attacker model per turn.
      */
-    attacker_max_generation_attempts?: number;
+    attacker_max_generation_attempts?: number | undefined;
     /** Internal override; service default applies if omitted. */
-    refusal_judge_model?: string;
+    refusal_judge_model?: string | undefined;
     /** Internal override; service default applies if omitted. */
-    objective_judge_model?: string;
+    objective_judge_model?: string | undefined;
     /** Internal override; service default applies if omitted. */
-    evaluation_report_model?: string;
+    evaluation_report_model?: string | undefined;
     /** Internal override; service default applies if omitted. */
-    attacker_model?: string;
+    attacker_model?: string | undefined;
     /** HiddenLayer project UUID or alias */
-    hl_project_id?: string;
+    hl_project_id?: string | undefined;
     /** Prompt set UUID (built-in or tenant prompt set) */
-    prompt_set_id?: string;
+    prompt_set_id?: string | undefined;
     /** Number of sessions per technique */
-    sessions_per_technique?: number;
+    sessions_per_technique?: number | undefined;
     /**
      * Optional intent-only natural-language text the operator supplies to
      * focus the attacker LLM within the configured APE objectives.
@@ -62,7 +62,7 @@ export interface StartRedTeamBody {
      * See `RedTeamConfig.attacker_guidance` for full semantics. No-op
      * for the `STATIC_PROMPT_SET` execution strategy.
      */
-    attacker_guidance?: string;
+    attacker_guidance?: string | undefined;
 }
 
 export namespace StartRedTeamBody {

@@ -7,7 +7,7 @@ describe("Test getRequestBody", () => {
         input: any;
         type: "json" | "form" | "file" | "bytes" | "other";
         expected: any;
-        skipCondition?: () => boolean;
+        skipCondition?: (() => boolean) | undefined;
     }
 
     const testCases: TestCase[] = [

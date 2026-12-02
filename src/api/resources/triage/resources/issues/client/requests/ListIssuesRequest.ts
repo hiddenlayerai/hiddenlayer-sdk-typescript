@@ -11,15 +11,15 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListIssuesRequest {
     /** Search issues by text (searches identifier, description, asset, detection category, and source event identifier) */
-    q?: string;
+    q?: string | undefined;
     /** Filter issues by severity. Repeat the parameter (`severity=CRITICAL&severity=HIGH`) to match any of several. */
-    severity?: HiddenLayerApi.TriageSeverity | HiddenLayerApi.TriageSeverity[];
+    severity?: HiddenLayerApi.TriageSeverity | HiddenLayerApi.TriageSeverity[] | undefined;
     /** Filter issues by status. Repeat the parameter (`status=NEW&status=INVESTIGATING`) to match any of several. The open queue is `status=NEW&status=INVESTIGATING&status=ESCALATED`. */
-    status?: HiddenLayerApi.TriageStatus | HiddenLayerApi.TriageStatus[];
+    status?: HiddenLayerApi.TriageStatus | HiddenLayerApi.TriageStatus[] | undefined;
     /** Sort field, ascending (+) or the default descending (-). severity and status order by the ranks defined on their schemas, not alphabetically. Ties are broken by issue id ascending, which makes the sort key total and is what the pagination cursor is positioned on. Changing `sort` invalidates a cursor; restart from the unparameterised request. */
-    sort?: string;
+    sort?: string | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
 }

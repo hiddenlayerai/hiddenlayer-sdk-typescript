@@ -6,7 +6,7 @@ import { randomBaseUrl } from "./randomBaseUrl";
 
 const mswServer = setupServer();
 interface MockServerOptions {
-    baseUrl?: string;
+    baseUrl?: string | undefined;
 }
 
 async function formatHttpRequest(request: Request, id?: string): Promise<string> {

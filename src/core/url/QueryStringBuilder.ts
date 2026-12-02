@@ -30,7 +30,7 @@ class QueryStringBuilder {
      *
      * Null / undefined values are silently skipped.
      */
-    add(key: string, value: unknown, options?: { style?: "comma" }): this {
+    add(key: string, value: unknown, options?: { style?: "comma" | undefined }): this {
         if (value === undefined || value === null) {
             return this;
         }

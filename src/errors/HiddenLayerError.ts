@@ -4,9 +4,9 @@ import type * as core from "../core/index.js";
 import { toJson } from "../core/json.js";
 
 export class HiddenLayerError extends Error {
-    public readonly statusCode?: number;
+    public readonly statusCode?: number | undefined;
     public readonly body?: unknown;
-    public readonly rawResponse?: core.RawResponse;
+    public readonly rawResponse?: core.RawResponse | undefined;
     public readonly cause?: unknown;
 
     constructor({
@@ -16,10 +16,10 @@ export class HiddenLayerError extends Error {
         rawResponse,
         cause,
     }: {
-        message?: string;
-        statusCode?: number;
+        message?: string | undefined;
+        statusCode?: number | undefined;
         body?: unknown;
-        rawResponse?: core.RawResponse;
+        rawResponse?: core.RawResponse | undefined;
         cause?: unknown;
     }) {
         super(buildMessage({ message, statusCode, body }));

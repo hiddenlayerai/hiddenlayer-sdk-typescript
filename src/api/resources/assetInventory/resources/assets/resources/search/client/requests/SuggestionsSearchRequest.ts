@@ -12,29 +12,29 @@ export interface SuggestionsSearchRequest {
     /** Prefix text to get suggestions for */
     q: string;
     /** Maximum number of suggestions to return */
-    limit?: number;
+    limit?: number | undefined;
     /** Optional bandit arm to force for suggestions threshold */
-    bandit_arm_override?: number;
+    bandit_arm_override?: number | undefined;
     /** Filter by service provider (providers are OR'ed) */
-    provider?: HiddenLayerApi.SuggestionsSearchRequestProvider;
+    provider?: HiddenLayerApi.SuggestionsSearchRequestProvider | undefined;
     /** Filter by account ID */
-    account_id?: HiddenLayerApi.SuggestionsSearchRequestAccountId;
+    account_id?: HiddenLayerApi.SuggestionsSearchRequestAccountId | undefined;
     /** Filter by region */
-    region?: HiddenLayerApi.SuggestionsSearchRequestRegion;
+    region?: HiddenLayerApi.SuggestionsSearchRequestRegion | undefined;
     /** Filter by service (services are OR'ed) */
-    service?: HiddenLayerApi.SuggestionsSearchRequestService;
+    service?: HiddenLayerApi.SuggestionsSearchRequestService | undefined;
     /** Filter by asset type */
-    asset_type?: HiddenLayerApi.SuggestionsSearchRequestAssetType;
+    asset_type?: HiddenLayerApi.SuggestionsSearchRequestAssetType | undefined;
     /** Filter by public status */
-    is_public?: HiddenLayerApi.SuggestionsSearchRequestIsPublic;
+    is_public?: HiddenLayerApi.SuggestionsSearchRequestIsPublic | undefined;
     /** Filter by retrievability status */
-    is_retrievable?: HiddenLayerApi.SuggestionsSearchRequestIsRetrievable;
+    is_retrievable?: HiddenLayerApi.SuggestionsSearchRequestIsRetrievable | undefined;
     /** Filter by policy status */
-    policy_status?: HiddenLayerApi.SuggestionsSearchRequestPolicyStatus;
+    policy_status?: HiddenLayerApi.SuggestionsSearchRequestPolicyStatus | undefined;
     /** Filter by tag name regardless of source. Matches across both custom and discovered tags. */
-    tag_name?: HiddenLayerApi.TagNameFilter;
+    tag_name?: HiddenLayerApi.TagNameFilter | undefined;
     /** Filter by tag definition (source + name). The top-level operator (`in` or `all`) governs how all entries across sources are combined. Within each operator, use `custom` and/or `discovered` keys to specify tag names by source. */
-    tag_def?: HiddenLayerApi.TagDefFilter;
+    tag_def?: HiddenLayerApi.TagDefFilter | undefined;
     /** Filter by tag (source + name + value). The top-level operator (`in` or `all`) governs how all entries across sources are combined. Within each operator, use `custom` and/or `discovered` keys to specify tag name/value pairs by source. */
-    tag?: HiddenLayerApi.TagValueFilter;
+    tag?: HiddenLayerApi.TagValueFilter | undefined;
 }

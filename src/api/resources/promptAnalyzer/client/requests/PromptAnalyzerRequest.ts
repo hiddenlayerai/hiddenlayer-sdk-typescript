@@ -11,10 +11,10 @@
  */
 export interface PromptAnalyzerRequest {
     /** The ID or alias for the Project to govern the request processing. */
-    "HL-Project-Id"?: string;
+    "HL-Project-Id"?: string | undefined;
     /** The identifier for the requester to be used if MLDR is enabled */
-    "X-Requester-Id"?: string;
+    "X-Requester-Id"?: string | undefined;
     prompt: string;
-    output?: string;
-    model?: string;
+    output?: string | undefined;
+    model?: string | undefined;
 }

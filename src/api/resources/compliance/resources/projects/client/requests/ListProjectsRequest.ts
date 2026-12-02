@@ -10,23 +10,23 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListProjectsRequest {
     /** filter by the name */
-    name?: HiddenLayerApi.ListProjectsRequestName;
+    name?: HiddenLayerApi.ListProjectsRequestName | undefined;
     /** Default search parameter for general searching */
-    q?: string;
+    q?: string | undefined;
     /** Return only the default project for the querying tenant */
-    default?: string;
+    default?: string | undefined;
     /** filter by rule set ID */
-    rule_set_id?: HiddenLayerApi.ListProjectsRequestRuleSetId;
+    rule_set_id?: HiddenLayerApi.ListProjectsRequestRuleSetId | undefined;
     /** filter by policy ID */
-    policy_id?: HiddenLayerApi.ListProjectsRequestPolicyId;
+    policy_id?: HiddenLayerApi.ListProjectsRequestPolicyId | undefined;
     /** filter by policy pack ID */
-    policy_pack_id?: HiddenLayerApi.ListProjectsRequestPolicyPackId;
+    policy_pack_id?: HiddenLayerApi.ListProjectsRequestPolicyPackId | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** allow sorting by name, modified_at or detection_count, ascending (+) or the default descending (-). detection_count is the number of the project's events from `POST /api/v2/events/query` with severity HIGH, MEDIUM or LOW between the response's `detection_count_start_at` and `detection_count_end_at`, 0 when it has none; ties sort by name, then project ID. Every page of one listing keeps the first page's window; a detection that arrives late but is dated inside it can still move a project between pages. */
-    sort?: string;
+    sort?: string | undefined;
     /** Start of the detection_count window; used only when sorting by detection_count. Must not be in the future or more than 8 days ago; fractional seconds are dropped. Defaults to midnight UTC 6 days ago. */
-    detection_count_start_at?: string;
+    detection_count_start_at?: string | undefined;
 }

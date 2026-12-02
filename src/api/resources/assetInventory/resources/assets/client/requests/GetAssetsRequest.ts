@@ -14,5 +14,6 @@ export interface GetAssetsRequest {
     /** Sub-resources to include in the response. */
     embed?:
         | HiddenLayerApi.assetInventory.GetAssetsRequestEmbedItem
-        | HiddenLayerApi.assetInventory.GetAssetsRequestEmbedItem[];
+        | HiddenLayerApi.assetInventory.GetAssetsRequestEmbedItem[]
+        | undefined;
 }

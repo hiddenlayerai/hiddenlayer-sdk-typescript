@@ -12,7 +12,7 @@ export interface SuccessfulResponse<T> {
     /**
      * @deprecated Use `rawResponse` instead
      */
-    headers?: Record<string, any>;
+    headers?: Record<string, any> | undefined;
     rawResponse: RawResponse;
 }
 

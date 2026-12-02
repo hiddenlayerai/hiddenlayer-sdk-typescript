@@ -30,6 +30,6 @@ export interface UpdateSettingsRequest {
      *
      * https://www.rfc-editor.org/rfc/rfc7232.html#section-3.1
      */
-    "If-Match"?: string;
+    "If-Match"?: string | undefined;
     body: HiddenLayerApi.Settings;
 }

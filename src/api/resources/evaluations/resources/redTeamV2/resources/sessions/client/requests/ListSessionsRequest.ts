@@ -13,7 +13,7 @@ export interface ListSessionsRequest {
     /** The run's workflow ID */
     workflow_id: string;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
 }

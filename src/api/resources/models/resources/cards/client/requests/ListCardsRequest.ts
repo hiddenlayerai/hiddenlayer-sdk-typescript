@@ -10,29 +10,32 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListCardsRequest {
     /** substring match on model name */
-    model_name?: HiddenLayerApi.ListCardsRequestModelName;
+    model_name?: HiddenLayerApi.ListCardsRequestModelName | undefined;
     /** match on models created between dates */
-    model_created?: HiddenLayerApi.ListCardsRequestModelCreated;
+    model_created?: HiddenLayerApi.ListCardsRequestModelCreated | undefined;
     /** Deprecated - use ModelCardAIDRThreatLevel(aidr_threat_level) instead */
     aidr_severity?:
         | HiddenLayerApi.models.ListCardsRequestAidrSeverityItem
-        | HiddenLayerApi.models.ListCardsRequestAidrSeverityItem[];
+        | HiddenLayerApi.models.ListCardsRequestAidrSeverityItem[]
+        | undefined;
     /** filter by aidr enabled */
-    aidr_status?: HiddenLayerApi.AidrStatus;
+    aidr_status?: HiddenLayerApi.AidrStatus | undefined;
     modscan_severity?:
         | HiddenLayerApi.models.ListCardsRequestModscanSeverityItem
-        | HiddenLayerApi.models.ListCardsRequestModscanSeverityItem[];
-    policy_status?: HiddenLayerApi.PolicyStatus | HiddenLayerApi.PolicyStatus[];
-    modscan_status?: HiddenLayerApi.AidrStatus;
+        | HiddenLayerApi.models.ListCardsRequestModscanSeverityItem[]
+        | undefined;
+    policy_status?: HiddenLayerApi.PolicyStatus | HiddenLayerApi.PolicyStatus[] | undefined;
+    modscan_status?: HiddenLayerApi.AidrStatus | undefined;
     /** substring and full match on model source */
-    source?: HiddenLayerApi.ListCardsRequestSource;
+    source?: HiddenLayerApi.ListCardsRequestSource | undefined;
     provider?:
         | HiddenLayerApi.models.ListCardsRequestProviderItem
-        | HiddenLayerApi.models.ListCardsRequestProviderItem[];
+        | HiddenLayerApi.models.ListCardsRequestProviderItem[]
+        | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Begin returning the results from this offset */
-    offset?: number;
+    offset?: number | undefined;
     /** allow sorting by model name or created at timestamp, ascending (+) or the default descending (-) */
-    sort?: string;
+    sort?: string | undefined;
 }

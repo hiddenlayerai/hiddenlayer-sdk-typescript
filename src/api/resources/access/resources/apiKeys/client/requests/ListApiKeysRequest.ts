@@ -10,7 +10,7 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListApiKeysRequest {
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
 }

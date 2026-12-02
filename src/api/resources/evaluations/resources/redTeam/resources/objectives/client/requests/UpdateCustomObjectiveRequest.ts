@@ -11,9 +11,9 @@ import type * as HiddenLayerApi from "../../../../../../../../index.js";
 export interface UpdateCustomObjectiveRequest {
     /** The custom objective UUID */
     objective_id: string;
-    objective_name?: string;
-    objective_description?: string;
+    objective_name?: string | undefined;
+    objective_description?: string | undefined;
     /** Optional objective-scoped attacker guidance. Send `""` to clear. */
-    attacker_guidance?: string;
-    default_severity?: HiddenLayerApi.HighestSeverity;
+    attacker_guidance?: string | undefined;
+    default_severity?: HiddenLayerApi.HighestSeverity | undefined;
 }

@@ -11,11 +11,11 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListAssetsRequest {
     /** Search query string */
-    q?: string;
+    q?: string | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** Number of items to return per page */
-    page_size?: number;
+    page_size?: number | undefined;
     /**
      * Filter by annotating service; returns only assets that carry at least one
      * annotation from the given service(s). Multiple values are OR'ed.
@@ -24,7 +24,7 @@ export interface ListAssetsRequest {
      * When sorting by an annotation attribute (`sort=attributes.*`), this
      * parameter must specify exactly one service.
      */
-    annotating_service?: HiddenLayerApi.ListAssetsRequestAnnotatingService;
+    annotating_service?: HiddenLayerApi.ListAssetsRequestAnnotatingService | undefined;
     /**
      * Filter by annotation attributes. Each key is a dotted path
      * into an annotation's `attributes` map (for example, `provider`
@@ -45,11 +45,11 @@ export interface ListAssetsRequest {
      * while `in` carries a comma-separated list (for example,
      * `attributes[provider][in]=AWS,AZURE`).
      */
-    attributes?: HiddenLayerApi.AttributeFilter;
+    attributes?: HiddenLayerApi.AttributeFilter | undefined;
     /** Filter by asset type (free-form string); multiple values are OR'ed */
-    asset_type?: HiddenLayerApi.ListAssetsRequestAssetType;
+    asset_type?: HiddenLayerApi.ListAssetsRequestAssetType | undefined;
     /** Filter by policy status */
-    policy_status?: HiddenLayerApi.ListAssetsRequestPolicyStatus;
+    policy_status?: HiddenLayerApi.ListAssetsRequestPolicyStatus | undefined;
     /**
      * Filter MODEL assets by the start time of their latest
      * supply-chain scan. Combine a `gt`/`gte` bound with a
@@ -63,14 +63,14 @@ export interface ListAssetsRequest {
      * `attributes` filter, which reaches the same data without
      * index support.
      */
-    scan_started_at?: HiddenLayerApi.ListAssetsRequestScanStartedAt;
+    scan_started_at?: HiddenLayerApi.ListAssetsRequestScanStartedAt | undefined;
     /**
      * Filter MODEL assets by the model id assigned by the scanning
      * pipeline (the supply-chain annotation's own identifier, returned
      * as that annotation's `key`). Assets with no supply-chain scan
      * data are excluded when this filter is applied.
      */
-    model_id?: HiddenLayerApi.ListAssetsRequestModelId;
+    model_id?: HiddenLayerApi.ListAssetsRequestModelId | undefined;
     /**
      * Filter MODEL assets by the name reported by their latest
      * supply-chain scan. Use `eq` for an exact match or `contains`
@@ -82,26 +82,26 @@ export interface ListAssetsRequest {
      * `attributes[model_card.name]` path on the generic `attributes`
      * filter, whose `contains` is not index-backed.
      */
-    model_name?: HiddenLayerApi.ListAssetsRequestModelName;
+    model_name?: HiddenLayerApi.ListAssetsRequestModelName | undefined;
     /**
      * Filter to assets directly related to the given asset. An asset
      * matches when a relationship connects it to the given asset ID,
      * in either direction (as source or target). Only direct
      * (one-hop) relationships are considered.
      */
-    related_to?: HiddenLayerApi.ListAssetsRequestRelatedTo;
+    related_to?: HiddenLayerApi.ListAssetsRequestRelatedTo | undefined;
     /**
      * Filter to the members of one project. Requires the `project:read`
      * scope in addition to `asset:read`. A project with no members, or
      * one inventory has never seen, matches nothing.
      */
-    project_id?: HiddenLayerApi.ListAssetsRequestProjectId;
+    project_id?: HiddenLayerApi.ListAssetsRequestProjectId | undefined;
     /** Filter by tag name regardless of source. Matches across both custom and discovered tags. */
-    tag_name?: HiddenLayerApi.TagNameFilter;
+    tag_name?: HiddenLayerApi.TagNameFilter | undefined;
     /** Filter by tag definition (source + name). The top-level operator (`in` or `all`) governs how all entries across sources are combined. Within each operator, use `custom` and/or `discovered` keys to specify tag names by source. */
-    tag_def?: HiddenLayerApi.TagDefFilter;
+    tag_def?: HiddenLayerApi.TagDefFilter | undefined;
     /** Filter by tag (source + name + value). The top-level operator (`in` or `all`) governs how all entries across sources are combined. Within each operator, use `custom` and/or `discovered` keys to specify tag name/value pairs by source. */
-    tag?: HiddenLayerApi.TagValueFilter;
+    tag?: HiddenLayerApi.TagValueFilter | undefined;
     /**
      * Sort by field, ascending (+) or descending (-).
      *
@@ -140,9 +140,10 @@ export interface ListAssetsRequest {
      * given, results default to `attributes.scan_started_at`
      * descending (most recently scanned first).
      */
-    sort?: string;
+    sort?: string | undefined;
     /** Sub-resources to include in the response. */
     embed?:
         | HiddenLayerApi.assetInventory.ListAssetsRequestEmbedItem
-        | HiddenLayerApi.assetInventory.ListAssetsRequestEmbedItem[];
+        | HiddenLayerApi.assetInventory.ListAssetsRequestEmbedItem[]
+        | undefined;
 }

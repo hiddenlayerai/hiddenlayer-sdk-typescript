@@ -94,7 +94,7 @@ describe("setObjectProperty does not modify its input", () => {
     });
 
     test("missing nested object", () => {
-        const original: { id: string; options?: { offset?: number } } = { id: "x" };
+        const original: { id: string; options?: { offset?: number | undefined } | undefined } = { id: "x" };
         const result = setObjectProperty(original, "options.offset", 2);
         expect(result).toEqual({ id: "x", options: { offset: 2 } });
         expect(original).toEqual({ id: "x" });

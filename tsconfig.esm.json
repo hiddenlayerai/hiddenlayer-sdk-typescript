@@ -4,7 +4,8 @@
         "module": "esnext",
         "moduleResolution": "bundler",
         "outDir": "dist/esm",
-        "verbatimModuleSyntax": true
+        "verbatimModuleSyntax": true,
+        "exactOptionalPropertyTypes": true
     },
     "include": ["src"],
     "exclude": []

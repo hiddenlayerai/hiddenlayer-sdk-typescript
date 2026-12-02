@@ -25,6 +25,6 @@ export interface UpdateRuleSetsRequest {
      *
      * https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
      */
-    "If-Unmodified-Since"?: string;
+    "If-Unmodified-Since"?: string | undefined;
     body: HiddenLayerApi.RuleSetDetails;
 }

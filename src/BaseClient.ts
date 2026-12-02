@@ -12,45 +12,45 @@ export type AuthOption =
     | OAuthAuthProvider.AuthOptions;
 
 export type BaseClientOptions = {
-    environment?: core.Supplier<environments.HiddenLayerEnvironment | string>;
+    environment?: core.Supplier<environments.HiddenLayerEnvironment | string> | undefined;
     /** Specify a custom URL to connect the client to. */
-    baseUrl?: core.Supplier<string>;
+    baseUrl?: core.Supplier<string> | undefined;
     /** Additional headers to include in requests. */
-    headers?: Record<string, string | core.Supplier<string | null | undefined> | null | undefined>;
+    headers?: Record<string, string | core.Supplier<string | null | undefined> | null | undefined> | undefined;
     /** The default maximum time to wait for a response in seconds. */
-    timeoutInSeconds?: number;
+    timeoutInSeconds?: number | undefined;
     /** The default number of times to retry the request. Defaults to 2. */
-    maxRetries?: number;
+    maxRetries?: number | undefined;
     /** Provide a custom fetch implementation. Useful for platforms that don't have a built-in fetch or need a custom implementation. */
-    fetch?: typeof fetch;
+    fetch?: typeof fetch | undefined;
     /** Configure logging for the client. */
-    logging?: core.logging.LogConfig | core.logging.Logger;
+    logging?: core.logging.LogConfig | core.logging.Logger | undefined;
     /** Default options for SSE stream reconnection behavior. Has no effect on non-resumable endpoints. */
-    stream?: { reconnectionEnabled?: boolean; maxReconnectionAttempts?: number };
+    stream?: { reconnectionEnabled?: boolean | undefined; maxReconnectionAttempts?: number | undefined } | undefined;
     /** Override auth. Pass false to disable, a function returning auth headers, an AuthProvider, or auth options. */
-    auth?: AuthOption;
+    auth?: AuthOption | undefined;
 } & OAuthAuthProvider.AuthOptions;
 
 export interface BaseRequestOptions {
     /** The maximum time to wait for a response in seconds. */
-    timeoutInSeconds?: number;
+    timeoutInSeconds?: number | undefined;
     /** The number of times to retry the request. Defaults to 2. */
-    maxRetries?: number;
+    maxRetries?: number | undefined;
     /** A hook to abort the request. */
-    abortSignal?: AbortSignal;
+    abortSignal?: AbortSignal | undefined;
     /** Additional query string parameters to include in the request. */
-    queryParams?: Record<string, unknown>;
+    queryParams?: Record<string, unknown> | undefined;
     /** A dictionary containing additional parameters to spread into the request's body. */
-    additionalBodyParameters?: Record<string, unknown>;
+    additionalBodyParameters?: Record<string, unknown> | undefined;
     /** Additional headers to include in the request. */
-    headers?: Record<string, string | core.Supplier<string | null | undefined> | null | undefined>;
+    headers?: Record<string, string | core.Supplier<string | null | undefined> | null | undefined> | undefined;
     /** Options for SSE stream reconnection behavior. Has no effect on non-resumable endpoints. */
-    stream?: { reconnectionEnabled?: boolean; maxReconnectionAttempts?: number };
+    stream?: { reconnectionEnabled?: boolean | undefined; maxReconnectionAttempts?: number | undefined } | undefined;
 }
 
 export type NormalizedClientOptions<T extends BaseClientOptions = BaseClientOptions> = T & {
     logging: core.logging.Logger;
-    authProvider?: core.AuthProvider;
+    authProvider?: core.AuthProvider | undefined;
 };
 
 export type NormalizedClientOptionsWithAuth<T extends BaseClientOptions = BaseClientOptions> =

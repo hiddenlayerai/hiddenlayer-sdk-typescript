@@ -13,7 +13,7 @@ export interface SourceEventsIssuesRequest {
     /** Human-readable triage issue identifier, as returned in `id` (for example `TRI-1042`). */
     issue_id: string;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
 }

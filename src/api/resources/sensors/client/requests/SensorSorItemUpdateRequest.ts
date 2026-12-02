@@ -8,7 +8,7 @@
  */
 export interface SensorSorItemUpdateRequest {
     sensor_id: string;
-    plaintext_name?: string;
-    active?: boolean;
-    tags?: Record<string, unknown>;
+    plaintext_name?: string | undefined;
+    active?: boolean | undefined;
+    tags?: Record<string, unknown> | undefined;
 }

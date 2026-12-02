@@ -10,15 +10,15 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListResourcesRequest {
     /** Number of items to return per page */
-    page_size?: number;
+    page_size?: number | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** The type of HiddenLayer resource */
-    type?: HiddenLayerApi.ListResourcesRequestType;
+    type?: HiddenLayerApi.ListResourcesRequestType | undefined;
     /** The ID of the HiddenLayer resource */
-    resource_id?: HiddenLayerApi.ListResourcesRequestResourceId;
+    resource_id?: HiddenLayerApi.ListResourcesRequestResourceId | undefined;
     /** The datetime when the HiddenLayer resource was linked to the AI asset */
-    linked_at?: HiddenLayerApi.ListResourcesRequestLinkedAt;
+    linked_at?: HiddenLayerApi.ListResourcesRequestLinkedAt | undefined;
     /** The field to sort by */
-    sort?: string;
+    sort?: string | undefined;
 }

@@ -10,11 +10,11 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListRulePacksRequest {
     /** Filter rule packs by type */
-    type?: HiddenLayerApi.ListRulePacksRequestType;
+    type?: HiddenLayerApi.ListRulePacksRequestType | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** Sort by name, ascending (+) or descending (-) */
-    sort?: string;
+    sort?: string | undefined;
 }

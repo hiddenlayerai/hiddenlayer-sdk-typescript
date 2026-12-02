@@ -10,5 +10,5 @@ export interface SuggestionsCardsRequest {
     /** The prefix from which to suggest completions */
     q: string;
     /** The number of suggestions to return */
-    limit?: number;
+    limit?: number | undefined;
 }

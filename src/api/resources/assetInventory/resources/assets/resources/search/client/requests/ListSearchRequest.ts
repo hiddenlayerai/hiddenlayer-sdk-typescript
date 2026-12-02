@@ -13,37 +13,37 @@ export interface ListSearchRequest {
     /** Search query string */
     q: string;
     /** Maximum number of items to return */
-    limit?: number;
+    limit?: number | undefined;
     /** Number of items to skip before starting to collect the result set */
-    offset?: number;
+    offset?: number | undefined;
     /** Optional bandit arm to force for this search */
-    bandit_arm_override?: number;
+    bandit_arm_override?: number | undefined;
     /** Filter by service provider (providers are OR'ed) */
-    provider?: HiddenLayerApi.ListSearchRequestProvider;
+    provider?: HiddenLayerApi.ListSearchRequestProvider | undefined;
     /** Filter by account ID */
-    account_id?: HiddenLayerApi.ListSearchRequestAccountId;
+    account_id?: HiddenLayerApi.ListSearchRequestAccountId | undefined;
     /** Filter by region */
-    region?: HiddenLayerApi.ListSearchRequestRegion;
+    region?: HiddenLayerApi.ListSearchRequestRegion | undefined;
     /** Filter by service (services are OR'ed) */
-    service?: HiddenLayerApi.ListSearchRequestService;
+    service?: HiddenLayerApi.ListSearchRequestService | undefined;
     /** Filter by asset type */
-    asset_type?: HiddenLayerApi.ListSearchRequestAssetType;
+    asset_type?: HiddenLayerApi.ListSearchRequestAssetType | undefined;
     /** Filter by public status */
-    is_public?: HiddenLayerApi.ListSearchRequestIsPublic;
+    is_public?: HiddenLayerApi.ListSearchRequestIsPublic | undefined;
     /** Filter by retrievability status */
-    is_retrievable?: HiddenLayerApi.ListSearchRequestIsRetrievable;
+    is_retrievable?: HiddenLayerApi.ListSearchRequestIsRetrievable | undefined;
     /** Filter by AI Asset being linked to a HiddenLayer resource */
-    hl_resource_type?: HiddenLayerApi.ListSearchRequestHlResourceType;
+    hl_resource_type?: HiddenLayerApi.ListSearchRequestHlResourceType | undefined;
     /** Filter by policy status */
-    policy_status?: HiddenLayerApi.ListSearchRequestPolicyStatus;
+    policy_status?: HiddenLayerApi.ListSearchRequestPolicyStatus | undefined;
     /** Filter by tag name regardless of source. Matches across both custom and discovered tags. */
-    tag_name?: HiddenLayerApi.TagNameFilter;
+    tag_name?: HiddenLayerApi.TagNameFilter | undefined;
     /** Filter by tag definition (source + name). The top-level operator (`in` or `all`) governs how all entries across sources are combined. Within each operator, use `custom` and/or `discovered` keys to specify tag names by source. */
-    tag_def?: HiddenLayerApi.TagDefFilter;
+    tag_def?: HiddenLayerApi.TagDefFilter | undefined;
     /** Filter by tag (source + name + value). The top-level operator (`in` or `all`) governs how all entries across sources are combined. Within each operator, use `custom` and/or `discovered` keys to specify tag name/value pairs by source. */
-    tag?: HiddenLayerApi.TagValueFilter;
+    tag?: HiddenLayerApi.TagValueFilter | undefined;
     /** Sub-resources to include in the response */
-    embed?: HiddenLayerApi.Embed | HiddenLayerApi.Embed[];
+    embed?: HiddenLayerApi.Embed | HiddenLayerApi.Embed[] | undefined;
     /** allow sorting by listed fields, ascending (+) or descending (-); multiple fields may be comma-separated */
-    sort?: string;
+    sort?: string | undefined;
 }

@@ -11,7 +11,7 @@ export interface GetFileRequest {
     /** SHA256 hash of the file (64 hexadecimal characters) */
     sha256: string;
     /** Number of items to return per page */
-    page_size?: number;
+    page_size?: number | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
 }

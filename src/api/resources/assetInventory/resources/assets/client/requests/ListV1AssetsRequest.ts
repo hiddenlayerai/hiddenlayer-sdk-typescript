@@ -10,31 +10,31 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListV1AssetsRequest {
     /** Filter by service provider (providers are OR'ed) */
-    provider?: HiddenLayerApi.ListV1AssetsRequestProvider;
+    provider?: HiddenLayerApi.ListV1AssetsRequestProvider | undefined;
     /** Filter by account ID */
-    account_id?: HiddenLayerApi.ListV1AssetsRequestAccountId;
+    account_id?: HiddenLayerApi.ListV1AssetsRequestAccountId | undefined;
     /** Filter by region */
-    region?: HiddenLayerApi.ListV1AssetsRequestRegion;
+    region?: HiddenLayerApi.ListV1AssetsRequestRegion | undefined;
     /** Filter by service (services are OR'ed) */
-    service?: HiddenLayerApi.ListV1AssetsRequestService;
+    service?: HiddenLayerApi.ListV1AssetsRequestService | undefined;
     /** Filter by asset type */
-    asset_type?: HiddenLayerApi.ListV1AssetsRequestAssetType;
+    asset_type?: HiddenLayerApi.ListV1AssetsRequestAssetType | undefined;
     /** Filter by public status */
-    is_public?: HiddenLayerApi.ListV1AssetsRequestIsPublic;
+    is_public?: HiddenLayerApi.ListV1AssetsRequestIsPublic | undefined;
     /** Filter by retrievability status */
-    is_retrievable?: HiddenLayerApi.ListV1AssetsRequestIsRetrievable;
+    is_retrievable?: HiddenLayerApi.ListV1AssetsRequestIsRetrievable | undefined;
     /** Filter by AI Asset being linked to a HiddenLayer resource */
-    hl_resource_type?: HiddenLayerApi.ListV1AssetsRequestHlResourceType;
+    hl_resource_type?: HiddenLayerApi.ListV1AssetsRequestHlResourceType | undefined;
     /** Filter by policy status */
-    policy_status?: HiddenLayerApi.ListV1AssetsRequestPolicyStatus;
+    policy_status?: HiddenLayerApi.ListV1AssetsRequestPolicyStatus | undefined;
     /** Filter by tag name regardless of source. Matches across both custom and discovered tags. */
-    tag_name?: HiddenLayerApi.TagNameFilter;
+    tag_name?: HiddenLayerApi.TagNameFilter | undefined;
     /** Filter by tag definition (source + name). The top-level operator (`in` or `all`) governs how all entries across sources are combined. Within each operator, use `custom` and/or `discovered` keys to specify tag names by source. */
-    tag_def?: HiddenLayerApi.TagDefFilter;
+    tag_def?: HiddenLayerApi.TagDefFilter | undefined;
     /** Filter by tag (source + name + value). The top-level operator (`in` or `all`) governs how all entries across sources are combined. Within each operator, use `custom` and/or `discovered` keys to specify tag name/value pairs by source. */
-    tag?: HiddenLayerApi.TagValueFilter;
+    tag?: HiddenLayerApi.TagValueFilter | undefined;
     /** Sub-resources to include in the response */
-    embed?: HiddenLayerApi.Embed | HiddenLayerApi.Embed[];
+    embed?: HiddenLayerApi.Embed | HiddenLayerApi.Embed[] | undefined;
     /** allow sorting by discovery timestamp or last sync time, ascending (+) or the default descending (-) */
-    sort?: string;
+    sort?: string | undefined;
 }

@@ -10,17 +10,17 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListPolicyPacksRequest {
     /** Search policy pack name and description */
-    q?: string;
+    q?: string | undefined;
     /** Filter policy packs by type */
-    type?: HiddenLayerApi.ListPolicyPacksRequestType;
+    type?: HiddenLayerApi.ListPolicyPacksRequestType | undefined;
     /** Filter policy packs by whether at least one project in the tenant uses the pack */
-    is_enabled?: HiddenLayerApi.ListPolicyPacksRequestIsEnabled;
+    is_enabled?: HiddenLayerApi.ListPolicyPacksRequestIsEnabled | undefined;
     /** Filter to policy definitions or policy packs that reference detection rule(s) */
-    detection_rule_id?: HiddenLayerApi.ListPolicyPacksRequestDetectionRuleId;
+    detection_rule_id?: HiddenLayerApi.ListPolicyPacksRequestDetectionRuleId | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** Sort by name, ascending (+) or descending (-) */
-    sort?: string;
+    sort?: string | undefined;
 }
