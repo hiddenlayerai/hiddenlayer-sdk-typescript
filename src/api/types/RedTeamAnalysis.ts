@@ -6,6 +6,13 @@ import type * as HiddenLayerApi from "../index.js";
  * Findings and suggested detection rules from the post-run analysis. An empty object when no analysis was computed.
  */
 export interface RedTeamAnalysis {
+    /**
+     * `COMPLETED` when the analysis finished; empty `insights` then means it found nothing.
+     * `FAILED` when the analysis could not finish; `error` says why.
+     */
+    status?: HiddenLayerApi.RedTeamRunStatus | undefined;
+    /** Why the analysis failed. Present only when `status` is `FAILED`. */
+    error?: string | undefined;
     /** Summary of the analysis */
     message?: string | undefined;
     /** Security findings */
