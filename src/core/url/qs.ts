@@ -1,11 +1,15 @@
 type ArrayFormat = "indices" | "repeat" | "comma";
 
 interface QueryStringOptions {
-    arrayFormat?: ArrayFormat;
-    encode?: boolean;
+    arrayFormat?: ArrayFormat | undefined;
+    encode?: boolean | undefined;
 }
 
-const defaultQsOptions: Required<QueryStringOptions> = {
+const defaultQsOptions: {
+    [K in keyof QueryStringOptions]-?: {} extends Pick<QueryStringOptions, K>
+        ? Exclude<QueryStringOptions[K], undefined>
+        : QueryStringOptions[K];
+} = {
     arrayFormat: "indices",
     encode: true,
 } as const;
@@ -21,7 +25,15 @@ function encodeValue(value: unknown, shouldEncode: boolean): string {
     return shouldEncode ? encodeURIComponent(stringValue) : stringValue;
 }
 
-function stringifyObject(obj: Record<string, unknown>, prefix = "", options: Required<QueryStringOptions>): string[] {
+function stringifyObject(
+    obj: Record<string, unknown>,
+    prefix = "",
+    options: {
+        [K in keyof QueryStringOptions]-?: {} extends Pick<QueryStringOptions, K>
+            ? Exclude<QueryStringOptions[K], undefined>
+            : QueryStringOptions[K];
+    },
+): string[] {
     const parts: string[] = [];
 
     for (const [key, value] of Object.entries(obj)) {
@@ -79,9 +91,6 @@ export function toQueryString(obj: unknown, options?: QueryStringOptions): strin
         return "";
     }
 
-    const parts = stringifyObject(obj as Record<string, unknown>, "", {
-        ...defaultQsOptions,
-        ...options,
-    });
+    const parts = stringifyObject(obj as Record<string, unknown>, "", Object.assign({}, defaultQsOptions, options));
     return parts.join("&");
 }

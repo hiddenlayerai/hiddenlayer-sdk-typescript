@@ -399,7 +399,7 @@ import type * as HiddenLayerApi from "../../../../index.js";
  */
 export interface InteractionEvaluationRequest {
     /** The ID or alias for the Project to govern the request processing. */
-    "HL-Project-Id"?: string;
+    "HL-Project-Id"?: string | undefined;
     metadata: HiddenLayerApi.InteractionEvaluationRequestMetadata;
     /**
      * The interaction to evaluate. Accepts either the canonical form

@@ -18,17 +18,17 @@ export interface CreatePromptSetRequest {
     /** Provider/source of the prompt set */
     provider: string;
     /** Reference URL for the prompt set */
-    url?: string;
+    url?: string | undefined;
     /** Description of the prompt set */
-    description?: string;
+    description?: string | undefined;
     /** List of prompts in the set */
     prompts: HiddenLayerApi.CreatePromptRequest[];
     /** List of mutation methods to apply */
-    mutations?: HiddenLayerApi.MutationType[];
+    mutations?: HiddenLayerApi.MutationType[] | undefined;
     /** List of encoding methods to apply */
-    encodings?: HiddenLayerApi.EncodingType[];
+    encodings?: HiddenLayerApi.EncodingType[] | undefined;
     /** List of semantic transformation methods to apply */
-    semantic_transformations?: HiddenLayerApi.SemanticType[];
+    semantic_transformations?: HiddenLayerApi.SemanticType[] | undefined;
     /** Number of variations to generate per prompt */
-    variations_per_prompt?: number;
+    variations_per_prompt?: number | undefined;
 }

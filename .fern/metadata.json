@@ -11,6 +11,7 @@
             "environment": "HiddenLayerEnvironment"
         },
         "offsetSemantics": "item-index",
+        "exactOptionalPropertyTypes": true,
         "packageManager": "yarn",
         "packageJson": {
             "name": "@hiddenlayerai/hiddenlayer-sdk",
@@ -46,7 +47,7 @@
             }
         }
     },
-    "originGitCommit": "c0c69beec61df35c6d32dff05812402ac895d448",
+    "originGitCommit": "094b09debca0bdae52b2dc9c699608d13431ff35",
     "originGitCommitIsDirty": true,
     "invokedBy": "ci",
     "requestedVersion": "4.3.0",

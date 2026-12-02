@@ -18,8 +18,8 @@ export interface MultiFileUploadRequestV3 {
     /** Requesting entity */
     requesting_entity: string;
     /** Requested location alias */
-    location_alias?: string;
-    request_source?: HiddenLayerApi.ScanJobRequestSource;
+    location_alias?: string | undefined;
+    request_source?: HiddenLayerApi.ScanJobRequestSource | undefined;
     /** Specifies the platform or service where the model originated before being scanned */
-    origin?: string;
+    origin?: string | undefined;
 }

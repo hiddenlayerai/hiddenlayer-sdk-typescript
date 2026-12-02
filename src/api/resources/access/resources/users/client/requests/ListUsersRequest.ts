@@ -10,9 +10,9 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListUsersRequest {
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Sort by email or created_at, ascending (+ or no prefix) or descending (-). Ignored when a cursor is supplied — the cursor preserves the sort from the page it was issued on. */
-    sort?: string;
+    sort?: string | undefined;
 }

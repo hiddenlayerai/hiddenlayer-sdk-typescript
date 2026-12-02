@@ -11,10 +11,10 @@ import type * as HiddenLayerApi from "../../../../index.js";
 export interface SsoIntegrationsUpdateRequest {
     /** A UUID in the request URI */
     id: string;
-    name?: HiddenLayerApi.SsoIntegrationName;
+    name?: HiddenLayerApi.SsoIntegrationName | undefined;
     /** Indicates whether or not the SSO integration is enabled */
-    is_enabled?: boolean;
-    request_signing?: HiddenLayerApi.SsoIntegrationRequestSigning;
-    managed_domains?: HiddenLayerApi.SsoIntegrationManagedDomains;
-    identity_provider?: HiddenLayerApi.SamlIdentityProvider | null;
+    is_enabled?: boolean | undefined;
+    request_signing?: HiddenLayerApi.SsoIntegrationRequestSigning | undefined;
+    managed_domains?: HiddenLayerApi.SsoIntegrationManagedDomains | undefined;
+    identity_provider?: HiddenLayerApi.SamlIdentityProvider | null | undefined;
 }

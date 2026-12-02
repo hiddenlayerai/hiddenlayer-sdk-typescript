@@ -6,19 +6,19 @@
  */
 export interface ListThreatModelingRequest {
     /** Filter by target model */
-    target_model?: string;
+    target_model?: string | undefined;
     /** Filter by workflow type */
-    workflow_type?: string;
+    workflow_type?: string | undefined;
     /** Filter by workflow status */
-    status?: string;
+    status?: string | undefined;
     /** Filter for results started after this time */
-    start_time_from?: string;
+    start_time_from?: string | undefined;
     /** Filter for results started before this time */
-    start_time_to?: string;
+    start_time_to?: string | undefined;
     /** Maximum number of results to return */
-    limit?: number;
+    limit?: number | undefined;
     /** Deprecated alias for `limit`. Use `limit` instead. Will be removed after SDK regen. */
-    page_size?: number;
+    page_size?: number | undefined;
     /** Pagination cursor from previous response */
-    cursor?: string;
+    cursor?: string | undefined;
 }

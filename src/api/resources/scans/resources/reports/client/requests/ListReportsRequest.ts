@@ -14,11 +14,11 @@ export interface ListReportsRequest {
      * Number of items to return per page.
      * The use of `limit` is preferred, and it takes precedence over `page_size`.
      */
-    page_size?: number;
+    page_size?: number | undefined;
     /** Number of items to return per page. */
-    limit?: number;
+    limit?: number | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** Time range for the report */
-    time?: HiddenLayerApi.ListReportsRequestTime;
+    time?: HiddenLayerApi.ListReportsRequestTime | undefined;
 }

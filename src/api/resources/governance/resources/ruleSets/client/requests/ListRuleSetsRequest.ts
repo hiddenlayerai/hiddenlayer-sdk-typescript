@@ -8,9 +8,9 @@
  */
 export interface ListRuleSetsRequest {
     /** Number of items to return per page */
-    page_size?: number;
+    page_size?: number | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** When `true`, each returned rule set's `rules` includes disabled rules alongside enabled ones. Defaults to `false`, which returns only enabled rules. */
-    include_disabled?: boolean;
+    include_disabled?: boolean | undefined;
 }

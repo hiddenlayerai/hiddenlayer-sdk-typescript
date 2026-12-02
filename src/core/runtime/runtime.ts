@@ -2,10 +2,12 @@ interface DenoGlobal {
     version: {
         deno: string;
     };
-    build?: {
-        os?: string;
-        arch?: string;
-    };
+    build?:
+        | {
+              os?: string | undefined;
+              arch?: string | undefined;
+          }
+        | undefined;
 }
 
 interface BunGlobal {
@@ -26,20 +28,20 @@ export const RUNTIME: Runtime = evaluateRuntime();
 
 export interface Runtime {
     type: "browser" | "web-worker" | "deno" | "bun" | "node" | "react-native" | "unknown" | "workerd" | "edge-runtime";
-    version?: string;
-    parsedVersion?: number;
+    version?: string | undefined;
+    parsedVersion?: number | undefined;
     /**
      * The operating system the SDK is running on, when it can be determined
      * (e.g. "linux", "darwin", "win32" on server runtimes). Undefined in
      * environments where the OS is not observable (e.g. browsers).
      */
-    os?: string;
+    os?: string | undefined;
     /**
      * The CPU architecture the SDK is running on, when it can be determined
      * (e.g. "x64", "arm64" on server runtimes). Undefined in environments where
      * the architecture is not observable (e.g. browsers).
      */
-    arch?: string;
+    arch?: string | undefined;
 }
 
 function evaluateRuntime(): Runtime {

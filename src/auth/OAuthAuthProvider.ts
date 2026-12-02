@@ -45,7 +45,7 @@ export class OAuthAuthProvider implements core.AuthProvider {
     private async clientIdSupplier({
         endpointMetadata,
     }: {
-        endpointMetadata?: core.EndpointMetadata;
+        endpointMetadata?: core.EndpointMetadata | undefined;
     } = {}): Promise<string> {
         const supplier = this.options[CLIENT_ID_PARAM];
         if (supplier != null) {
@@ -63,7 +63,7 @@ export class OAuthAuthProvider implements core.AuthProvider {
     private async clientSecretSupplier({
         endpointMetadata,
     }: {
-        endpointMetadata?: core.EndpointMetadata;
+        endpointMetadata?: core.EndpointMetadata | undefined;
     } = {}): Promise<string> {
         const supplier = this.options[CLIENT_SECRET_PARAM];
         if (supplier != null) {
@@ -81,7 +81,7 @@ export class OAuthAuthProvider implements core.AuthProvider {
     public async getAuthRequest({
         endpointMetadata,
     }: {
-        endpointMetadata?: core.EndpointMetadata;
+        endpointMetadata?: core.EndpointMetadata | undefined;
     } = {}): Promise<core.AuthRequest> {
         const token = await this.getToken({ endpointMetadata });
 
@@ -92,7 +92,11 @@ export class OAuthAuthProvider implements core.AuthProvider {
         };
     }
 
-    private async getToken({ endpointMetadata }: { endpointMetadata?: core.EndpointMetadata } = {}): Promise<string> {
+    private async getToken({
+        endpointMetadata,
+    }: {
+        endpointMetadata?: core.EndpointMetadata | undefined;
+    } = {}): Promise<string> {
         if (this.accessToken && this.expiresAt > new Date()) {
             return this.accessToken;
         }
@@ -103,7 +107,11 @@ export class OAuthAuthProvider implements core.AuthProvider {
         return this.refresh({ endpointMetadata });
     }
 
-    private async refresh({ endpointMetadata }: { endpointMetadata?: core.EndpointMetadata } = {}): Promise<string> {
+    private async refresh({
+        endpointMetadata,
+    }: {
+        endpointMetadata?: core.EndpointMetadata | undefined;
+    } = {}): Promise<string> {
         this.refreshPromise = (async () => {
             try {
                 const clientId = await this.clientIdSupplier({ endpointMetadata });
@@ -147,7 +155,7 @@ export class OAuthTokenOverrideAuthProvider implements core.AuthProvider {
     public async getAuthRequest({
         endpointMetadata,
     }: {
-        endpointMetadata?: core.EndpointMetadata;
+        endpointMetadata?: core.EndpointMetadata | undefined;
     } = {}): Promise<core.AuthRequest> {
         const token = this.options[TOKEN_PARAM];
         if (token == null) {

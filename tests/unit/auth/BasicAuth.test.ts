@@ -3,7 +3,7 @@ import { BasicAuth } from "../../../src/core/auth/BasicAuth";
 describe("BasicAuth", () => {
     interface ToHeaderTestCase {
         description: string;
-        input: { username?: string; password?: string };
+        input: { username?: string | undefined; password?: string | undefined };
         expected: string | undefined;
     }
 

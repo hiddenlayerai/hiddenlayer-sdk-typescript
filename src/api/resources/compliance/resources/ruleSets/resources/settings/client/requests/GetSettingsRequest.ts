@@ -16,5 +16,5 @@ export interface GetSettingsRequest {
      * specify that settings response is enriched with a JSON schema that details the
      * constraints that apply for the entire object in the settings property
      */
-    overlay?: string;
+    overlay?: string | undefined;
 }

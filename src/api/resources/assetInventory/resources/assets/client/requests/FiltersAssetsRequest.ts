@@ -22,11 +22,11 @@ export interface FiltersAssetsRequest {
      * (malformed ones are still rejected with
      * `422 Unprocessable Entity`).
      */
-    annotating_service?: HiddenLayerApi.FiltersAssetsRequestAnnotatingService;
+    annotating_service?: HiddenLayerApi.FiltersAssetsRequestAnnotatingService | undefined;
     /**
      * Filter to the members of one project. Requires the `project:read`
      * scope in addition to `asset:read`. A project with no members, or
      * one inventory has never seen, matches nothing.
      */
-    project_id?: HiddenLayerApi.FiltersAssetsRequestProjectId;
+    project_id?: HiddenLayerApi.FiltersAssetsRequestProjectId | undefined;
 }

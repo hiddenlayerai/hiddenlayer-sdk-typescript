@@ -1,8 +1,8 @@
 import { base64Decode, base64Encode } from "../base64.js";
 
 export interface BasicAuth {
-    username?: string;
-    password?: string;
+    username?: string | undefined;
+    password?: string | undefined;
 }
 
 const BASIC_AUTH_HEADER_PREFIX = /^Basic /i;

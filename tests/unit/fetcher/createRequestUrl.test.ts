@@ -6,7 +6,7 @@ describe("Test createRequestUrl", () => {
     interface TestCase {
         description: string;
         baseUrl: string;
-        queryParams?: Record<string, any>;
+        queryParams?: Record<string, any> | undefined;
         expected: string;
     }
 

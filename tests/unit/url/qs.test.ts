@@ -34,7 +34,7 @@ describe("Test qs toQueryString", () => {
         interface ArrayTestCase {
             description: string;
             input: any;
-            options?: { arrayFormat?: "repeat" | "indices" | "comma" };
+            options?: { arrayFormat?: "repeat" | "indices" | "comma" | undefined } | undefined;
             expected: string;
         }
 
@@ -110,7 +110,7 @@ describe("Test qs toQueryString", () => {
         interface EncodingTestCase {
             description: string;
             input: any;
-            options?: { encode?: boolean };
+            options?: { encode?: boolean | undefined } | undefined;
             expected: string;
         }
 
@@ -150,7 +150,7 @@ describe("Test qs toQueryString", () => {
         interface MixedTestCase {
             description: string;
             input: any;
-            options?: { arrayFormat?: "repeat" | "indices" | "comma" };
+            options?: { arrayFormat?: "repeat" | "indices" | "comma" | undefined } | undefined;
             expected: string;
         }
 
@@ -245,7 +245,7 @@ describe("Test qs toQueryString", () => {
         interface CommaTestCase {
             description: string;
             input: any;
-            options?: { arrayFormat?: "comma"; encode?: boolean };
+            options?: { arrayFormat?: "comma" | undefined; encode?: boolean | undefined } | undefined;
             expected: string;
         }
 
@@ -341,7 +341,9 @@ describe("Test qs toQueryString", () => {
         interface OptionsTestCase {
             description: string;
             input: any;
-            options?: { arrayFormat?: "repeat" | "indices" | "comma"; encode?: boolean };
+            options?:
+                | { arrayFormat?: "repeat" | "indices" | "comma" | undefined; encode?: boolean | undefined }
+                | undefined;
             expected: string;
         }
 

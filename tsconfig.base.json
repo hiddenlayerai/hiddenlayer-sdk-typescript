@@ -10,7 +10,8 @@
         "outDir": "dist",
         "rootDir": "src",
         "isolatedModules": true,
-        "isolatedDeclarations": true
+        "isolatedDeclarations": true,
+        "exactOptionalPropertyTypes": true
     },
     "include": ["src"],
     "exclude": []

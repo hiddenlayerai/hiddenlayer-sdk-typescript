@@ -14,13 +14,13 @@ export declare namespace PassthroughRequest {
      */
     export interface RequestOptions {
         /** Override the default timeout for this request (in seconds). */
-        timeoutInSeconds?: number;
+        timeoutInSeconds?: number | undefined;
         /** Override the default number of retries for this request. */
-        maxRetries?: number;
+        maxRetries?: number | undefined;
         /** Additional headers to include in this request. */
-        headers?: Record<string, string>;
+        headers?: Record<string, string> | undefined;
         /** Abort signal for this request. */
-        abortSignal?: AbortSignal;
+        abortSignal?: AbortSignal | undefined;
     }
 
     /**
@@ -28,21 +28,21 @@ export declare namespace PassthroughRequest {
      */
     export interface ClientOptions {
         /** The base URL or environment for the client. */
-        environment?: Supplier<string>;
+        environment?: Supplier<string> | undefined;
         /** Override the base URL. */
-        baseUrl?: Supplier<string>;
+        baseUrl?: Supplier<string> | undefined;
         /** Default headers to include in requests. */
-        headers?: Record<string, unknown>;
+        headers?: Record<string, unknown> | undefined;
         /** Default maximum time to wait for a response in seconds. */
-        timeoutInSeconds?: number;
+        timeoutInSeconds?: number | undefined;
         /** Default number of times to retry the request. Defaults to 2. */
-        maxRetries?: number;
+        maxRetries?: number | undefined;
         /** A custom fetch function. */
-        fetch?: typeof fetch;
+        fetch?: typeof fetch | undefined;
         /** Logging configuration. */
-        logging?: LogConfig | Logger;
+        logging?: LogConfig | Logger | undefined;
         /** A function that returns auth headers. */
-        getAuthHeaders?: () => Promise<Record<string, string>>;
+        getAuthHeaders?: (() => Promise<Record<string, string>>) | undefined;
     }
 }
 

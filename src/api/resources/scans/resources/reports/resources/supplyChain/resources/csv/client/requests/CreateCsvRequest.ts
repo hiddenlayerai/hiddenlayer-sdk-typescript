@@ -15,23 +15,23 @@ import type * as HiddenLayerApi from "../../../../../../../../../../index.js";
  */
 export interface CreateCsvRequest {
     /** With true, the response keeps findings' threat types and advisories' severities, each file's `top_threat_type` and `top_severity` on the files endpoint, and each scan's `top_threat_type`, `findings_count` and `threat_types`, SARIF reports advisories that have a threat type, and the supply chain CSV export fills its `threat_type` column. Without it, they are left out, as they were before threat types. Ignored when threat types are disabled. Filters and sorts on threat types work without it. Any value other than true or false returns 400. Even with true, findings from scanners that predate threat types may have no `threat_type`. */
-    include_threat_types?: HiddenLayerApi.IncludeThreatTypes;
+    include_threat_types?: HiddenLayerApi.IncludeThreatTypes | undefined;
     /**
      * Comma-separated list of columns to include in the CSV export.
      * Allowed values: name, detections, scanned_on, policy_status, origin, region, provider, threat_level.
      * If not specified, defaults to: name, detections, scanned_on, policy_status, origin, threat_level.
      */
-    column_list?: string;
+    column_list?: string | undefined;
     /** Filter by model version IDs (comma-separated) */
-    model_version_ids?: string | string[];
+    model_version_ids?: string | string[] | undefined;
     /** Filter by model IDs (comma-separated) */
-    model_ids?: string | string[];
+    model_ids?: string | string[] | undefined;
     /** Filter scans with start time greater than or equal to this value */
-    start_time?: string;
+    start_time?: string | undefined;
     /** Filter scans with start time less than or equal to this value */
-    end_time?: string;
+    end_time?: string | undefined;
     /** Comma-separated severities. A scan matches when its highest detection severity is a listed severity. Advisories don't count. */
-    severity?: HiddenLayerApi.CreateCsvRequestSeverity;
+    severity?: HiddenLayerApi.CreateCsvRequestSeverity | undefined;
     /**
      * Comma-separated threat types. Returns 400 for an unknown value, when threat types are disabled, or with `severity`.
      * A scan matches when it has a finding of a listed type. `none` matches a done scan with no findings.
@@ -41,7 +41,7 @@ export interface CreateCsvRequest {
      * `sort` also accepts `top_severity`, which orders scans by the highest severity across all findings. Sorting by `severity` or `threat_level` uses the scan's highest detection severity.
      * `column_list` also accepts `threat_type`, with the header Threat Type: the scan's top threat type, as the scan list returns it. Its cells are empty unless `include_threat_types` is true and threat types are enabled. It is not a default column.
      */
-    threat_type?: HiddenLayerApi.ScanTopThreatType | HiddenLayerApi.ScanTopThreatType[];
+    threat_type?: HiddenLayerApi.ScanTopThreatType | HiddenLayerApi.ScanTopThreatType[] | undefined;
     /**
      * Comma-separated severities: critical, high, medium, low, safe. Returns 400 for any other value, when threat types are disabled, or with `severity`.
      * Alone it matches when any of the scan's threat types has a listed highest severity.
@@ -50,31 +50,32 @@ export interface CreateCsvRequest {
      */
     finding_severity?:
         | HiddenLayerApi.scans.reports.supplyChain.CreateCsvRequestFindingSeverityItem
-        | HiddenLayerApi.scans.reports.supplyChain.CreateCsvRequestFindingSeverityItem[];
+        | HiddenLayerApi.scans.reports.supplyChain.CreateCsvRequestFindingSeverityItem[]
+        | undefined;
     /** Filter by scan status (comma-separated) */
-    status?: string | string[];
+    status?: string | string[] | undefined;
     /** Filter by compliance status (comma-separated) */
-    compliance_status?: HiddenLayerApi.PolicyStatus | HiddenLayerApi.PolicyStatus[];
+    compliance_status?: HiddenLayerApi.PolicyStatus | HiddenLayerApi.PolicyStatus[] | undefined;
     /** Filter by request source (comma-separated) */
-    request_source?: HiddenLayerApi.ScanJobRequestSource | HiddenLayerApi.ScanJobRequestSource[];
+    request_source?: HiddenLayerApi.ScanJobRequestSource | HiddenLayerApi.ScanJobRequestSource[] | undefined;
     /** Filter by scanner version */
-    scanner_version?: string;
+    scanner_version?: string | undefined;
     /** Filter by detection category */
-    detection_category?: string;
+    detection_category?: string | undefined;
     /** Filter by model name (supports exact match or contains) */
-    model_name?: HiddenLayerApi.CreateCsvRequestModelName;
+    model_name?: HiddenLayerApi.CreateCsvRequestModelName | undefined;
     /** Filter by model source */
-    source?: HiddenLayerApi.CreateCsvRequestSource;
+    source?: HiddenLayerApi.CreateCsvRequestSource | undefined;
     /** Only return latest scan result per model version */
-    latest_per_model_version_only?: boolean;
+    latest_per_model_version_only?: boolean | undefined;
     /** Filter by asset region */
-    region?: string;
+    region?: string | undefined;
     /** Filter by model provider */
-    provider?: string;
+    provider?: string | undefined;
     /** Maximum number of rows to export. */
-    limit?: number;
+    limit?: number | undefined;
     /** Number of rows to skip. */
-    offset?: number;
+    offset?: number | undefined;
     /**
      * Sort results by specified field. Prefix with `+` for ascending order, `-` or no prefix for descending.
      * Supported fields: name, detections, scanned_on, policy_status, origin, region, provider, threat_level, start_time, model_name, severity, status.
@@ -83,5 +84,5 @@ export interface CreateCsvRequest {
      *
      * Note: If multiple sort parameters are provided, only the first one will be applied.
      */
-    sort?: string | string[];
+    sort?: string | string[] | undefined;
 }

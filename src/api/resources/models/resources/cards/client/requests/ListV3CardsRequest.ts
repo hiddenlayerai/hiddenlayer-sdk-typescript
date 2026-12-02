@@ -10,29 +10,32 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListV3CardsRequest {
     /** substring match on model name */
-    model_name?: HiddenLayerApi.ListV3CardsRequestModelName;
+    model_name?: HiddenLayerApi.ListV3CardsRequestModelName | undefined;
     /** match on models created between dates */
-    model_created?: HiddenLayerApi.ListV3CardsRequestModelCreated;
+    model_created?: HiddenLayerApi.ListV3CardsRequestModelCreated | undefined;
     /** Deprecated - use ModelCardAIDRThreatLevel(aidr_threat_level) instead */
     aidr_severity?:
         | HiddenLayerApi.models.ListV3CardsRequestAidrSeverityItem
-        | HiddenLayerApi.models.ListV3CardsRequestAidrSeverityItem[];
+        | HiddenLayerApi.models.ListV3CardsRequestAidrSeverityItem[]
+        | undefined;
     aidr_threat_level?:
         | HiddenLayerApi.models.ListV3CardsRequestAidrThreatLevelItem
-        | HiddenLayerApi.models.ListV3CardsRequestAidrThreatLevelItem[];
+        | HiddenLayerApi.models.ListV3CardsRequestAidrThreatLevelItem[]
+        | undefined;
     /** filter by aidr enabled */
-    aidr_status?: HiddenLayerApi.AidrStatus;
-    modscan_severity?: HiddenLayerApi.ModelCardScanSafeUnsafe | HiddenLayerApi.ModelCardScanSafeUnsafe[];
-    modscan_status?: HiddenLayerApi.AidrStatus;
+    aidr_status?: HiddenLayerApi.AidrStatus | undefined;
+    modscan_severity?: HiddenLayerApi.ModelCardScanSafeUnsafe | HiddenLayerApi.ModelCardScanSafeUnsafe[] | undefined;
+    modscan_status?: HiddenLayerApi.AidrStatus | undefined;
     /** substring and full match on model source */
-    source?: HiddenLayerApi.ListV3CardsRequestSource;
+    source?: HiddenLayerApi.ListV3CardsRequestSource | undefined;
     provider?:
         | HiddenLayerApi.models.ListV3CardsRequestProviderItem
-        | HiddenLayerApi.models.ListV3CardsRequestProviderItem[];
+        | HiddenLayerApi.models.ListV3CardsRequestProviderItem[]
+        | undefined;
     /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit;
+    limit?: HiddenLayerApi.Limit | undefined;
     /** Begin returning the results from this offset */
-    offset?: number;
+    offset?: number | undefined;
     /** allow sorting by model name or created at timestamp, ascending (+) or the default descending (-) */
-    sort?: string;
+    sort?: string | undefined;
 }

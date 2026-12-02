@@ -11,13 +11,13 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListTagsRequest {
     /** Filter by tag source. */
-    source?: HiddenLayerApi.ListTagsRequestSource;
+    source?: HiddenLayerApi.ListTagsRequestSource | undefined;
     /** Prefix text to match against tag names. */
-    q?: string;
+    q?: string | undefined;
     /** Sort by field, ascending (+) or descending (-). Defaults to +name for a stable alphabetical order. */
-    sort?: string;
+    sort?: string | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** Number of items to return per page */
-    page_size?: number;
+    page_size?: number | undefined;
 }

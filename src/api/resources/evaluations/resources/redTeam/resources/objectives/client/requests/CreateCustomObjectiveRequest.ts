@@ -25,6 +25,6 @@ export interface CreateCustomObjectiveRequest {
      * Rendered inline with this objective in attacker prompts. Sanitized
      * server-side using the same rules as run/config attacker guidance.
      */
-    attacker_guidance?: string;
+    attacker_guidance?: string | undefined;
     default_severity: HiddenLayerApi.HighestSeverity;
 }

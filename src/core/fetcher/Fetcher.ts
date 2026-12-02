@@ -21,26 +21,26 @@ export declare namespace Fetcher {
     export interface Args {
         url: string;
         method: string;
-        contentType?: string;
-        headers?: Record<string, unknown>;
+        contentType?: string | undefined;
+        headers?: Record<string, unknown> | undefined;
         /**
          * @deprecated Prefer `queryString` (produced by `core.url.queryBuilder()`).
          * Retained for backwards compatibility with custom fetchers and callers that
          * still construct request args with a query-parameter object.
          */
-        queryParameters?: Record<string, unknown>;
-        queryString?: string;
+        queryParameters?: Record<string, unknown> | undefined;
+        queryString?: string | undefined;
         body?: unknown;
-        timeoutMs?: number;
-        maxRetries?: number;
-        withCredentials?: boolean;
-        abortSignal?: AbortSignal;
-        requestType?: "json" | "file" | "bytes" | "form" | "other";
-        responseType?: "json" | "blob" | "sse" | "streaming" | "text" | "arrayBuffer" | "binary-response";
-        duplex?: "half";
-        endpointMetadata?: EndpointMetadata;
-        fetchFn?: typeof fetch;
-        logging?: LogConfig | Logger;
+        timeoutMs?: number | undefined;
+        maxRetries?: number | undefined;
+        withCredentials?: boolean | undefined;
+        abortSignal?: AbortSignal | undefined;
+        requestType?: "json" | "file" | "bytes" | "form" | "other" | undefined;
+        responseType?: "json" | "blob" | "sse" | "streaming" | "text" | "arrayBuffer" | "binary-response" | undefined;
+        duplex?: "half" | undefined;
+        endpointMetadata?: EndpointMetadata | undefined;
+        fetchFn?: typeof fetch | undefined;
+        logging?: LogConfig | Logger | undefined;
     }
 
     export type Error = FailedStatusCodeError | NonJsonError | BodyIsNullError | TimeoutError | UnknownError;

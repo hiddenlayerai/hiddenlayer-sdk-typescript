@@ -15,8 +15,8 @@ import type * as HiddenLayerApi from "../../../../index.js";
  */
 export interface InteractionsRequest {
     /** The ID or alias for the Project to govern the request processing. */
-    "HL-Project-Id"?: string;
+    "HL-Project-Id"?: string | undefined;
     metadata: HiddenLayerApi.InteractionsMetadata;
-    input?: HiddenLayerApi.InteractionsInput;
-    output?: HiddenLayerApi.InteractionsOutput;
+    input?: HiddenLayerApi.InteractionsInput | undefined;
+    output?: HiddenLayerApi.InteractionsOutput | undefined;
 }

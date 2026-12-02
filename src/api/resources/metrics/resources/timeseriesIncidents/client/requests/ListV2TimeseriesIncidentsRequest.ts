@@ -19,7 +19,7 @@ export interface ListV2TimeseriesIncidentsRequest {
      *
      * [ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
      */
-    end_timestamp?: string;
+    end_timestamp?: string | undefined;
     /** Filters results to only inferences that are associated with the specified requester ID. */
-    requester_id?: string;
+    requester_id?: string | undefined;
 }

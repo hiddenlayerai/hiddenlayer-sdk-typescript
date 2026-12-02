@@ -6,9 +6,9 @@ describe("Test getResponseBody", () => {
     interface SimpleTestCase {
         description: string;
         responseData: string | Record<string, any>;
-        responseType?: "blob" | "sse" | "streaming" | "text";
+        responseType?: "blob" | "sse" | "streaming" | "text" | undefined;
         expected: any;
-        skipCondition?: () => boolean;
+        skipCondition?: (() => boolean) | undefined;
     }
 
     const simpleTestCases: SimpleTestCase[] = [
@@ -78,7 +78,7 @@ describe("Test getResponseBody", () => {
             const mockStream = new ReadableStream();
             const mockResponse = new Response(mockStream);
             const result = (await getResponseBody(mockResponse, "sse")) as ReadableStream & {
-                __fern_response_ref?: Response;
+                __fern_response_ref?: Response | undefined;
             };
             // Pins the parent Response so undici's FinalizationRegistry can't GC it and cancel the stream.
             expect(result.__fern_response_ref).toBe(mockResponse);
@@ -114,7 +114,7 @@ describe("Test getResponseBody", () => {
         const mockStream = new ReadableStream();
         const mockResponse = new Response(mockStream);
         const result = (await getResponseBody(mockResponse, "streaming")) as ReadableStream & {
-            __fern_response_ref?: Response;
+            __fern_response_ref?: Response | undefined;
         };
         expect(result.__fern_response_ref).toBe(mockResponse);
         const descriptor = Object.getOwnPropertyDescriptor(result, "__fern_response_ref");

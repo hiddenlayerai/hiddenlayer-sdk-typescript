@@ -8,10 +8,10 @@ import type * as HiddenLayerApi from "../../../../../../../../index.js";
  */
 export interface ListSettingsRequest {
     /** filter by settings category name as a query parameter */
-    category?: HiddenLayerApi.ListSettingsRequestCategory;
+    category?: HiddenLayerApi.ListSettingsRequestCategory | undefined;
     /**
      * specify that settings response is enriched with a JSON schema that details the
      * constraints that apply for the entire object in the settings property
      */
-    overlay?: string;
+    overlay?: string | undefined;
 }

@@ -69,6 +69,6 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface CreateRuleSetsRequest {
     /** When `true`, disables the tenant's currently active custom rule set as part of creating this one, so this rule set becomes the tenant's sole active custom policy. Defaults to `false`, which leaves any currently active custom rule set untouched. */
-    replace_active_policy?: boolean;
+    replace_active_policy?: boolean | undefined;
     body: HiddenLayerApi.RuleSet;
 }

@@ -9,5 +9,5 @@ export type EndpointMetadata = {
     /**
      * An array of security scheme collections. Each collection represents an alternative way to authenticate.
      */
-    security?: SecuritySchemeCollection[];
+    security?: SecuritySchemeCollection[] | undefined;
 };

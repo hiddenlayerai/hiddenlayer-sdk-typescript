@@ -52,8 +52,8 @@ interface BuildStage {
 }
 
 export interface HttpHandlerBuilderOptions {
-    onBuild?: (handler: HttpHandler) => void;
-    once?: boolean;
+    onBuild?: ((handler: HttpHandler) => void) | undefined;
+    once?: boolean | undefined;
 }
 
 class RequestBuilder implements MethodStage, RequestHeadersStage, RequestBodyStage, ResponseStage {
@@ -61,7 +61,7 @@ class RequestBuilder implements MethodStage, RequestHeadersStage, RequestBodySta
     private _baseUrl: string = "";
     private path: string = "/";
     private readonly predicates: ((resolver: HttpResponseResolver) => HttpResponseResolver)[] = [];
-    private readonly handlerOptions?: HttpHandlerBuilderOptions;
+    private readonly handlerOptions?: HttpHandlerBuilderOptions | undefined;
 
     constructor(options?: HttpHandlerBuilderOptions) {
         this.handlerOptions = options;
@@ -161,7 +161,7 @@ class ResponseBuilder implements ResponseStatusStage, ResponseHeaderStage, Respo
     private readonly method: HttpMethod;
     private readonly url: string;
     private readonly requestPredicates: ((resolver: HttpResponseResolver) => HttpResponseResolver)[];
-    private readonly handlerOptions?: HttpHandlerBuilderOptions;
+    private readonly handlerOptions?: HttpHandlerBuilderOptions | undefined;
 
     private responseStatusCode: number = 200;
     private responseHeaders: Record<string, string> = {};

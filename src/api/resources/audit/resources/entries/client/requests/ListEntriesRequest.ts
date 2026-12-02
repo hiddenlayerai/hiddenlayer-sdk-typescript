@@ -11,19 +11,19 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  */
 export interface ListEntriesRequest {
     /** Filter audit entries by time range */
-    start_time?: string;
+    start_time?: string | undefined;
     /** Filter audit entries by time range */
-    end_time?: string;
+    end_time?: string | undefined;
     /** Filter audit entries by a role in `assigned_roles` */
-    role?: string;
+    role?: string | undefined;
     /** Filter audit entries by action */
-    action?: string;
+    action?: string | undefined;
     /** Filter audit entries by resource_type */
-    resource_type?: string;
+    resource_type?: string | undefined;
     /** Filter audit entries by actor_type. `CLIENT_CREDENTIAL` and `API_KEY` return the same entries; neither returns Static API Key actions. */
-    actor_type?: HiddenLayerApi.ActorType;
+    actor_type?: HiddenLayerApi.ActorType | undefined;
     /** Search for audit entries by text (searches user, role, action, resource type) */
-    search?: string;
-    limit?: number;
-    offset?: number;
+    search?: string | undefined;
+    limit?: number | undefined;
+    offset?: number | undefined;
 }

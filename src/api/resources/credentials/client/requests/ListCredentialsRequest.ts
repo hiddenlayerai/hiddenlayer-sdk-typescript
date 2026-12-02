@@ -6,5 +6,5 @@
  */
 export interface ListCredentialsRequest {
     /** A comma-separated list of optional fields to embed in the response. Currently, the only supported value is `created_by_user`. */
-    embed?: string;
+    embed?: string | undefined;
 }

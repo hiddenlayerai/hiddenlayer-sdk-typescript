@@ -8,8 +8,8 @@
  */
 export interface SensorSorItemCreateRequest {
     plaintext_name: string;
-    version?: number;
-    active?: boolean;
-    tags?: Record<string, unknown>;
-    adhoc?: boolean;
+    version?: number | undefined;
+    active?: boolean | undefined;
+    tags?: Record<string, unknown> | undefined;
+    adhoc?: boolean | undefined;
 }

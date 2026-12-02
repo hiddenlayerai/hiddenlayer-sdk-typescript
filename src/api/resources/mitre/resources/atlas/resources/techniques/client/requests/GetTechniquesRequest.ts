@@ -10,5 +10,5 @@ export interface GetTechniquesRequest {
     /** MITRE Atlas (Sub)Technique ID */
     technique_id: string;
     /** Include sub-techniques */
-    include_sub_techniques?: boolean;
+    include_sub_techniques?: boolean | undefined;
 }

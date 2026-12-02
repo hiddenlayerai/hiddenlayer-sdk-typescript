@@ -12,11 +12,11 @@ export interface ValuesCustomTagsRequest {
     /** The custom tag name. */
     tag_name: string;
     /** Sort by field, ascending (+) or descending (-). Defaults to +value for a stable alphabetical order. */
-    sort?: string;
+    sort?: string | undefined;
     /** Prefix text to match against tag values. */
-    q?: string;
+    q?: string | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /** Number of items to return per page */
-    page_size?: number;
+    page_size?: number | undefined;
 }

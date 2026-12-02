@@ -21,9 +21,9 @@ export interface ListTimeseriesScansRequest {
      *
      * [ISO-8601](https://www.w3.org/TR/NOTE-datetime) formatted string.
      */
-    end_timestamp?: string;
+    end_timestamp?: string | undefined;
     /** Filters results to only inferences that are associated with the specified requester ID. */
-    requester_id?: string;
+    requester_id?: string | undefined;
     /** Controls the granularity of the time series aggregation. If not provided, the bin size is determined using the date range. */
-    bin_size?: HiddenLayerApi.metrics.ListTimeseriesScansRequestBinSize;
+    bin_size?: HiddenLayerApi.metrics.ListTimeseriesScansRequestBinSize | undefined;
 }

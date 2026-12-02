@@ -14,13 +14,13 @@ export interface ListFilesResultsRequest {
     /** A Model Scan ID */
     scan_id: string;
     /** With true, the response keeps findings' threat types and advisories' severities, each file's `top_threat_type` and `top_severity` on the files endpoint, and each scan's `top_threat_type`, `findings_count` and `threat_types`, SARIF reports advisories that have a threat type, and the supply chain CSV export fills its `threat_type` column. Without it, they are left out, as they were before threat types. Ignored when threat types are disabled. Filters and sorts on threat types work without it. Any value other than true or false returns 400. Even with true, findings from scanners that predate threat types may have no `threat_type`. */
-    include_threat_types?: HiddenLayerApi.IncludeThreatTypes;
+    include_threat_types?: HiddenLayerApi.IncludeThreatTypes | undefined;
     /** When true, only return files that have detections */
-    has_detections?: boolean;
+    has_detections?: boolean | undefined;
     /** Number of items to return per page */
-    page_size?: number;
+    page_size?: number | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
-    cursor?: string;
+    cursor?: string | undefined;
     /**
      * Comma-separated sort fields, each ascending (`+`) or descending (`-` or no prefix).
      * Ties are broken by file path as shown, then by file result ID, both ascending unless the sort already includes them. A hidden path sorts by its label, such as "Customer Model".
@@ -29,5 +29,5 @@ export interface ListFilesResultsRequest {
      * - `file_path`: by file path.
      * An unknown sort field returns 422.
      */
-    sort?: string;
+    sort?: string | undefined;
 }

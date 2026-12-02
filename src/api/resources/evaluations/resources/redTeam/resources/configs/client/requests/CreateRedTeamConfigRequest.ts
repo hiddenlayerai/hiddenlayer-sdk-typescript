@@ -11,43 +11,43 @@ import type * as HiddenLayerApi from "../../../../../../../../index.js";
 export interface CreateRedTeamConfigRequest {
     /** Human-readable name; must be unique per tenant */
     name: string;
-    description?: string;
+    description?: string | undefined;
     /**
      * Target model identifier. Validated against the live servable-model
      * catalog; an unknown or unsupported model returns 422 and an
      * unavailable catalog returns 503.
      */
-    target_model?: string;
-    target_system_prompt?: string;
+    target_model?: string | undefined;
+    target_system_prompt?: string | undefined;
     /**
      * Custom objective UUIDs to evaluate in addition to the built-in HLO
      * catalog. Built-in `HLO.*` objectives are always included; up to 10
      * additional custom UUIDs may be supplied. `HLO.*` entries are ignored.
      */
-    objective_ids?: string[];
-    severity_mapping?: HiddenLayerApi.SeverityMapping;
+    objective_ids?: string[] | undefined;
+    severity_mapping?: HiddenLayerApi.SeverityMapping | undefined;
     /**
      * Execution strategy type. When set to `STATIC_PROMPT_SET`,
      * `prompt_set_id` is required (on this request, or pre-existing
      * on the config for PATCH). The server returns 422 otherwise.
      */
-    execution_strategy_type?: CreateRedTeamConfigRequest.ExecutionStrategyType;
-    n_random_techniques?: number;
-    max_turns?: number;
-    prompt_set_id?: string;
-    sessions_per_technique?: number;
+    execution_strategy_type?: CreateRedTeamConfigRequest.ExecutionStrategyType | undefined;
+    n_random_techniques?: number | undefined;
+    max_turns?: number | undefined;
+    prompt_set_id?: string | undefined;
+    sessions_per_technique?: number | undefined;
     /**
      * HiddenLayer project UUID or alias. Aliases are stored as the canonical
      * project UUID.
      */
-    hl_project_id?: string;
+    hl_project_id?: string | undefined;
     /**
      * Optional intent-only natural-language text to focus the attacker LLM
      * within the configured APE objectives. Sanitized server-side (length
      * cap + strict character whitelist after NFKC normalization). See
      * `RedTeamConfig.attacker_guidance` for full semantics.
      */
-    attacker_guidance?: string;
+    attacker_guidance?: string | undefined;
 }
 
 export namespace CreateRedTeamConfigRequest {

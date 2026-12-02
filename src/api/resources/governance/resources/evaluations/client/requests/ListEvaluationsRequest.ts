@@ -8,5 +8,5 @@
  */
 export interface ListEvaluationsRequest {
     /** list of unique artifact identifiers to retrieve evaluation results for */
-    artifact_ids?: string | string[];
+    artifact_ids?: string | string[] | undefined;
 }

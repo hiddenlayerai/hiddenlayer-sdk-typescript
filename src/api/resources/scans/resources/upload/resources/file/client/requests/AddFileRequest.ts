@@ -17,10 +17,10 @@ export interface AddFileRequest {
      * File name. One of `file-name` or `file-name-base64` must be provided.
      * When `file-name-base64` is present it takes precedence; otherwise this value is used.
      */
-    "file-name"?: string;
+    "file-name"?: string | undefined;
     /**
      * UTF-8 friendly base64-encoded file name. Optional; when omitted, the server uses the `file-name` header.
      * One of `file-name` or `file-name-base64` must be provided.
      */
-    "file-name-base64"?: string;
+    "file-name-base64"?: string | undefined;
 }
