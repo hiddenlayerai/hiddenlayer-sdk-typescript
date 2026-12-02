@@ -1009,6 +1009,8 @@ describe("RedTeamClient", () => {
                     },
                 },
                 analysis: {
+                    status: "COMPLETED",
+                    error: "error",
                     message: "message",
                     insights: [
                         {
