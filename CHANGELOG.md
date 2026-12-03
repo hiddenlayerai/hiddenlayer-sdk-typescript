@@ -1,6 +1,14 @@
 # Changelog
 
 
+## 4.3.1
+
+### Patch Changes
+
+- [#398](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/398) [`ccec4cb`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/ccec4cb2c9db9d8f92e2be4d39ad40c041bffa4e) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
+- [#399](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/399) [`7e026a5`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/7e026a59aa14f679b3144f0008fb67b1a1bf21ec) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+
 ## 4.3.0
 
 ### Minor Changes
