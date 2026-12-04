@@ -1,7 +1,7 @@
 # .github/workflows/publish-npm.yml
 #
-# Release flow, copied from visiblelayer (PLT-1360) by hl-sdk-gen's SDK repo
-# template (PLT-1425): publishing the bot's draft release consumes the pending
+# Release flow, copied from visiblelayer by hl-sdk-gen's SDK repo
+# template: publishing the bot's draft release consumes the pending
 # changesets, publishes to npm, and commits the version bump to main as
 # HL-OpenSource-Exporter. Guards fail the run, before anything is published or
 # committed, when the release doesn't match the changeset state.
@@ -251,7 +251,7 @@ jobs:
       - name: Mint HL-OpenSource-Exporter token
         id: app
         # app-token-action is private to hiddenlayer-engineering, so a hiddenlayerai repo can't use it.
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: Iv23liEbo0PaG2pWfdGX # HL-OpenSource-Exporter, from app-token-action's registry
           private-key: ${{ secrets.OS_EXPORTER_APP_PRIVATE_KEY }}

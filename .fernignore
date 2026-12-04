@@ -8,7 +8,7 @@ docs/
 LICENSE
 SECURITY.md
 # Safe only because hl-sdk-gen deletes a fern/sdk with no open PR before Fern pushes, and replaces
-# its own changeset when it updates an open one (PLT-1422): Fern's push keeps whatever is here.
+# its own changeset when it updates an open one: Fern's push keeps whatever is here.
 .changeset/
 # package.json isn't listed: Fern writes the version into it.
 # scripts/ holds generated files too, so only the release scripts are listed.
@@ -19,7 +19,7 @@ scripts/verify-package.mjs
 # Fern's doesn't ignore the .yarn/ install state Yarn 4 writes.
 .gitignore
 
-# Wrapper code and its tests (PLT-1429)
+# Wrapper code and its tests
 # src/index.ts exports the wrapper in place of Fern's client, per Fern's TypeScript custom-code guide.
 src/index.ts
 src/wrapper/
@@ -30,5 +30,5 @@ tests/lib/
 tests/security/
 tests/__mocks__/
 
-# Fern's token mock expires at once and fails every paginated wire test (PLT-1610); drop when Fern fixes it.
+# Fern's token mock expires at once and fails every paginated wire test; drop when Fern fixes it.
 tests/wire/mockAuth.ts

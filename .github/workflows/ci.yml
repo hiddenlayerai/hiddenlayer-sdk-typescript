@@ -2,7 +2,7 @@
 #
 # Builds the package and runs its tests on every PR and every push to main:
 # the generated client with Fern's unit and wire tests, and the wrapper with
-# its own (PLT-1429). Fern PRs merge on green, so this is the gate between a
+# its own. Fern PRs merge on green, so this is the gate between a
 # generation and main.
 #
 # Invariants:

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Pre-publish package verification (Guard 3), copied from visiblelayer
- * (PLT-1360) by hl-sdk-gen's SDK repo template (PLT-1425).
+ * by hl-sdk-gen's SDK repo template.
  *
  * Asserts that the tarball `npm publish` would ship from the repo root
  * contains every file referenced by package.json `exports` (all
