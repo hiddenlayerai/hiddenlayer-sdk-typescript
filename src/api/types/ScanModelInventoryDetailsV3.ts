@@ -9,8 +9,11 @@ export interface ScanModelInventoryDetailsV3 {
     model_version?: string | undefined;
     /** source (provider) info */
     model_source?: string | undefined;
-    /** Location to be scanned */
-    requested_scan_location: string;
+    /**
+     * Location that was scanned. Absent when the scan has no files, as for a model
+     * hosted by a provider, which `provider_details` identifies instead.
+     */
+    requested_scan_location?: string | undefined;
     /** URL or path to the model files, if available */
     file_location?: string | undefined;
     provider_details?: HiddenLayerApi.ProviderDetails | undefined;
