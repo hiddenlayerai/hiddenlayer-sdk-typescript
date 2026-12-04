@@ -1,6 +1,14 @@
 # Changelog
 
 
+## 5.0.0
+
+### Major Changes
+
+- [#402](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/pull/402) [`e1d0e06`](https://github.com/hiddenlayerai/hiddenlayer-sdk-typescript/commit/e1d0e06f921f207e856f5c3c4b0e0f92ba7451de) Thanks [@hiddenlayer-opensource-exporter](https://github.com/apps/hiddenlayer-opensource-exporter)! - Generated from the API specification
+  
+  - changed: response type ScanModelInventoryDetailsV3 field requested_scan_location type `string` → `optional<string>`, returned by client.scans.jobs.list and 2 more
+
 ## 4.3.1
 
 ### Patch Changes
