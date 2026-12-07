@@ -4,8 +4,8 @@ import type * as HiddenLayerApi from "../index.js";
 
 /**
  * The policy outcome for the evaluated interactions. Carries the enforcement
- * action, threat level, any detections produced by detection rules against
- * `evaluated_interaction`, and the effective payload the caller should forward.
+ * action, threat level, any detections produced by detection rules, and the
+ * effective payload the caller should forward.
  */
 export interface InteractionEvaluationOutcome {
     /**
