@@ -16,11 +16,7 @@ describe("UploadClient", () => {
             clientSecret: "test_client_secret",
             environment: server.baseUrl,
         });
-        const rawRequestBody = {
-            model_version: "model_version",
-            model_name: "model_name",
-            requesting_entity: "requesting_entity",
-        };
+        const rawRequestBody = { requesting_entity: "requesting_entity" };
         const rawResponseBody = { scan_id: "scan_id" };
 
         server
@@ -33,8 +29,6 @@ describe("UploadClient", () => {
             .build();
 
         const response = await client.scans.upload.start({
-            model_version: "model_version",
-            model_name: "model_name",
             requesting_entity: "requesting_entity",
         });
         expect(response).toEqual(rawResponseBody);
@@ -50,11 +44,7 @@ describe("UploadClient", () => {
             clientSecret: "test_client_secret",
             environment: server.baseUrl,
         });
-        const rawRequestBody = {
-            model_version: "model_version",
-            model_name: "model_name",
-            requesting_entity: "requesting_entity",
-        };
+        const rawRequestBody = { requesting_entity: "requesting_entity" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -68,8 +58,6 @@ describe("UploadClient", () => {
 
         await expect(async () => {
             return await client.scans.upload.start({
-                model_version: "model_version",
-                model_name: "model_name",
                 requesting_entity: "requesting_entity",
             });
         }).rejects.toThrow(HiddenLayerApi.BadRequestError);
@@ -85,11 +73,7 @@ describe("UploadClient", () => {
             clientSecret: "test_client_secret",
             environment: server.baseUrl,
         });
-        const rawRequestBody = {
-            model_version: "model_version",
-            model_name: "model_name",
-            requesting_entity: "requesting_entity",
-        };
+        const rawRequestBody = { requesting_entity: "requesting_entity" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -103,8 +87,6 @@ describe("UploadClient", () => {
 
         await expect(async () => {
             return await client.scans.upload.start({
-                model_version: "model_version",
-                model_name: "model_name",
                 requesting_entity: "requesting_entity",
             });
         }).rejects.toThrow(HiddenLayerApi.UnprocessableEntityError);

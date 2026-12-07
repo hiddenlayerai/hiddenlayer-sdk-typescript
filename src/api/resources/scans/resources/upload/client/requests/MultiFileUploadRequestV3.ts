@@ -5,16 +5,14 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
 /**
  * @example
  *     {
- *         model_version: "model_version",
- *         model_name: "model_name",
  *         requesting_entity: "requesting_entity"
  *     }
  */
 export interface MultiFileUploadRequestV3 {
-    /** Model version */
-    model_version: string;
-    /** Model name */
-    model_name: string;
+    /** Model version. When omitted or empty, the current Unix time in nanoseconds is used. */
+    model_version?: string | undefined;
+    /** Model name. When omitted or empty, a name of the form `model-<uuid>` is generated. */
+    model_name?: string | undefined;
     /** Requesting entity */
     requesting_entity: string;
     /** Requested location alias */
