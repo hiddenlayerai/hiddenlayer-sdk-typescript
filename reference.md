@@ -12536,8 +12536,6 @@ const response = page.response;
 
 ```typescript
 await client.scans.upload.start({
-    model_version: "model_version",
-    model_name: "model_name",
     requesting_entity: "requesting_entity"
 });
 
