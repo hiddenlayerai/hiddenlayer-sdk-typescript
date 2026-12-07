@@ -3,4 +3,6 @@
 export interface UnprocessableEntityErrorBody {
     /** A message describing what caused the validation error */
     error: string;
+    /** Which input was rejected and why */
+    details?: string | undefined;
 }
