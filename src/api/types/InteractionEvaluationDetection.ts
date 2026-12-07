@@ -4,10 +4,9 @@ import type * as HiddenLayerApi from "../index.js";
 
 /**
  * A security detection from policy evaluation with risk assessment.
- * Detections are composite results produced by detection rules running against
- * the evaluation context (`evaluated_interaction`). Supporting evidence is not
- * duplicated on the detection itself — it is observable in `evaluated_interaction`
- * via the signals and findings that the rule matched.
+ * Detections are composite results produced by detection rules. Supporting
+ * evidence is not duplicated on the detection itself — it is observable in
+ * `evaluated_interaction` via the signals and findings that the rule matched.
  */
 export interface InteractionEvaluationDetection {
     /** The unique identifier for the detection rule that produced this detection. */
