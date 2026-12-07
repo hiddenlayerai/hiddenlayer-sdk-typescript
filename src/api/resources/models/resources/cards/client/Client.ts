@@ -30,6 +30,7 @@ export class CardsClient {
      * @param {CardsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link errors.HiddenLayerError}
      * @throws {@link errors.HiddenLayerTimeoutError}
      *
@@ -129,6 +130,11 @@ export class CardsClient {
                                 _response.error.body as unknown,
                                 _response.rawResponse,
                             );
+                        case 422:
+                            throw new HiddenLayerApi.UnprocessableEntityError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
                         default:
                             throw new errors.HiddenLayerError({
                                 statusCode: _response.error.statusCode,
@@ -177,6 +183,7 @@ export class CardsClient {
      * @param {CardsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link errors.HiddenLayerError}
      * @throws {@link errors.HiddenLayerTimeoutError}
      *
@@ -275,6 +282,11 @@ export class CardsClient {
                     switch (_response.error.statusCode) {
                         case 400:
                             throw new HiddenLayerApi.BadRequestError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        case 422:
+                            throw new HiddenLayerApi.UnprocessableEntityError(
                                 _response.error.body as unknown,
                                 _response.rawResponse,
                             );

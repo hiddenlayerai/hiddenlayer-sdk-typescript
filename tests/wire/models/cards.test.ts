@@ -66,6 +66,26 @@ describe("CardsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.BadRequestError);
     });
 
+    test("list_v3 (3)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/models/v3/cards").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.models.cards.listV3();
+        }).rejects.toThrow(HiddenLayerApi.UnprocessableEntityError);
+    });
+
     test("list (1)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
@@ -129,6 +149,26 @@ describe("CardsClient", () => {
         await expect(async () => {
             return await client.models.cards.list();
         }).rejects.toThrow(HiddenLayerApi.BadRequestError);
+    });
+
+    test("list (3)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/models/v4/cards").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.models.cards.list();
+        }).rejects.toThrow(HiddenLayerApi.UnprocessableEntityError);
     });
 
     test("suggestions (1)", async () => {
