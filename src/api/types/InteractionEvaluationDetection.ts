@@ -9,10 +9,10 @@ import type * as HiddenLayerApi from "../index.js";
  * `evaluated_interaction` via the signals and findings that the rule matched.
  */
 export interface InteractionEvaluationDetection {
-    /** The unique identifier for the detection rule that produced this detection. */
+    /** The ID of the detection rule. */
     rule_id?: string | undefined;
-    /** The human-readable name of the detection rule (e.g., prompt_injection, sensitive_pii_exposed). */
+    /** The human-readable name of the detection rule. */
     rule_name: string;
     /** Categorical risk level for this detection. */
-    risk_level: HiddenLayerApi.TriageSeverity;
+    risk_level: HiddenLayerApi.ThreatLevel;
 }

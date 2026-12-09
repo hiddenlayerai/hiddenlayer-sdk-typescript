@@ -2,59 +2,80 @@
 
 import type * as HiddenLayerApi from "../index.js";
 
-export interface GetProjectItem extends HiddenLayerApi.ProjectId, HiddenLayerApi.ProjectAlias {
+export interface GetProjectItem extends HiddenLayerApi.ProjectId {
+    /**
+     * Alias to the project ID. An empty value means that the project has no alias.
+     * The alias cannot be the ID of a different project. On update, an omitted value removes the alias.
+     */
+    project_alias: string;
+    /** On update, an omitted object removes the stored values. */
+    escalation_details: GetProjectItem.EscalationDetails;
     /**
      * Enables detect-only runtime evaluation for this project without blocking or redaction.
      * On creation, omission sets false; this setting is never inherited from the default project.
      * On update, omission preserves the stored value; send false explicitly to disable monitor mode.
      */
     monitor_mode: boolean;
-    /** Deprecated - use system_annotations to read system-assigned project metadata. */
-    tags?: Record<string, string> | undefined;
+    /**
+     * In a request, `true` makes the project the default project of the tenant, and `false` has no effect.
+     * In a response, the value shows whether the project is the default project of the tenant.
+     */
+    is_default: boolean;
     /** System-assigned project metadata. */
     system_annotations?: Record<string, string> | undefined;
-    assets?: HiddenLayerApi.AssetId[] | undefined;
     created_at?: string | undefined;
-    created_by?: (string | null) | undefined;
+    /** The response omits this field when the service has no user ID for the creation. */
+    created_by?: string | undefined;
     modified_at?: string | undefined;
-    modified_by?: (string | null) | undefined;
+    /** The response omits this field when the service has no user ID for the last modification. */
+    modified_by?: string | undefined;
     name?: string | undefined;
     /**
      * Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-     * When creating a project, omitting this  field causes the project to inherit the default project's ruleset unless the project has a selected policy pack (in which case the policy pack takes precedence).
-     * On update, supplying this field with policy_pack_id returns 422. Otherwise, rule_set_id and policy_id replace the stored assignment, and an omitted one keeps its stored value. If the result differs from the stored ruleset and policy, the project's policy pack is removed; if it matches, the pack is kept.
+     * On create, an omitted value gives the ruleset of the default project. On update, an omitted value keeps the stored ruleset.
+     * A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+     * Without `policy_pack_id`, the service assigns a policy pack that has this ruleset and the policy of the project.
+     * It uses a tenant pack or a built-in pack with the same ruleset and policy, or it creates a CUSTOM pack.
+     * For the default project, the service changes the tenant's Default pack to the ruleset and the policy.
+     * The projects that use the Default pack also get the ruleset and the policy.
+     * A ruleset that the tenant cannot read returns 400.
+     * The response omits this field when the project has no ruleset.
      */
     rule_set_id?: string | undefined;
     /**
      * Deprecated - use policy_pack_id to assign a project's ruleset and policy.
-     * On creation, omission inherits the default project's policy and returns 422 if no policy is available; a selected policy pack takes precedence over this field.
-     * On update, supplying this field with policy_pack_id returns 422. Otherwise, it is applied with or without rule_set_id, as described for rule_set_id; omission preserves the current policy.
+     * On create, an omitted value gives the policy of the default project. If no policy is available, the request returns 422.
+     * On update, an omitted value keeps the stored policy.
+     * A request that has `policy_pack_id` ignores this field on create. On update, it returns 422.
+     * The service assigns a policy pack for this policy and the ruleset of the project, as `rule_set_id` describes.
+     * A policy that the tenant cannot read returns 400.
+     * The response omits this field when the project has no policy.
      */
     policy_id?: string | undefined;
     /**
-     * Selecting a policy pack applies its ruleset and policy.
-     * On creation, a selected pack takes precedence over rule_set_id and policy_id. Omission inherits the default project's pack only when rule_set_id and policy_id are also omitted.
-     * On update, an explicit pack ID selects or switches packs and replaces the project's ruleset and policy with the pack's values. Supplying rule_set_id or policy_id alongside it returns 422.
-     * Supplying a rule_set_id or policy_id that differs from the stored value removes the project's pack. The tenant's default project always has a pack: when a change leaves it without one, the built-in Default pack is updated to its ruleset and policy and assigned to it, and projects assigned to the Default pack follow the same change.
-     * Omitting policy_pack_id, rule_set_id, and policy_id preserves the stored assignment.
+     * The policy pack sets the ruleset and the policy of the project.
+     * On create, this field has priority over `rule_set_id` and `policy_id`. A request without the three fields gives the policy pack of the default project.
+     * On update, this field replaces the ruleset and the policy with the values of the pack. A request without the three fields keeps the stored values.
+     * A policy pack that the tenant cannot read returns 422.
+     * The response omits this field when the project has no policy pack.
      */
     policy_pack_id?: string | undefined;
     policy_pack?: HiddenLayerApi.ProjectPolicyPack | undefined;
     is_editable?: boolean | undefined;
-    escalation_details?: GetProjectItem.EscalationDetails | undefined;
-    /** Deprecated - this field will be removed. Do not send it, and do not depend on it in responses. */
-    risk_level?: GetProjectItem.RiskLevel | undefined;
+    /**
+     * Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
+     * On update, an omitted value removes the stored value. The response omits this field when the project has no risk level.
+     */
+    risk_level?: HiddenLayerApi.ProjectRiskLevel | undefined;
 }
 
 export namespace GetProjectItem {
+    /**
+     * On update, an omitted object removes the stored values.
+     */
     export interface EscalationDetails {
         owner_contact?: string | undefined;
         team?: string | undefined;
         notes?: string | undefined;
     }
-
-    /**
-     * Deprecated - this field will be removed. Do not send it, and do not depend on it in responses.
-     */
-    export type RiskLevel = ("low" | "medium" | "high") | string;
 }

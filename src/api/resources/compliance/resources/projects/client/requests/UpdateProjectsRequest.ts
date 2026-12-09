@@ -10,7 +10,7 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  *     }
  */
 export interface UpdateProjectsRequest extends HiddenLayerApi.ProjectAlias, HiddenLayerApi.ProjectDetails {
-    /** A project ID or alias in the request URI */
+    /** A project ID or alias in the request URI. The service reads a UUID value as a project ID. */
     id: string;
     /**
      * The "If-Unmodified-Since" header field makes the request method

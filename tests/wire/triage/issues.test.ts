@@ -25,7 +25,7 @@ describe("IssuesClient", () => {
             items: [
                 {
                     id: "TRI-1042",
-                    severity: "CRITICAL",
+                    severity: "LOW",
                     status: "NEW",
                     description: "description",
                     detection_category: "policy_violation",
@@ -202,7 +202,7 @@ describe("IssuesClient", () => {
 
         const rawResponseBody = {
             id: "TRI-1042",
-            severity: "CRITICAL",
+            severity: "LOW",
             status: "NEW",
             description: "description",
             detection_category: "policy_violation",

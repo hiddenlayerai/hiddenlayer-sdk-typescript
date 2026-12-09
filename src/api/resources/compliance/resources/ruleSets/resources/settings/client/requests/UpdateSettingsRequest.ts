@@ -5,7 +5,7 @@ import type * as HiddenLayerApi from "../../../../../../../../index.js";
 /**
  * @example
  *     {
- *         "If-Match": "\"7da7a728-f910-11e6-942a-68f728c1ba70\"",
+ *         "If-Unmodified-Since": "Sat, 29 Oct 1994 19:43:31 GMT",
  *         id: "00000000-0000-0000-0000-000000000000",
  *         settings_id: "00000000-0000-0000-0000-000000000000",
  *         body: {
@@ -21,15 +21,14 @@ export interface UpdateSettingsRequest {
     /** A settings ID in the request URI */
     settings_id: string;
     /**
-     * The "If-Match" header field makes the request method conditional on
-     * the recipient origin server either having at least one current
-     * representation of the target resource, when the field-value is "*",
-     * or having a current representation of the target resource that has an
-     * entity-tag matching a member of the list of entity-tags provided in
-     * the field-value.
+     * The "If-Unmodified-Since" header field makes the request method
+     * conditional on the selected representation's last modification date
+     * being earlier than or equal to the date provided in the field-value.
+     * This field accomplishes the same purpose as If-Match for cases where
+     * the user agent does not have an entity-tag for the representation.
      *
-     * https://www.rfc-editor.org/rfc/rfc7232.html#section-3.1
+     * https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
      */
-    "If-Match"?: string | undefined;
+    "If-Unmodified-Since"?: string | undefined;
     body: HiddenLayerApi.Settings;
 }

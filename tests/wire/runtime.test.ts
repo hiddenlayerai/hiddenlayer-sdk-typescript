@@ -141,8 +141,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -401,8 +401,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -675,8 +675,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -972,8 +972,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -1248,8 +1248,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -1510,8 +1510,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -1745,8 +1745,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -2012,8 +2012,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -2299,8 +2299,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -2546,8 +2546,8 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
-                        risk_level: "CRITICAL",
+                        rule_name: "[System] Prompt Injection",
+                        risk_level: "LOW",
                     },
                 ],
                 effective_interaction: {
@@ -2726,11 +2726,11 @@ describe("RuntimeClient", () => {
                 threat_level: "HIGH",
                 detections: [
                     {
-                        rule_id: "6f1c2a4e-8b3d-4e5f-9a7b-1c2d3e4f5a6b",
-                        rule_name: "sensitive_pii_exposed",
+                        rule_id: "1f0c6a2e-8b7d-4c3e-9a5f-2d4e6b8a0c1e",
+                        rule_name: "[System] Data Privacy - PII Exposure",
                         risk_level: "HIGH",
                     },
-                    { rule_id: "9d8c7b6a-5e4f-4a3b-8c2d-1e0f9a8b7c6d", rule_name: "refusal", risk_level: "LOW" },
+                    { rule_id: "7a2b4c6d-8e0f-4a1b-9c3d-5e7f9a1b3c5d", rule_name: "Model refusal", risk_level: "LOW" },
                 ],
                 effective_interaction: {
                     messages: [
@@ -2860,7 +2860,7 @@ describe("RuntimeClient", () => {
                 detections: [
                     {
                         rule_id: "550e8400-e29b-41d4-a716-446655440000",
-                        rule_name: "prompt_injection",
+                        rule_name: "[System] Prompt Injection",
                         risk_level: "HIGH",
                     },
                 ],
@@ -3068,7 +3068,7 @@ describe("RuntimeClient", () => {
                 threat_level: "LOW",
                 detections: [
                     {
-                        rule_id: "3a2b1c0d-9e8f-4a7b-b6c5-d4e3f2a1b0c9",
+                        rule_id: "3c5e7a9b-1d2f-4e6a-8b0c-2e4f6a8b0d1f",
                         rule_name: "tool_use_observed",
                         risk_level: "LOW",
                     },
@@ -3563,6 +3563,89 @@ describe("RuntimeClient", () => {
                 },
             });
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
+    });
+
+    test("evaluate_interaction (19)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            metadata: { model: "model", requester_id: "requester_id", provider: "provider" },
+            interaction: {
+                messages: [
+                    {
+                        role: "role",
+                        content: [
+                            { type: "text", text: "text" },
+                            { type: "text", text: "text" },
+                        ],
+                    },
+                    {
+                        role: "role",
+                        content: [
+                            { type: "text", text: "text" },
+                            { type: "text", text: "text" },
+                        ],
+                    },
+                ],
+            },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/detection/v2/interaction-evaluations")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.runtime.evaluateInteraction({
+                metadata: {
+                    model: "model",
+                    requester_id: "requester_id",
+                    provider: "provider",
+                },
+                interaction: {
+                    messages: [
+                        {
+                            role: "role",
+                            content: [
+                                {
+                                    type: "text",
+                                    text: "text",
+                                },
+                                {
+                                    type: "text",
+                                    text: "text",
+                                },
+                            ],
+                        },
+                        {
+                            role: "role",
+                            content: [
+                                {
+                                    type: "text",
+                                    text: "text",
+                                },
+                                {
+                                    type: "text",
+                                    text: "text",
+                                },
+                            ],
+                        },
+                    ],
+                },
+            });
+        }).rejects.toThrow(HiddenLayerApi.ServiceUnavailableError);
     });
 
     test("evaluate_request (1)", async () => {

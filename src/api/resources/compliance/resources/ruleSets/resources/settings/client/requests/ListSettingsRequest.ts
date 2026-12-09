@@ -7,11 +7,8 @@ import type * as HiddenLayerApi from "../../../../../../../../index.js";
  *     {}
  */
 export interface ListSettingsRequest {
-    /** filter by settings category name as a query parameter */
+    /** Filter by settings category name, without regard to case. `contains` matches a part of the name. */
     category?: HiddenLayerApi.ListSettingsRequestCategory | undefined;
-    /**
-     * specify that settings response is enriched with a JSON schema that details the
-     * constraints that apply for the entire object in the settings property
-     */
-    overlay?: string | undefined;
+    /** Add `json_schema` to the settings in the response. */
+    overlay?: HiddenLayerApi.SettingsOverlay | undefined;
 }

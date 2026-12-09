@@ -9,12 +9,12 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  *     }
  */
 export interface ListRulePacksRequest {
-    /** Filter rule packs by type */
+    /** Filter rule packs by type. A rule pack that has no type does not match. For `in`, repeat the key or comma-separate the values. */
     type?: HiddenLayerApi.ListRulePacksRequestType | undefined;
     /** Limit the number of items returned */
     limit?: HiddenLayerApi.Limit | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
     cursor?: string | undefined;
-    /** Sort by name, ascending (+) or descending (-) */
+    /** Sort by name. Use `+name` for ascending order or `-name` for descending order. A value without a prefix sorts in descending order. */
     sort?: string | undefined;
 }

@@ -18,11 +18,11 @@ export interface PolicyPackSummary {
     redact_entity_type_count?: number | undefined;
     /** Rule packs selected for this policy pack */
     rule_pack_ids: string[];
-    /** Rules added individually, in order. */
+    /** Rules added individually, in order. For a custom pack that has no rule packs, this array has all the rules of the pack. */
     individual_rules: HiddenLayerApi.PolicyPackRuleAssignment[];
-    /** Effective rules that block, from `individual_rules` and the selected rule packs */
+    /** Effective rules that block, from `individual_rules` and the selected rule packs. Absent when no rule blocks. */
     block?: HiddenLayerApi.BlockConfig | undefined;
-    /** Effective rules that detect without blocking, from `individual_rules` and the selected rule packs */
+    /** Effective rules that detect without blocking, from `individual_rules` and the selected rule packs. Absent when no rule detects. */
     detect?: HiddenLayerApi.DetectConfig | undefined;
     redact?: HiddenLayerApi.RedactConfig | undefined;
     /** Number of projects in the tenant using this policy pack */

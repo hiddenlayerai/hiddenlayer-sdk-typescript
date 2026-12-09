@@ -1333,6 +1333,10 @@ Returns the canonicalized interaction (`evaluated_interaction`): its messages
 with per-message signals and findings attached. Also returns the policy
 outcome, which carries the enforcement action, threat level, any detections,
 and the effective payload the caller should forward (`outcome.effective_interaction`).
+For a `BLOCK` action, the effective payload is not changed. The caller must stop the interaction.
+
+When `HL-Project-Id` is absent, or does not identify a project of the tenant, the evaluation
+uses the default project of the tenant.
 
 Use this endpoint when you need full evaluation results. For inline pass-through
 (provider request/response payloads returned in the same provider format), use
@@ -2668,6 +2672,10 @@ await client.access.permissions.list();
 <dd>
 
 Exchange a valid user access token for a short-lived JWT with minimal scopes. This endpoint is suitable for scenarios where a long-lived or broad-scope token is inappropriate. A typical use case is authenticating WebSocket connections, where the token may be passed via query parameters.
+
+The short-lived token contains no permission scopes. It contains the tenant from the `X-Tenant-Id` header. The token has a default lifetime of 30 seconds.
+
+Only a user can call this operation. The operation returns 403 for a Static API Key. It returns 401 when the tenant does not exist.
 </dd>
 </dl>
 </dd>
@@ -5434,6 +5442,20 @@ await client.audit.activityTypes.list();
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+To get more than one page, set `sort`. Then send only the `cursor` value from the response to get the next page.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -5507,7 +5529,7 @@ const response = page.response;
 <dl>
 <dd>
 
-Returns the new project ID; retrieve the project by ID to read its settings.
+Returns the new project ID. Get the project to read the ruleset, the policy, and the policy pack that the service assigned.
 </dd>
 </dl>
 </dd>
@@ -5558,7 +5580,7 @@ await client.compliance.projects.create();
 </dl>
 </details>
 
-<details><summary><code>client.compliance.projects.<a href="/src/api/resources/compliance/resources/projects/client/Client.ts">get</a>({ ...params }) -> HiddenLayerApi.GetProjectsResponse</code></summary>
+<details><summary><code>client.compliance.projects.<a href="/src/api/resources/compliance/resources/projects/client/Client.ts">get</a>({ ...params }) -> HiddenLayerApi.GetProjectItem</code></summary>
 <dl>
 <dd>
 
@@ -5621,7 +5643,8 @@ await client.compliance.projects.get({
 <dl>
 <dd>
 
-Updates an existing project and returns its ID; retrieve the project by ID to read its settings. A missing project returns 404.
+Returns the project ID. The update replaces `project_alias`, `escalation_details`, and `risk_level`, so an omitted value of these fields becomes empty.
+An omitted `rule_set_id`, `policy_id`, `policy_pack_id`, or `monitor_mode` keeps its stored value.
 </dd>
 </dl>
 </dd>
@@ -5675,9 +5698,23 @@ await client.compliance.projects.update({
 </dl>
 </details>
 
-<details><summary><code>client.compliance.projects.<a href="/src/api/resources/compliance/resources/projects/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<details><summary><code>client.compliance.projects.<a href="/src/api/resources/compliance/resources/projects/client/Client.ts">delete</a>({ ...params }) -> Record&lt;string, unknown&gt;</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A project ID that does not exist returns 200. An alias that does not exist returns 404.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -5730,6 +5767,22 @@ await client.compliance.projects.delete({
 <details><summary><code>client.compliance.ruleSets.<a href="/src/api/resources/compliance/resources/ruleSets/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;HiddenLayerApi.GetRuleSetItem, HiddenLayerApi.ListRuleSetsResponse&gt;</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+- **Without `feature=pagination`**: the response contains a maximum of 1000 rulesets. The service ignores `limit`, `page_size`, and `cursor`.
+- **With `feature=pagination`**: the response contains one page of rulesets.
+- **Default ruleset**: without a `name` filter, the first item is the ruleset of the default project. This ruleset can be a built-in ruleset. The list contains no other built-in ruleset.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -5794,7 +5847,7 @@ const response = page.response;
 </dl>
 </details>
 
-<details><summary><code>client.compliance.ruleSets.<a href="/src/api/resources/compliance/resources/ruleSets/client/Client.ts">create</a>({ ...params }) -> HiddenLayerApi.GetRuleSetItem</code></summary>
+<details><summary><code>client.compliance.ruleSets.<a href="/src/api/resources/compliance/resources/ruleSets/client/Client.ts">create</a>({ ...params }) -> HiddenLayerApi.RuleSetId</code></summary>
 <dl>
 <dd>
 
@@ -5808,8 +5861,7 @@ const response = page.response;
 
 ```typescript
 await client.compliance.ruleSets.create({
-    name: "name",
-    description: "description"
+    name: "name"
 });
 
 ```
@@ -5826,7 +5878,7 @@ await client.compliance.ruleSets.create({
 <dl>
 <dd>
 
-**request:** `HiddenLayerApi.RuleSetDetails` 
+**request:** `HiddenLayerApi.RuleSetRequest` 
     
 </dd>
 </dl>
@@ -5897,9 +5949,23 @@ await client.compliance.ruleSets.get({
 </dl>
 </details>
 
-<details><summary><code>client.compliance.ruleSets.<a href="/src/api/resources/compliance/resources/ruleSets/client/Client.ts">update</a>({ ...params }) -> void</code></summary>
+<details><summary><code>client.compliance.ruleSets.<a href="/src/api/resources/compliance/resources/ruleSets/client/Client.ts">update</a>({ ...params }) -> HiddenLayerApi.RuleSetId</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the ruleset ID. The update replaces `name`, `description`, and `tags`, so an omitted `description` or `tags` becomes empty.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -5914,8 +5980,7 @@ await client.compliance.ruleSets.update({
     "If-Unmodified-Since": "Sat, 29 Oct 1994 19:43:31 GMT",
     id: "00000000-0000-0000-0000-000000000000",
     body: {
-        name: "name",
-        description: "description"
+        name: "name"
     }
 });
 
@@ -5953,9 +6018,23 @@ await client.compliance.ruleSets.update({
 </dl>
 </details>
 
-<details><summary><code>client.compliance.ruleSets.<a href="/src/api/resources/compliance/resources/ruleSets/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<details><summary><code>client.compliance.ruleSets.<a href="/src/api/resources/compliance/resources/ruleSets/client/Client.ts">delete</a>({ ...params }) -> Record&lt;string, unknown&gt;</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Also deletes each policy pack of the tenant that contains the ruleset. A ruleset ID that does not exist returns 200.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -6009,6 +6088,20 @@ await client.compliance.ruleSets.delete({
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the settings of the default project's ruleset for each settings category. A category that has no stored settings returns the HiddenLayer default settings.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -6054,9 +6147,23 @@ await client.compliance.ruleSets.settings.list();
 </dl>
 </details>
 
-<details><summary><code>client.compliance.ruleSets.settings.<a href="/src/api/resources/compliance/resources/ruleSets/resources/settings/client/Client.ts">create</a>({ ...params }) -> HiddenLayerApi.SettingsId</code></summary>
+<details><summary><code>client.compliance.ruleSets.settings.<a href="/src/api/resources/compliance/resources/ruleSets/resources/settings/client/Client.ts">create</a>({ ...params }) -> HiddenLayerApi.UpsertRuleSetSettingsResult</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+If the ruleset already has settings for the category, the operation replaces them.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -6113,6 +6220,21 @@ await client.compliance.ruleSets.settings.create({
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+If the ruleset has no settings for the category, the response contains the settings of the default project's ruleset.
+For the default project's ruleset, the response then contains the HiddenLayer default settings.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -6123,6 +6245,7 @@ await client.compliance.ruleSets.settings.create({
 
 ```typescript
 await client.compliance.ruleSets.settings.get({
+    "If-None-Match": "W/\"7da7a728-f910-11e6-942a-68f728c1ba70\"",
     id: "00000000-0000-0000-0000-000000000000",
     settings_id: "00000000-0000-0000-0000-000000000000"
 });
@@ -6161,9 +6284,23 @@ await client.compliance.ruleSets.settings.get({
 </dl>
 </details>
 
-<details><summary><code>client.compliance.ruleSets.settings.<a href="/src/api/resources/compliance/resources/ruleSets/resources/settings/client/Client.ts">update</a>({ ...params }) -> void</code></summary>
+<details><summary><code>client.compliance.ruleSets.settings.<a href="/src/api/resources/compliance/resources/ruleSets/resources/settings/client/Client.ts">update</a>({ ...params }) -> HiddenLayerApi.UpsertRuleSetSettingsResult</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+If the ruleset has no settings for the category, the operation creates them.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -6175,7 +6312,7 @@ await client.compliance.ruleSets.settings.get({
 
 ```typescript
 await client.compliance.ruleSets.settings.update({
-    "If-Match": "\"7da7a728-f910-11e6-942a-68f728c1ba70\"",
+    "If-Unmodified-Since": "Sat, 29 Oct 1994 19:43:31 GMT",
     id: "00000000-0000-0000-0000-000000000000",
     settings_id: "00000000-0000-0000-0000-000000000000",
     body: {
@@ -6219,9 +6356,23 @@ await client.compliance.ruleSets.settings.update({
 </dl>
 </details>
 
-<details><summary><code>client.compliance.ruleSets.settings.<a href="/src/api/resources/compliance/resources/ruleSets/resources/settings/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<details><summary><code>client.compliance.ruleSets.settings.<a href="/src/api/resources/compliance/resources/ruleSets/resources/settings/client/Client.ts">delete</a>({ ...params }) -> Record&lt;string, unknown&gt;</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Settings that do not exist return 200.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -10753,6 +10904,8 @@ await client.governance.policyPacks.delete({
 <dd>
 
 [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
+
+Returns the latest version of each rule pack.
 </dd>
 </dl>
 </dd>

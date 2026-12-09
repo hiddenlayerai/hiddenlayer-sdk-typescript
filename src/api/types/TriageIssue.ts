@@ -5,7 +5,7 @@ import type * as HiddenLayerApi from "../index.js";
 export interface TriageIssue {
     /** Human-readable triage issue identifier */
     id: string;
-    severity: HiddenLayerApi.TriageSeverity;
+    severity: HiddenLayerApi.ThreatLevel;
     status: HiddenLayerApi.TriageStatus;
     /** Analyst-facing summary of the correlated detections */
     description: string;

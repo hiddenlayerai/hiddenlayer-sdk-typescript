@@ -6,12 +6,12 @@ export interface PolicyPackWriteRequest {
     /** Display name, unique per tenant among custom packs */
     name: string;
     description?: string | undefined;
-    /** Rule packs to apply. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead. */
+    /** Rule packs to apply. The pack uses the latest version of each rule pack. Each rule uses the action its rule pack defines; when selected rule packs disagree, BLOCK wins. A rule listed in `individual_rules` uses that action instead. */
     rule_pack_ids?: string[] | undefined;
-    /** Rules to add individually, in display order; a rule's action here overrides its rule pack's */
+    /** Rules to add individually, in display order; a rule's action here overrides its rule pack's. Each `detection_rule_id` can occur only one time. */
     individual_rules?: HiddenLayerApi.PolicyPackRuleAssignment[] | undefined;
     redact?: HiddenLayerApi.RedactConfig | undefined;
-    /** Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry. */
+    /** Settings categories to apply, identified by settings_id, using the existing ruleset settings payload format. The array must have one `aidr-genai` entry. Each `settings_id` can occur only one time. */
     settings: PolicyPackWriteRequest.Settings.Item[];
 }
 

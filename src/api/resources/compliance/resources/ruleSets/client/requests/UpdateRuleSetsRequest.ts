@@ -8,8 +8,7 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  *         "If-Unmodified-Since": "Sat, 29 Oct 1994 19:43:31 GMT",
  *         id: "00000000-0000-0000-0000-000000000000",
  *         body: {
- *             name: "name",
- *             description: "description"
+ *             name: "name"
  *         }
  *     }
  */
@@ -26,5 +25,5 @@ export interface UpdateRuleSetsRequest {
      * https://www.rfc-editor.org/rfc/rfc7232.html#section-3.4
      */
     "If-Unmodified-Since"?: string | undefined;
-    body: HiddenLayerApi.RuleSetDetails;
+    body: HiddenLayerApi.RuleSetRequest;
 }

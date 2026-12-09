@@ -9,18 +9,18 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  *     }
  */
 export interface ListPolicyPacksRequest {
-    /** Search policy pack name and description */
+    /** Search policy pack name and description. The search is not case-sensitive and matches part of a value. */
     q?: string | undefined;
-    /** Filter policy packs by type */
+    /** Filter policy packs by type. For `in`, repeat the key or comma-separate the values. */
     type?: HiddenLayerApi.ListPolicyPacksRequestType | undefined;
     /** Filter policy packs by whether at least one project in the tenant uses the pack */
     is_enabled?: HiddenLayerApi.ListPolicyPacksRequestIsEnabled | undefined;
-    /** Filter to policy definitions or policy packs that reference detection rule(s) */
+    /** Filter to policy packs that use any of the given detection rules to block or detect. For `in`, repeat the key or comma-separate the values. */
     detection_rule_id?: HiddenLayerApi.ListPolicyPacksRequestDetectionRuleId | undefined;
     /** Limit the number of items returned */
     limit?: HiddenLayerApi.Limit | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
     cursor?: string | undefined;
-    /** Sort by name, ascending (+) or descending (-) */
+    /** Sort by name. Use `+name` for ascending order or `-name` for descending order. A value without a prefix sorts in descending order. */
     sort?: string | undefined;
 }

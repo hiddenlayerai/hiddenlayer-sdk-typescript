@@ -41,7 +41,10 @@ describe("ProjectsClient", () => {
                         redact_entity_type_count: 1,
                     },
                     monitor_mode: true,
+                    is_default: true,
                     is_editable: true,
+                    escalation_details: {},
+                    risk_level: "low",
                     project_alias: "project_alias",
                     project_id: "project_id",
                 },
@@ -112,6 +115,32 @@ describe("ProjectsClient", () => {
             .mockEndpoint()
             .get("/compliance/v1/projects")
             .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.projects.list();
+        }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
+    });
+
+    test("list (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/compliance/v1/projects")
+            .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
             .build();
@@ -121,7 +150,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.UnprocessableEntityError);
     });
 
-    test("list (4)", async () => {
+    test("list (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -147,7 +176,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("list (5)", async () => {
+    test("list (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -244,6 +273,33 @@ describe("ProjectsClient", () => {
             .post("/compliance/v1/projects")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.projects.create();
+        }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
+    });
+
+    test("create (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/compliance/v1/projects")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(409)
             .jsonBody(rawResponseBody)
             .build();
@@ -253,7 +309,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ConflictError);
     });
 
-    test("create (4)", async () => {
+    test("create (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -280,7 +336,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.UnprocessableEntityError);
     });
 
-    test("create (5)", async () => {
+    test("create (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -307,7 +363,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("create (6)", async () => {
+    test("create (7)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -346,7 +402,6 @@ describe("ProjectsClient", () => {
         });
 
         const rawResponseBody = {
-            is_default: true,
             system_annotations: { key: "value" },
             created_at: "2024-01-15T09:30:00Z",
             created_by: "created_by",
@@ -365,8 +420,10 @@ describe("ProjectsClient", () => {
                 redact_entity_type_count: 1,
             },
             monitor_mode: true,
+            is_default: true,
             is_editable: true,
             escalation_details: { owner_contact: "owner_contact", team: "team", notes: "notes" },
+            risk_level: "low",
             project_alias: "project_alias",
             project_id: "project_id",
         };
@@ -430,6 +487,34 @@ describe("ProjectsClient", () => {
             .mockEndpoint()
             .get("/compliance/v1/projects/id")
             .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.projects.get({
+                id: "id",
+            });
+        }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
+    });
+
+    test("get (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/compliance/v1/projects/id")
+            .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
             .build();
@@ -441,7 +526,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.NotFoundError);
     });
 
-    test("get (4)", async () => {
+    test("get (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -469,7 +554,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("get (5)", async () => {
+    test("get (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -574,6 +659,35 @@ describe("ProjectsClient", () => {
             .put("/compliance/v1/projects/id")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.projects.update({
+                id: "id",
+            });
+        }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
+    });
+
+    test("update (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/compliance/v1/projects/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
             .build();
@@ -585,7 +699,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.NotFoundError);
     });
 
-    test("update (4)", async () => {
+    test("update (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -614,7 +728,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ConflictError);
     });
 
-    test("update (5)", async () => {
+    test("update (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -643,7 +757,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.PreconditionFailedError);
     });
 
-    test("update (6)", async () => {
+    test("update (7)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -672,7 +786,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.UnprocessableEntityError);
     });
 
-    test("update (7)", async () => {
+    test("update (8)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -701,7 +815,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("update (8)", async () => {
+    test("update (9)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -741,17 +855,20 @@ describe("ProjectsClient", () => {
             environment: server.baseUrl,
         });
 
+        const rawResponseBody = { key: "value" };
+
         server
             .mockEndpoint()
             .delete("/compliance/v1/projects/00000000-0000-0000-0000-000000000000")
             .respondWith()
             .statusCode(200)
+            .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.compliance.projects.delete({
             id: "00000000-0000-0000-0000-000000000000",
         });
-        expect(response).toEqual(undefined);
+        expect(response).toEqual(rawResponseBody);
     });
 
     test("delete (2)", async () => {
@@ -799,6 +916,34 @@ describe("ProjectsClient", () => {
             .mockEndpoint()
             .delete("/compliance/v1/projects/id")
             .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.projects.delete({
+                id: "id",
+            });
+        }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
+    });
+
+    test("delete (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/compliance/v1/projects/id")
+            .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
             .build();
@@ -810,7 +955,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.NotFoundError);
     });
 
-    test("delete (4)", async () => {
+    test("delete (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -838,7 +983,7 @@ describe("ProjectsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("delete (5)", async () => {
+    test("delete (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 

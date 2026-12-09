@@ -835,6 +835,34 @@ describe("PolicyPacksClient", () => {
             .mockEndpoint()
             .get("/governance/v2/policy-packs/policy_pack_id")
             .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.governance.policyPacks.get({
+                policy_pack_id: "policy_pack_id",
+            });
+        }).rejects.toThrow(HiddenLayerApi.BadRequestError);
+    });
+
+    test("get (3)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/governance/v2/policy-packs/policy_pack_id")
+            .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
             .build();
@@ -846,7 +874,7 @@ describe("PolicyPacksClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
     });
 
-    test("get (3)", async () => {
+    test("get (4)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -874,7 +902,7 @@ describe("PolicyPacksClient", () => {
         }).rejects.toThrow(HiddenLayerApi.NotFoundError);
     });
 
-    test("get (4)", async () => {
+    test("get (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -902,7 +930,7 @@ describe("PolicyPacksClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("get (5)", async () => {
+    test("get (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -1437,6 +1465,34 @@ describe("PolicyPacksClient", () => {
             .mockEndpoint()
             .delete("/governance/v2/policy-packs/policy_pack_id")
             .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.governance.policyPacks.delete({
+                policy_pack_id: "policy_pack_id",
+            });
+        }).rejects.toThrow(HiddenLayerApi.BadRequestError);
+    });
+
+    test("delete (3)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/governance/v2/policy-packs/policy_pack_id")
+            .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
             .build();
@@ -1448,7 +1504,7 @@ describe("PolicyPacksClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
     });
 
-    test("delete (3)", async () => {
+    test("delete (4)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -1476,7 +1532,7 @@ describe("PolicyPacksClient", () => {
         }).rejects.toThrow(HiddenLayerApi.NotFoundError);
     });
 
-    test("delete (4)", async () => {
+    test("delete (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -1504,7 +1560,7 @@ describe("PolicyPacksClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ConflictError);
     });
 
-    test("delete (5)", async () => {
+    test("delete (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -1532,7 +1588,7 @@ describe("PolicyPacksClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("delete (6)", async () => {
+    test("delete (7)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 

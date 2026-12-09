@@ -9,24 +9,41 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  *     }
  */
 export interface ListProjectsRequest {
-    /** filter by the name */
+    /** Filter by project name, without regard to case. `contains` matches a part of the name. */
     name?: HiddenLayerApi.ListProjectsRequestName | undefined;
-    /** Default search parameter for general searching */
-    q?: string | undefined;
-    /** Return only the default project for the querying tenant */
+    /** Filter by project alias, without regard to case. `contains` matches a part of the alias. */
+    alias?: HiddenLayerApi.ListProjectsRequestAlias | undefined;
+    /** Deprecated. Filter by risk level. For `in`, separate the values with commas in one parameter. */
+    risk_level?: HiddenLayerApi.ListProjectsRequestRiskLevel | undefined;
+    /** Return only the default project of the tenant. The service uses the presence of this parameter and ignores its value. */
     default?: string | undefined;
-    /** filter by rule set ID */
+    /** Filter by ruleset ID. For `in`, separate the values with commas in one parameter. */
     rule_set_id?: HiddenLayerApi.ListProjectsRequestRuleSetId | undefined;
-    /** filter by policy ID */
+    /** Filter by policy ID. For `in`, separate the values with commas in one parameter. */
     policy_id?: HiddenLayerApi.ListProjectsRequestPolicyId | undefined;
-    /** filter by policy pack ID */
+    /** Filter by policy pack ID. For `in`, separate the values with commas in one parameter. */
     policy_pack_id?: HiddenLayerApi.ListProjectsRequestPolicyPackId | undefined;
-    /** Limit the number of items returned */
-    limit?: HiddenLayerApi.Limit | undefined;
-    /** Cursor for pagination, used to navigate through pages of results */
+    /** The maximum number of projects in the page. A value of 0 or less gives the default value. */
+    limit?: number | undefined;
+    /**
+     * A `first`, `prev`, or `next` value from a previous response.
+     * The cursor keeps the filters, `sort`, and `limit` of the first request.
+     * In a request that has a cursor, the service ignores all other query parameters, except `default`.
+     */
     cursor?: string | undefined;
-    /** allow sorting by name, modified_at or detection_count, ascending (+) or the default descending (-). detection_count is the number of the project's events from `POST /api/v2/events/query` with severity HIGH, MEDIUM or LOW between the response's `detection_count_start_at` and `detection_count_end_at`, 0 when it has none; ties sort by name, then project ID. Every page of one listing keeps the first page's window; a detection that arrives late but is dated inside it can still move a project between pages. */
+    /**
+     * Sort by `name`, `modified_at`, or `detection_count`. A `+` prefix sorts in ascending order. A `-` prefix or no prefix sorts in descending order.
+     * Without this parameter, the service sorts by name in ascending order.
+     * `detection_count` is the number of the project's events from `POST /api/v2/events/query` with severity HIGH, MEDIUM, or LOW between
+     * `detection_count_start_at` and `detection_count_end_at` in the response. A project with no events has a count of 0.
+     * Ties sort by name, then by project ID. Each page of one listing uses the window of the first page.
+     * A detection that arrives late, but has a time inside the window, can move a project to a different page.
+     */
     sort?: string | undefined;
-    /** Start of the detection_count window; used only when sorting by detection_count. Must not be in the future or more than 8 days ago; fractional seconds are dropped. Defaults to midnight UTC 6 days ago. */
+    /**
+     * The start of the `detection_count` window. The service uses this parameter only when it sorts by `detection_count`.
+     * The value must not be in the future or more than 8 days ago. The service removes fractional seconds.
+     * The default is midnight UTC 6 days ago.
+     */
     detection_count_start_at?: string | undefined;
 }

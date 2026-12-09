@@ -47,6 +47,10 @@ export class RuntimeClient {
      * with per-message signals and findings attached. Also returns the policy
      * outcome, which carries the enforcement action, threat level, any detections,
      * and the effective payload the caller should forward (`outcome.effective_interaction`).
+     * For a `BLOCK` action, the effective payload is not changed. The caller must stop the interaction.
+     *
+     * When `HL-Project-Id` is absent, or does not identify a project of the tenant, the evaluation
+     * uses the default project of the tenant.
      *
      * Use this endpoint when you need full evaluation results. For inline pass-through
      * (provider request/response payloads returned in the same provider format), use
@@ -60,6 +64,7 @@ export class RuntimeClient {
      * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link HiddenLayerApi.InternalServerError}
+     * @throws {@link HiddenLayerApi.ServiceUnavailableError}
      * @throws {@link errors.HiddenLayerError}
      * @throws {@link errors.HiddenLayerTimeoutError}
      *
@@ -517,6 +522,11 @@ export class RuntimeClient {
                     );
                 case 500:
                     throw new HiddenLayerApi.InternalServerError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new HiddenLayerApi.ServiceUnavailableError(
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
