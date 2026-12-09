@@ -34,6 +34,7 @@ describe("SsoIntegrationsClient", () => {
                     managed_domains: ["managed_domains"],
                     is_enabled: true,
                     service_provider: {},
+                    request_signing: { is_enabled: true },
                 },
             ],
         };
@@ -191,6 +192,15 @@ describe("SsoIntegrationsClient", () => {
                 idp_endpoint: "idp_endpoint",
                 is_idp_initiation_enabled: true,
                 issuer: "issuer",
+                certificate: {
+                    content: "content",
+                    expires_at: "2024-01-15T09:30:00Z",
+                    algorithm: "algorithm",
+                    issuer: "issuer",
+                },
+            },
+            request_signing: {
+                is_enabled: true,
                 certificate: {
                     content: "content",
                     expires_at: "2024-01-15T09:30:00Z",
@@ -410,6 +420,15 @@ describe("SsoIntegrationsClient", () => {
                     issuer: "issuer",
                 },
             },
+            request_signing: {
+                is_enabled: true,
+                certificate: {
+                    content: "content",
+                    expires_at: "2024-01-15T09:30:00Z",
+                    algorithm: "algorithm",
+                    issuer: "issuer",
+                },
+            },
         };
 
         server
@@ -575,6 +594,15 @@ describe("SsoIntegrationsClient", () => {
                 idp_endpoint: "idp_endpoint",
                 is_idp_initiation_enabled: true,
                 issuer: "issuer",
+                certificate: {
+                    content: "content",
+                    expires_at: "2024-01-15T09:30:00Z",
+                    algorithm: "algorithm",
+                    issuer: "issuer",
+                },
+            },
+            request_signing: {
+                is_enabled: true,
                 certificate: {
                     content: "content",
                     expires_at: "2024-01-15T09:30:00Z",
