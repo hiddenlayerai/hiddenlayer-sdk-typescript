@@ -8,16 +8,16 @@ import type * as HiddenLayerApi from "../index.js";
 export interface InteractionEvaluationResponseMetadata {
     /**
      * Server-generated unique identifier for this evaluation. Persisted on the
-     * stored interaction record and referenced in structured logs for correlation.
+     * stored interaction record.
      */
     evaluation_id: string;
     /** Timestamp when the evaluation was performed. */
     evaluated_at: string;
     /** The LLM provider from the request. */
     provider: string;
-    /** The model identifier from the request. */
+    /** The model identifier from the request. The value is empty when the model is not known. */
     model: string;
-    /** The requester identifier from the request. */
+    /** The requester identifier from the request. The value is empty when the request has no requester. */
     requester_id: string;
     project: HiddenLayerApi.InteractionEvaluationProjectContext;
     /** Total time taken to perform the evaluation, in milliseconds. */

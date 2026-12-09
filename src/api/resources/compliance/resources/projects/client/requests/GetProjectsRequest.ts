@@ -7,6 +7,6 @@
  *     }
  */
 export interface GetProjectsRequest {
-    /** A project ID or alias in the request URI */
+    /** A project ID or alias in the request URI. The service reads a UUID value as a project ID. */
     id: string;
 }

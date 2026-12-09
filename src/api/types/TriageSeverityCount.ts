@@ -3,6 +3,6 @@
 import type * as HiddenLayerApi from "../index.js";
 
 export interface TriageSeverityCount {
-    severity: HiddenLayerApi.TriageSeverity;
+    severity: HiddenLayerApi.ThreatLevel;
     count: number;
 }

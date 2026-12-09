@@ -3,7 +3,8 @@
 import type * as HiddenLayerApi from "../index.js";
 
 export interface RuleSetSettingsIdCollection {
-    settings?: RuleSetSettingsIdCollection.Settings.Item[] | undefined;
+    /** The settings categories that the ruleset has stored settings for. */
+    settings: RuleSetSettingsIdCollection.Settings.Item[];
 }
 
 export namespace RuleSetSettingsIdCollection {

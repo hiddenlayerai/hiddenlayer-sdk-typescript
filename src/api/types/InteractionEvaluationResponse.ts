@@ -15,8 +15,7 @@ import type * as HiddenLayerApi from "../index.js";
  * signals and findings from signal extraction added — regardless of which
  * form the request supplied. `outcome.effective_interaction` mirrors the shape
  * of the request's `interaction` field — canonical or provider-native —
- * with any redactions, substitutions, or tool modifications from the
- * outcome's action applied in place.
+ * with any redactions from the outcome's action applied in place.
  */
 export interface InteractionEvaluationResponse {
     metadata: HiddenLayerApi.InteractionEvaluationResponseMetadata;

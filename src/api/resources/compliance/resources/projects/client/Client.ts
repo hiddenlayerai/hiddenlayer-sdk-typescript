@@ -24,10 +24,13 @@ export class ProjectsClient {
     }
 
     /**
+     * To get more than one page, set `sort`. Then send only the `cursor` value from the response to get the next page.
+     *
      * @param {HiddenLayerApi.compliance.ListProjectsRequest} request
      * @param {ProjectsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
@@ -49,7 +52,8 @@ export class ProjectsClient {
             ): Promise<core.WithRawResponse<HiddenLayerApi.compliance.ListProjectsResponse>> => {
                 const {
                     name,
-                    q,
+                    alias,
+                    risk_level: riskLevel,
                     default: default_,
                     rule_set_id: ruleSetId,
                     policy_id: policyId,
@@ -61,7 +65,8 @@ export class ProjectsClient {
                 } = request;
                 const _queryParams: Record<string, unknown> = {
                     name,
-                    q,
+                    alias,
+                    risk_level: riskLevel,
                     default: default_,
                     rule_set_id: ruleSetId,
                     policy_id: policyId,
@@ -110,6 +115,11 @@ export class ProjectsClient {
                                 _response.error.body as unknown,
                                 _response.rawResponse,
                             );
+                        case 403:
+                            throw new HiddenLayerApi.ForbiddenError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
                         case 422:
                             throw new HiddenLayerApi.UnprocessableEntityError(
                                 _response.error.body as unknown,
@@ -155,12 +165,13 @@ export class ProjectsClient {
     }
 
     /**
-     * Returns the new project ID; retrieve the project by ID to read its settings.
+     * Returns the new project ID. Get the project to read the ruleset, the policy, and the policy pack that the service assigned.
      *
      * @param {HiddenLayerApi.compliance.CreateProjectsRequest} request
      * @param {ProjectsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.ConflictError}
      * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link HiddenLayerApi.InternalServerError}
@@ -215,6 +226,8 @@ export class ProjectsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new HiddenLayerApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
@@ -249,6 +262,7 @@ export class ProjectsClient {
      * @param {ProjectsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
@@ -263,14 +277,14 @@ export class ProjectsClient {
     public get(
         request: HiddenLayerApi.compliance.GetProjectsRequest,
         requestOptions?: ProjectsClient.RequestOptions,
-    ): core.HttpResponsePromise<HiddenLayerApi.compliance.GetProjectsResponse> {
+    ): core.HttpResponsePromise<HiddenLayerApi.GetProjectItem> {
         return core.HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
     }
 
     private async __get(
         request: HiddenLayerApi.compliance.GetProjectsRequest,
         requestOptions?: ProjectsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<HiddenLayerApi.compliance.GetProjectsResponse>> {
+    ): Promise<core.WithRawResponse<HiddenLayerApi.GetProjectItem>> {
         const { id } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -295,16 +309,15 @@ export class ProjectsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as HiddenLayerApi.compliance.GetProjectsResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as HiddenLayerApi.GetProjectItem, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -330,12 +343,14 @@ export class ProjectsClient {
     }
 
     /**
-     * Updates an existing project and returns its ID; retrieve the project by ID to read its settings. A missing project returns 404.
+     * Returns the project ID. The update replaces `project_alias`, `escalation_details`, and `risk_level`, so an omitted value of these fields becomes empty.
+     * An omitted `rule_set_id`, `policy_id`, `policy_pack_id`, or `monitor_mode` keeps its stored value.
      *
      * @param {HiddenLayerApi.compliance.UpdateProjectsRequest} request
      * @param {ProjectsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.ConflictError}
      * @throws {@link HiddenLayerApi.PreconditionFailedError}
@@ -397,6 +412,8 @@ export class ProjectsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
@@ -434,10 +451,13 @@ export class ProjectsClient {
     }
 
     /**
+     * A project ID that does not exist returns 200. An alias that does not exist returns 404.
+     *
      * @param {HiddenLayerApi.compliance.DeleteProjectsRequest} request
      * @param {ProjectsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
@@ -452,14 +472,14 @@ export class ProjectsClient {
     public delete(
         request: HiddenLayerApi.compliance.DeleteProjectsRequest,
         requestOptions?: ProjectsClient.RequestOptions,
-    ): core.HttpResponsePromise<void> {
+    ): core.HttpResponsePromise<Record<string, unknown>> {
         return core.HttpResponsePromise.fromPromise(this.__delete(request, requestOptions));
     }
 
     private async __delete(
         request: HiddenLayerApi.compliance.DeleteProjectsRequest,
         requestOptions?: ProjectsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<void>> {
+    ): Promise<core.WithRawResponse<Record<string, unknown>>> {
         const { id } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -484,13 +504,15 @@ export class ProjectsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: undefined, rawResponse: _response.rawResponse };
+            return { data: _response.body as Record<string, unknown>, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:

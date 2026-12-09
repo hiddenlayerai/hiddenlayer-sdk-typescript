@@ -20,11 +20,11 @@ describe("ReportsClient", () => {
         const rawResponseBody = {
             totals: { ingested: 1, resolved_by_soc: 1, escalated: 1, median_minutes_to_triage: 1 },
             outcomes_by_week: [{ week_start: "2023-01-15", resolved: 1, duplicates: 1, escalated: 1 }],
-            escalations_by_severity: [{ severity: "CRITICAL", count: 1 }],
+            escalations_by_severity: [{ severity: "LOW", count: 1 }],
             recent_escalations: [
                 {
                     id: "TRI-1042",
-                    severity: "CRITICAL",
+                    severity: "LOW",
                     status: "NEW",
                     description: "description",
                     detection_category: "policy_violation",

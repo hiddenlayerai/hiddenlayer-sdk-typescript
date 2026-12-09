@@ -30,10 +30,16 @@ export class RuleSetsClient {
     }
 
     /**
+     * - **Without `feature=pagination`**: the response contains a maximum of 1000 rulesets. The service ignores `limit`, `page_size`, and `cursor`.
+     * - **With `feature=pagination`**: the response contains one page of rulesets.
+     * - **Default ruleset**: without a `name` filter, the first item is the ruleset of the default project. This ruleset can be a built-in ruleset. The list contains no other built-in ruleset.
+     *
      * @param {HiddenLayerApi.compliance.ListRuleSetsRequest} request
      * @param {RuleSetsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
+     * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
      * @throws {@link errors.HiddenLayerError}
@@ -53,10 +59,9 @@ export class RuleSetsClient {
             async (
                 request: HiddenLayerApi.compliance.ListRuleSetsRequest,
             ): Promise<core.WithRawResponse<HiddenLayerApi.compliance.ListRuleSetsResponse>> => {
-                const { name, q, feature, limit, page_size: pageSize, cursor, sort } = request;
+                const { name, feature, limit, page_size: pageSize, cursor, sort } = request;
                 const _queryParams: Record<string, unknown> = {
                     name,
-                    q,
                     feature: feature != null ? feature : undefined,
                     limit,
                     page_size: pageSize,
@@ -102,6 +107,16 @@ export class RuleSetsClient {
                                 _response.error.body as unknown,
                                 _response.rawResponse,
                             );
+                        case 403:
+                            throw new HiddenLayerApi.ForbiddenError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        case 422:
+                            throw new HiddenLayerApi.UnprocessableEntityError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
                         case 500:
                             throw new HiddenLayerApi.InternalServerError(
                                 _response.error.body as unknown,
@@ -142,11 +157,11 @@ export class RuleSetsClient {
     }
 
     /**
-     * @param {HiddenLayerApi.RuleSetDetails} request
+     * @param {HiddenLayerApi.RuleSetRequest} request
      * @param {RuleSetsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
-     * @throws {@link HiddenLayerApi.UnprocessableEntityError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
      * @throws {@link errors.HiddenLayerError}
@@ -154,21 +169,20 @@ export class RuleSetsClient {
      *
      * @example
      *     await client.compliance.ruleSets.create({
-     *         name: "name",
-     *         description: "description"
+     *         name: "name"
      *     })
      */
     public create(
-        request: HiddenLayerApi.RuleSetDetails,
+        request: HiddenLayerApi.RuleSetRequest,
         requestOptions?: RuleSetsClient.RequestOptions,
-    ): core.HttpResponsePromise<HiddenLayerApi.GetRuleSetItem> {
+    ): core.HttpResponsePromise<HiddenLayerApi.RuleSetId> {
         return core.HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
     }
 
     private async __create(
-        request: HiddenLayerApi.RuleSetDetails,
+        request: HiddenLayerApi.RuleSetRequest,
         requestOptions?: RuleSetsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<HiddenLayerApi.GetRuleSetItem>> {
+    ): Promise<core.WithRawResponse<HiddenLayerApi.RuleSetId>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -195,18 +209,15 @@ export class RuleSetsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as HiddenLayerApi.GetRuleSetItem, rawResponse: _response.rawResponse };
+            return { data: _response.body as HiddenLayerApi.RuleSetId, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 422:
-                    throw new HiddenLayerApi.UnprocessableEntityError(
-                        _response.error.body as unknown,
-                        _response.rawResponse,
-                    );
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new HiddenLayerApi.InternalServerError(
                         _response.error.body as unknown,
@@ -234,6 +245,7 @@ export class RuleSetsClient {
      * @param {RuleSetsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
@@ -287,6 +299,8 @@ export class RuleSetsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -312,10 +326,13 @@ export class RuleSetsClient {
     }
 
     /**
+     * Returns the ruleset ID. The update replaces `name`, `description`, and `tags`, so an omitted `description` or `tags` becomes empty.
+     *
      * @param {HiddenLayerApi.compliance.UpdateRuleSetsRequest} request
      * @param {RuleSetsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.PreconditionFailedError}
      * @throws {@link HiddenLayerApi.UnprocessableEntityError}
@@ -329,22 +346,21 @@ export class RuleSetsClient {
      *         "If-Unmodified-Since": "Sat, 29 Oct 1994 19:43:31 GMT",
      *         id: "00000000-0000-0000-0000-000000000000",
      *         body: {
-     *             name: "name",
-     *             description: "description"
+     *             name: "name"
      *         }
      *     })
      */
     public update(
         request: HiddenLayerApi.compliance.UpdateRuleSetsRequest,
         requestOptions?: RuleSetsClient.RequestOptions,
-    ): core.HttpResponsePromise<void> {
+    ): core.HttpResponsePromise<HiddenLayerApi.RuleSetId> {
         return core.HttpResponsePromise.fromPromise(this.__update(request, requestOptions));
     }
 
     private async __update(
         request: HiddenLayerApi.compliance.UpdateRuleSetsRequest,
         requestOptions?: RuleSetsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<void>> {
+    ): Promise<core.WithRawResponse<HiddenLayerApi.RuleSetId>> {
         const { id, "If-Unmodified-Since": ifUnmodifiedSince, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -373,13 +389,15 @@ export class RuleSetsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: undefined, rawResponse: _response.rawResponse };
+            return { data: _response.body as HiddenLayerApi.RuleSetId, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 412:
@@ -415,11 +433,14 @@ export class RuleSetsClient {
     }
 
     /**
+     * Also deletes each policy pack of the tenant that contains the ruleset. A ruleset ID that does not exist returns 200.
+     *
      * @param {HiddenLayerApi.compliance.DeleteRuleSetsRequest} request
      * @param {RuleSetsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
-     * @throws {@link HiddenLayerApi.NotFoundError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
+     * @throws {@link HiddenLayerApi.ConflictError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
      * @throws {@link errors.HiddenLayerError}
@@ -433,14 +454,14 @@ export class RuleSetsClient {
     public delete(
         request: HiddenLayerApi.compliance.DeleteRuleSetsRequest,
         requestOptions?: RuleSetsClient.RequestOptions,
-    ): core.HttpResponsePromise<void> {
+    ): core.HttpResponsePromise<Record<string, unknown>> {
         return core.HttpResponsePromise.fromPromise(this.__delete(request, requestOptions));
     }
 
     private async __delete(
         request: HiddenLayerApi.compliance.DeleteRuleSetsRequest,
         requestOptions?: RuleSetsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<void>> {
+    ): Promise<core.WithRawResponse<Record<string, unknown>>> {
         const { id } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -465,15 +486,17 @@ export class RuleSetsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: undefined, rawResponse: _response.rawResponse };
+            return { data: _response.body as Record<string, unknown>, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 404:
-                    throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new HiddenLayerApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new HiddenLayerApi.InternalServerError(
                         _response.error.body as unknown,

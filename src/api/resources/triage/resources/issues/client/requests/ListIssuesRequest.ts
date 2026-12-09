@@ -13,10 +13,10 @@ export interface ListIssuesRequest {
     /** Search issues by text (searches identifier, description, asset, detection category, and source event identifier) */
     q?: string | undefined;
     /** Filter issues by severity. Repeat the parameter (`severity=CRITICAL&severity=HIGH`) to match any of several. */
-    severity?: HiddenLayerApi.TriageSeverity | HiddenLayerApi.TriageSeverity[] | undefined;
+    severity?: HiddenLayerApi.ThreatLevel | HiddenLayerApi.ThreatLevel[] | undefined;
     /** Filter issues by status. Repeat the parameter (`status=NEW&status=INVESTIGATING`) to match any of several. The open queue is `status=NEW&status=INVESTIGATING&status=ESCALATED`. */
     status?: HiddenLayerApi.TriageStatus | HiddenLayerApi.TriageStatus[] | undefined;
-    /** Sort field, ascending (+) or the default descending (-). severity and status order by the ranks defined on their schemas, not alphabetically. Ties are broken by issue id ascending, which makes the sort key total and is what the pagination cursor is positioned on. Changing `sort` invalidates a cursor; restart from the unparameterised request. */
+    /** Sort field, ascending (+) or the default descending (-). `severity` sorts from most to least severe (`CRITICAL` first, `LOW` last), so an ascending `severity` sort returns the most severe issues first. `status` sorts by the ranks defined on `TriageStatus`. Neither sorts alphabetically. Ties are broken by issue id ascending, which makes the sort key total and is what the pagination cursor is positioned on. Changing `sort` invalidates a cursor; restart from the unparameterised request. */
     sort?: string | undefined;
     /** Limit the number of items returned */
     limit?: HiddenLayerApi.Limit | undefined;

@@ -10,18 +10,24 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
  *     }
  */
 export interface ListRuleSetsRequest {
-    /** filter by the name */
+    /**
+     * Filter by ruleset name, without regard to case. `contains` matches a part of the name.
+     * With `feature=pagination`, `eq` also matches a part of the name.
+     * The `eq` value `baseline` returns only the ruleset of the default project.
+     */
     name?: HiddenLayerApi.ListRuleSetsRequestName | undefined;
-    /** Default search parameter for general searching */
-    q?: string | undefined;
     /** Select cursor pagination for this endpoint. Required for cursor pagination while the legacy list response remains available. */
     feature?: HiddenLayerApi.compliance.ListRuleSetsRequestFeature | undefined;
     /** Limit the number of items returned */
     limit?: HiddenLayerApi.Limit | undefined;
-    /** Deprecated alias for `limit`; use `limit` instead. */
+    /** Deprecated alias for `limit`; use `limit` instead. The service reads this parameter only when the request has no `limit`. */
     page_size?: number | undefined;
     /** Cursor for pagination, used to navigate through pages of results */
     cursor?: string | undefined;
-    /** allow sorting by name, ascending (+) or the default descending (-) */
+    /**
+     * A comma-separated list of sort fields. A `+` prefix sorts in ascending order. A `-` prefix or no prefix sorts in descending order.
+     * Without `feature=pagination`, only `name` has an effect, and the default is `-name`.
+     * With `feature=pagination`, the default is `-modified_at,+name`.
+     */
     sort?: string | undefined;
 }

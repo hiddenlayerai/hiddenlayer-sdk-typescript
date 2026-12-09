@@ -7,9 +7,9 @@ export interface PolicyPack extends HiddenLayerApi.PolicyPackSummary {
      * The settings categories that are stored for the ruleset of the pack. The array always has one `aidr-genai` entry.
      * When `is_built_in` is true, these are uneditable. Custom entities included under `personally_identifiable_information` are detected only, not redacted.
      */
-    settings: HiddenLayerApi.SettingsDetailsWithSchema[];
+    settings: HiddenLayerApi.SettingsDetails[];
     /** Every detection rule referenced in `block` and `detect` */
     detection_rules?: HiddenLayerApi.RulePackDetectionRule[] | undefined;
-    /** The rule packs in `rule_pack_ids`, with their rules */
+    /** The rule packs in `rule_pack_ids`, at the version that the policy pack uses, with their rules */
     rule_packs?: HiddenLayerApi.RulePack[] | undefined;
 }

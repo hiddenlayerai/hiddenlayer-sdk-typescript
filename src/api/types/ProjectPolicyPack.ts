@@ -8,6 +8,7 @@ import type * as HiddenLayerApi from "../index.js";
 export interface ProjectPolicyPack {
     id: string;
     name: string;
+    /** The response omits this field when the policy pack has no description. */
     description?: string | undefined;
     /** PROFILE and APPLICATION packs are HiddenLayer-authored; APPLICATION packs are tuned to an application type; CUSTOM packs are tenant-authored */
     type: HiddenLayerApi.PolicyPackType;

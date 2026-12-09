@@ -29,10 +29,14 @@ export class SettingsClient {
     /**
      * @deprecated
      *
+     * Returns the settings of the default project's ruleset for each settings category. A category that has no stored settings returns the HiddenLayer default settings.
+     *
      * @param {HiddenLayerApi.compliance.ruleSets.ListSettingsRequest} request
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
+     * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
      * @throws {@link errors.HiddenLayerError}
@@ -55,7 +59,7 @@ export class SettingsClient {
         const { category, overlay } = request;
         const _queryParams: Record<string, unknown> = {
             category,
-            overlay,
+            overlay: overlay != null ? overlay : undefined,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -94,6 +98,13 @@ export class SettingsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new HiddenLayerApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new HiddenLayerApi.InternalServerError(
                         _response.error.body as unknown,
@@ -122,10 +133,14 @@ export class SettingsClient {
     }
 
     /**
+     * If the ruleset already has settings for the category, the operation replaces them.
+     *
      * @param {HiddenLayerApi.compliance.ruleSets.CreateSettingsRequest} request
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
+     * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
@@ -144,14 +159,14 @@ export class SettingsClient {
     public create(
         request: HiddenLayerApi.compliance.ruleSets.CreateSettingsRequest,
         requestOptions?: SettingsClient.RequestOptions,
-    ): core.HttpResponsePromise<HiddenLayerApi.SettingsId> {
+    ): core.HttpResponsePromise<HiddenLayerApi.UpsertRuleSetSettingsResult> {
         return core.HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
     }
 
     private async __create(
         request: HiddenLayerApi.compliance.ruleSets.CreateSettingsRequest,
         requestOptions?: SettingsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<HiddenLayerApi.SettingsId>> {
+    ): Promise<core.WithRawResponse<HiddenLayerApi.UpsertRuleSetSettingsResult>> {
         const { id, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -179,13 +194,20 @@ export class SettingsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as HiddenLayerApi.SettingsId, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as HiddenLayerApi.UpsertRuleSetSettingsResult,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new HiddenLayerApi.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -219,10 +241,14 @@ export class SettingsClient {
     }
 
     /**
+     * If the ruleset has no settings for the category, the response contains the settings of the default project's ruleset.
+     * For the default project's ruleset, the response then contains the HiddenLayer default settings.
+     *
      * @param {HiddenLayerApi.compliance.ruleSets.GetSettingsRequest} request
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
@@ -231,6 +257,7 @@ export class SettingsClient {
      *
      * @example
      *     await client.compliance.ruleSets.settings.get({
+     *         "If-None-Match": "W/\"7da7a728-f910-11e6-942a-68f728c1ba70\"",
      *         id: "00000000-0000-0000-0000-000000000000",
      *         settings_id: "00000000-0000-0000-0000-000000000000"
      *     })
@@ -246,14 +273,15 @@ export class SettingsClient {
         request: HiddenLayerApi.compliance.ruleSets.GetSettingsRequest,
         requestOptions?: SettingsClient.RequestOptions,
     ): Promise<core.WithRawResponse<HiddenLayerApi.SettingsDetailsWithSchema>> {
-        const { id, settings_id: settingsId, overlay } = request;
+        const { id, settings_id: settingsId, overlay, "If-None-Match": ifNoneMatch } = request;
         const _queryParams: Record<string, unknown> = {
-            overlay,
+            overlay: overlay != null ? overlay : undefined,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "If-None-Match": ifNoneMatch }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -287,6 +315,8 @@ export class SettingsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
@@ -317,12 +347,15 @@ export class SettingsClient {
     }
 
     /**
+     * If the ruleset has no settings for the category, the operation creates them.
+     *
      * @param {HiddenLayerApi.compliance.ruleSets.UpdateSettingsRequest} request
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
-     * @throws {@link HiddenLayerApi.PreconditionFailedError}
+     * @throws {@link HiddenLayerApi.ConflictError}
      * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
@@ -331,7 +364,7 @@ export class SettingsClient {
      *
      * @example
      *     await client.compliance.ruleSets.settings.update({
-     *         "If-Match": "\"7da7a728-f910-11e6-942a-68f728c1ba70\"",
+     *         "If-Unmodified-Since": "Sat, 29 Oct 1994 19:43:31 GMT",
      *         id: "00000000-0000-0000-0000-000000000000",
      *         settings_id: "00000000-0000-0000-0000-000000000000",
      *         body: {
@@ -344,20 +377,20 @@ export class SettingsClient {
     public update(
         request: HiddenLayerApi.compliance.ruleSets.UpdateSettingsRequest,
         requestOptions?: SettingsClient.RequestOptions,
-    ): core.HttpResponsePromise<void> {
+    ): core.HttpResponsePromise<HiddenLayerApi.UpsertRuleSetSettingsResult> {
         return core.HttpResponsePromise.fromPromise(this.__update(request, requestOptions));
     }
 
     private async __update(
         request: HiddenLayerApi.compliance.ruleSets.UpdateSettingsRequest,
         requestOptions?: SettingsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<void>> {
-        const { id, settings_id: settingsId, "If-Match": ifMatch, body: _body } = request;
+    ): Promise<core.WithRawResponse<HiddenLayerApi.UpsertRuleSetSettingsResult>> {
+        const { id, settings_id: settingsId, "If-Unmodified-Since": ifUnmodifiedSince, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({ "If-Match": ifMatch }),
+            mergeOnlyDefinedHeaders({ "If-Unmodified-Since": ifUnmodifiedSince }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -380,20 +413,22 @@ export class SettingsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: undefined, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as HiddenLayerApi.UpsertRuleSetSettingsResult,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                case 412:
-                    throw new HiddenLayerApi.PreconditionFailedError(
-                        _response.error.body as unknown,
-                        _response.rawResponse,
-                    );
+                case 409:
+                    throw new HiddenLayerApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new HiddenLayerApi.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -427,10 +462,13 @@ export class SettingsClient {
     }
 
     /**
+     * Settings that do not exist return 200.
+     *
      * @param {HiddenLayerApi.compliance.ruleSets.DeleteSettingsRequest} request
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.ConflictError}
      * @throws {@link HiddenLayerApi.InternalServerError}
@@ -447,14 +485,14 @@ export class SettingsClient {
     public delete(
         request: HiddenLayerApi.compliance.ruleSets.DeleteSettingsRequest,
         requestOptions?: SettingsClient.RequestOptions,
-    ): core.HttpResponsePromise<void> {
+    ): core.HttpResponsePromise<Record<string, unknown>> {
         return core.HttpResponsePromise.fromPromise(this.__delete(request, requestOptions));
     }
 
     private async __delete(
         request: HiddenLayerApi.compliance.ruleSets.DeleteSettingsRequest,
         requestOptions?: SettingsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<void>> {
+    ): Promise<core.WithRawResponse<Record<string, unknown>>> {
         const { id, settings_id: settingsId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -479,13 +517,15 @@ export class SettingsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: undefined, rawResponse: _response.rawResponse };
+            return { data: _response.body as Record<string, unknown>, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new HiddenLayerApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:

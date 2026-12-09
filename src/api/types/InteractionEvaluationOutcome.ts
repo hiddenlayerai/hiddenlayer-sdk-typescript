@@ -19,13 +19,13 @@ export interface InteractionEvaluationOutcome {
      * were produced; they differ in what the policy did with the payload.
      * `DETECT` is an observe-only outcome (detections are surfaced but the
      * effective payload is unchanged); `REDACT` modifies the payload in place;
-     * `BLOCK` substitutes a canned block response.
+     * `BLOCK` does not change the payload, and the caller must stop the interaction.
      *
      * When the project is in monitor mode, policy evaluation does not block or
      * redact. A REDACT or BLOCK decision is returned as `DETECT`, and the
      * effective payload is unchanged.
      */
-    action: InteractionEvaluationOutcome.Action;
+    action: HiddenLayerApi.RuntimeAction;
     /**
      * The highest threat level across all detections, based on interaction analysis
      * and configured tenant security rules.
@@ -44,38 +44,13 @@ export interface InteractionEvaluationOutcome {
      * canonical form here; if the request supplied a native LLM-provider
      * payload (OpenAI Chat Completions, OpenAI Responses, Anthropic
      * Messages, TypeSafe System One or OpenAI Decisions), the response
-     * returns that same provider-native shape. Any redactions,
-     * substitutions, or tool modifications from the outcome's `action`
-     * are applied in place.
+     * returns that same provider-native shape. When the `action` is `REDACT`, the redactions
+     * are applied in place. For all other actions, the server applies no new redaction.
      */
     effective_interaction: InteractionEvaluationOutcome.EffectiveInteraction;
 }
 
 export namespace InteractionEvaluationOutcome {
-    /**
-     * The action applied based on policy evaluation.
-     *
-     * `NONE` means policy evaluation produced no detections — either no
-     * rules fired or no findings were emitted; the `detections` array is
-     * empty and the effective payload is unchanged.
-     *
-     * `DETECT`, `REDACT`, and `BLOCK` all mean one or more detections
-     * were produced; they differ in what the policy did with the payload.
-     * `DETECT` is an observe-only outcome (detections are surfaced but the
-     * effective payload is unchanged); `REDACT` modifies the payload in place;
-     * `BLOCK` substitutes a canned block response.
-     *
-     * When the project is in monitor mode, policy evaluation does not block or
-     * redact. A REDACT or BLOCK decision is returned as `DETECT`, and the
-     * effective payload is unchanged.
-     */
-    export const Action = {
-        None: "NONE",
-        Detect: "DETECT",
-        Redact: "REDACT",
-        Block: "BLOCK",
-    } as const;
-    export type Action = (typeof Action)[keyof typeof Action];
     /**
      * The payload the caller should forward downstream. Mirrors the shape
      * of the request's `interaction` field: if the request supplied the
@@ -83,9 +58,8 @@ export namespace InteractionEvaluationOutcome {
      * canonical form here; if the request supplied a native LLM-provider
      * payload (OpenAI Chat Completions, OpenAI Responses, Anthropic
      * Messages, TypeSafe System One or OpenAI Decisions), the response
-     * returns that same provider-native shape. Any redactions,
-     * substitutions, or tool modifications from the outcome's `action`
-     * are applied in place.
+     * returns that same provider-native shape. When the `action` is `REDACT`, the redactions
+     * are applied in place. For all other actions, the server applies no new redaction.
      */
     export type EffectiveInteraction = HiddenLayerApi.CanonicalInteraction | HiddenLayerApi.ProviderPayload;
 }
