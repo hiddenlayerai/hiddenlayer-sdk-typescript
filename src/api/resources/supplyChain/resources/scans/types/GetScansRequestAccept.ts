@@ -2,5 +2,6 @@
 
 export const GetScansRequestAccept = {
     ApplicationVndCyclonedxJson: "application/vnd.cyclonedx+json",
+    ApplicationJson: "application/json",
 } as const;
 export type GetScansRequestAccept = (typeof GetScansRequestAccept)[keyof typeof GetScansRequestAccept];
