@@ -35,6 +35,7 @@ export class SettingsClient {
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.UnauthorizedError}
      * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.UnprocessableEntityError}
      * @throws {@link HiddenLayerApi.InternalServerError}
@@ -98,6 +99,8 @@ export class SettingsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new HiddenLayerApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
@@ -139,6 +142,7 @@ export class SettingsClient {
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.UnauthorizedError}
      * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.UnprocessableEntityError}
@@ -204,6 +208,8 @@ export class SettingsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new HiddenLayerApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
@@ -248,6 +254,7 @@ export class SettingsClient {
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.UnauthorizedError}
      * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.InternalServerError}
@@ -315,6 +322,8 @@ export class SettingsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new HiddenLayerApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
@@ -353,6 +362,7 @@ export class SettingsClient {
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.UnauthorizedError}
      * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.ConflictError}
@@ -423,6 +433,8 @@ export class SettingsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new HiddenLayerApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
@@ -468,6 +480,7 @@ export class SettingsClient {
      * @param {SettingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.UnauthorizedError}
      * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.NotFoundError}
      * @throws {@link HiddenLayerApi.ConflictError}
@@ -524,6 +537,8 @@ export class SettingsClient {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new HiddenLayerApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new HiddenLayerApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:

@@ -101,6 +101,32 @@ describe("RuleSetsClient", () => {
             .mockEndpoint()
             .get("/compliance/v1/rule-sets")
             .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.ruleSets.list();
+        }).rejects.toThrow(HiddenLayerApi.UnauthorizedError);
+    });
+
+    test("list (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/compliance/v1/rule-sets")
+            .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
             .build();
@@ -110,7 +136,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
     });
 
-    test("list (4)", async () => {
+    test("list (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -136,7 +162,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.UnprocessableEntityError);
     });
 
-    test("list (5)", async () => {
+    test("list (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -162,7 +188,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("list (6)", async () => {
+    test("list (7)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -263,6 +289,35 @@ describe("RuleSetsClient", () => {
             .post("/compliance/v1/rule-sets")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.ruleSets.create({
+                name: "x",
+            });
+        }).rejects.toThrow(HiddenLayerApi.UnauthorizedError);
+    });
+
+    test("create (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { name: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/compliance/v1/rule-sets")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
             .build();
@@ -274,7 +329,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
     });
 
-    test("create (4)", async () => {
+    test("create (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -303,7 +358,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("create (5)", async () => {
+    test("create (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -415,6 +470,34 @@ describe("RuleSetsClient", () => {
             .mockEndpoint()
             .get("/compliance/v1/rule-sets/id")
             .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.ruleSets.get({
+                id: "id",
+            });
+        }).rejects.toThrow(HiddenLayerApi.UnauthorizedError);
+    });
+
+    test("get (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/compliance/v1/rule-sets/id")
+            .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
             .build();
@@ -426,7 +509,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
     });
 
-    test("get (4)", async () => {
+    test("get (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -454,7 +537,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.NotFoundError);
     });
 
-    test("get (5)", async () => {
+    test("get (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -482,7 +565,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("get (6)", async () => {
+    test("get (7)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -593,6 +676,38 @@ describe("RuleSetsClient", () => {
             .put("/compliance/v1/rule-sets/id")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.ruleSets.update({
+                id: "id",
+                body: {
+                    name: "x",
+                },
+            });
+        }).rejects.toThrow(HiddenLayerApi.UnauthorizedError);
+    });
+
+    test("update (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { name: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/compliance/v1/rule-sets/id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
             .build();
@@ -607,7 +722,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
     });
 
-    test("update (4)", async () => {
+    test("update (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -639,7 +754,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.NotFoundError);
     });
 
-    test("update (5)", async () => {
+    test("update (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -671,7 +786,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.PreconditionFailedError);
     });
 
-    test("update (6)", async () => {
+    test("update (7)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -703,7 +818,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.UnprocessableEntityError);
     });
 
-    test("update (7)", async () => {
+    test("update (8)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -735,7 +850,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("update (8)", async () => {
+    test("update (9)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -839,6 +954,34 @@ describe("RuleSetsClient", () => {
             .mockEndpoint()
             .delete("/compliance/v1/rule-sets/id")
             .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.compliance.ruleSets.delete({
+                id: "id",
+            });
+        }).rejects.toThrow(HiddenLayerApi.UnauthorizedError);
+    });
+
+    test("delete (4)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/compliance/v1/rule-sets/id")
+            .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
             .build();
@@ -850,7 +993,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ForbiddenError);
     });
 
-    test("delete (4)", async () => {
+    test("delete (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -878,7 +1021,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.ConflictError);
     });
 
-    test("delete (5)", async () => {
+    test("delete (6)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -906,7 +1049,7 @@ describe("RuleSetsClient", () => {
         }).rejects.toThrow(HiddenLayerApi.InternalServerError);
     });
 
-    test("delete (6)", async () => {
+    test("delete (7)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
