@@ -6,6 +6,7 @@ export interface SsoIntegrationSamlV2 {
     type: SsoIntegrationSamlV2.Type;
     service_provider: HiddenLayerApi.SamlServiceProvider;
     identity_provider?: HiddenLayerApi.SamlIdentityProvider | undefined;
+    request_signing: HiddenLayerApi.SsoIntegrationRequestSigning;
     /** A unique identifier for the SSO Integration */
     id?: string | undefined;
     name: HiddenLayerApi.SsoIntegrationName;
