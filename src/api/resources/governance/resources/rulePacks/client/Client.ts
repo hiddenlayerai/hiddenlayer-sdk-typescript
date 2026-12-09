@@ -31,6 +31,7 @@ export class RulePacksClient {
      * @param {RulePacksClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link HiddenLayerApi.BadRequestError}
+     * @throws {@link HiddenLayerApi.UnauthorizedError}
      * @throws {@link HiddenLayerApi.ForbiddenError}
      * @throws {@link HiddenLayerApi.InternalServerError}
      * @throws {@link HiddenLayerApi.ServiceUnavailableError}
@@ -93,6 +94,11 @@ export class RulePacksClient {
                     switch (_response.error.statusCode) {
                         case 400:
                             throw new HiddenLayerApi.BadRequestError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        case 401:
+                            throw new HiddenLayerApi.UnauthorizedError(
                                 _response.error.body as unknown,
                                 _response.rawResponse,
                             );
