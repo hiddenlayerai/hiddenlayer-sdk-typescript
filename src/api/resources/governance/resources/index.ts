@@ -1,3 +1,6 @@
+export * from "./detectionRules/client/requests/index.js";
+export * as detectionRules from "./detectionRules/index.js";
+export * from "./detectionRules/types/index.js";
 export * from "./evaluations/client/requests/index.js";
 export * as evaluations from "./evaluations/index.js";
 export * as licenses from "./licenses/index.js";

@@ -24,8 +24,6 @@ export class PolicyPacksClient {
     }
 
     /**
-     * [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-     *
      * Returns pack summaries without `settings` or `detection_rules`. To read those, get the policy pack by ID.
      *
      * @param {HiddenLayerApi.governance.ListPolicyPacksRequest} request
@@ -159,8 +157,6 @@ export class PolicyPacksClient {
     }
 
     /**
-     * [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-     *
      * Creates a custom policy pack from the rule packs, individual rules, redaction configuration, and settings in the request.
      *
      * @param {HiddenLayerApi.PolicyPackWriteRequest} request
@@ -265,8 +261,6 @@ export class PolicyPacksClient {
     }
 
     /**
-     * [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-     *
      * To apply the recommendation, set the returned `id` as the project's `policy_pack_id`.
      *
      * @param {HiddenLayerApi.governance.PolicyPackRecommendationRequest} request
@@ -370,8 +364,6 @@ export class PolicyPacksClient {
     }
 
     /**
-     * [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-     *
      * @param {HiddenLayerApi.governance.GetPolicyPacksRequest} request
      * @param {PolicyPacksClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -465,8 +457,6 @@ export class PolicyPacksClient {
     }
 
     /**
-     * [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-     *
      * Replaces the entire pack, including `settings`; omitted optional fields are cleared.
      *
      * @param {HiddenLayerApi.governance.UpdatePolicyPacksRequest} request
@@ -583,8 +573,6 @@ export class PolicyPacksClient {
     }
 
     /**
-     * [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-     *
      * Projects using the pack are moved to the pack assigned to the tenant's default project. The pack's policy, ruleset, and ruleset settings are also deleted unless another project or pack still references them.
      * Returns 403 when the pack is HiddenLayer-authored; only custom packs can be deleted.
      *

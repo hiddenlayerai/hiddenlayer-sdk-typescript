@@ -2,6 +2,7 @@
 
 import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
+import { ProjectSearchesClient } from "../resources/projectSearches/client/Client.js";
 import { ProjectsClient } from "../resources/projects/client/Client.js";
 import { RuleSetsClient } from "../resources/ruleSets/client/Client.js";
 
@@ -12,6 +13,7 @@ export declare namespace ComplianceClient {
 export class ComplianceClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ComplianceClient.Options>;
     protected _projects: ProjectsClient | undefined;
+    protected _projectSearches: ProjectSearchesClient | undefined;
     protected _ruleSets: RuleSetsClient | undefined;
 
     constructor(options: ComplianceClient.Options = {}) {
@@ -20,6 +22,10 @@ export class ComplianceClient {
 
     public get projects(): ProjectsClient {
         return (this._projects ??= new ProjectsClient(this._options));
+    }
+
+    public get projectSearches(): ProjectSearchesClient {
+        return (this._projectSearches ??= new ProjectSearchesClient(this._options));
     }
 
     public get ruleSets(): RuleSetsClient {

@@ -27,8 +27,6 @@ export class SettingsClient {
     }
 
     /**
-     * @deprecated
-     *
      * Returns the settings of the default project's ruleset for each settings category. A category that has no stored settings returns the HiddenLayer default settings.
      *
      * @param {HiddenLayerApi.compliance.ruleSets.ListSettingsRequest} request

@@ -24,6 +24,8 @@ export class InteractionsClient {
     }
 
     /**
+     * @deprecated
+     *
      * Performs a detailed security analysis of the input and/or output of LLM interactions.
      *
      * @param {HiddenLayerApi.InteractionsRequest} request

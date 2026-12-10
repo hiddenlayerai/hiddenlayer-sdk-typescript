@@ -2,6 +2,7 @@
 
 import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
+import { DetectionRulesClient } from "../resources/detectionRules/client/Client.js";
 import { EvaluationsClient } from "../resources/evaluations/client/Client.js";
 import { LicensesClient } from "../resources/licenses/client/Client.js";
 import { PolicyPacksClient } from "../resources/policyPacks/client/Client.js";
@@ -17,6 +18,7 @@ export class GovernanceClient {
     protected _evaluations: EvaluationsClient | undefined;
     protected _licenses: LicensesClient | undefined;
     protected _ruleSets: RuleSetsClient | undefined;
+    protected _detectionRules: DetectionRulesClient | undefined;
     protected _policyPacks: PolicyPacksClient | undefined;
     protected _rulePacks: RulePacksClient | undefined;
 
@@ -34,6 +36,10 @@ export class GovernanceClient {
 
     public get ruleSets(): RuleSetsClient {
         return (this._ruleSets ??= new RuleSetsClient(this._options));
+    }
+
+    public get detectionRules(): DetectionRulesClient {
+        return (this._detectionRules ??= new DetectionRulesClient(this._options));
     }
 
     public get policyPacks(): PolicyPacksClient {
