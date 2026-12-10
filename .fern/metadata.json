@@ -21,6 +21,19 @@
             "engines": {
                 "node": ">=22.0.0"
             },
+            "exports": {
+                "./errors": {
+                    "import": {
+                        "types": "./dist/esm/api/errors/index.d.mts",
+                        "default": "./dist/esm/api/errors/index.mjs"
+                    },
+                    "require": {
+                        "types": "./dist/cjs/api/errors/index.d.ts",
+                        "default": "./dist/cjs/api/errors/index.js"
+                    },
+                    "default": "./dist/cjs/api/errors/index.js"
+                }
+            },
             "dependencies": {
                 "minimatch": "^9.0.5"
             },
@@ -47,7 +60,7 @@
             }
         }
     },
-    "originGitCommit": "922081ff33e53b0f70d4b81b84d2ef1ee132f0b3",
+    "originGitCommit": "3fb19a30e9aa6768820c3dde39d8b76dd81450ba",
     "originGitCommitIsDirty": true,
     "invokedBy": "ci",
     "requestedVersion": "5.0.0",
