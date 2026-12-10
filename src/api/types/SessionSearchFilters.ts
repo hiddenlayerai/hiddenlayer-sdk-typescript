@@ -36,14 +36,7 @@ export interface SessionSearchFilters {
      * Takes an object with a single `in` operator; matches any value in the array. Actions are ordered by severity from least to most: NONE, DETECT, REDACT, BLOCK.
      */
     most_severe_effective_action?: SessionSearchFilters.MostSevereEffectiveAction | undefined;
-    /**
-     * Filter by project. Takes an object with a single `in` operator.
-     *
-     * - **IDs only:** unlike `GET /detection/v2/sessions/detection-count`, which also matches
-     *   project aliases, this filter matches project IDs exactly.
-     * - **Scopes a `project_name` sort:** when both are used, the sort value is drawn only from
-     *   the projects listed here, so a session matching on one project is not ordered by another.
-     */
+    /** Filter by project. Takes an object with a single `in` operator. */
     project_id?: SessionSearchFilters.ProjectId | undefined;
     latest_interaction_at?: HiddenLayerApi.DateRange | undefined;
     /** Filter by model name. Takes an object with a single `eq` operator for strict equality on one value. */
@@ -142,11 +135,6 @@ export namespace SessionSearchFilters {
 
     /**
      * Filter by project. Takes an object with a single `in` operator.
-     *
-     * - **IDs only:** unlike `GET /detection/v2/sessions/detection-count`, which also matches
-     *   project aliases, this filter matches project IDs exactly.
-     * - **Scopes a `project_name` sort:** when both are used, the sort value is drawn only from
-     *   the projects listed here, so a session matching on one project is not ordered by another.
      */
     export interface ProjectId {
         /** Match sessions associated with any of these project IDs. */
