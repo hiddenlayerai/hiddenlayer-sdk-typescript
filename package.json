@@ -1154,7 +1154,18 @@
       },
       "default": "./dist/cjs/api/resources/triage/resources/reports/exports.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./errors": {
+      "import": {
+        "types": "./dist/esm/api/errors/index.d.mts",
+        "default": "./dist/esm/api/errors/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/errors/index.d.ts",
+        "default": "./dist/cjs/api/errors/index.js"
+      },
+      "default": "./dist/cjs/api/errors/index.js"
+    }
   },
   "files": [
     "dist",
