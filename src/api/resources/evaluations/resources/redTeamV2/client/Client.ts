@@ -241,7 +241,7 @@ export class RedTeamV2Client {
                     throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 413:
                     throw new HiddenLayerApi.ContentTooLargeError(
-                        _response.error.body as HiddenLayerApi.ProblemDetailsV2,
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
                 case 422:
@@ -342,7 +342,7 @@ export class RedTeamV2Client {
                     throw new HiddenLayerApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 413:
                     throw new HiddenLayerApi.ContentTooLargeError(
-                        _response.error.body as HiddenLayerApi.ProblemDetailsV2,
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
                 case 422:

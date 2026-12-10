@@ -24,6 +24,8 @@ export class PromptAnalyzerClient {
     }
 
     /**
+     * @deprecated
+     *
      * Analyze LLM Prompt and Response
      *
      * @param {HiddenLayerApi.PromptAnalyzerRequest} request

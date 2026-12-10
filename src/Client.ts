@@ -5,6 +5,7 @@ import { AssetInventoryClient } from "./api/resources/assetInventory/client/Clie
 import { AuditClient } from "./api/resources/audit/client/Client.js";
 import { ComplianceClient } from "./api/resources/compliance/client/Client.js";
 import { CredentialsClient } from "./api/resources/credentials/client/Client.js";
+import { DetectionClient } from "./api/resources/detection/client/Client.js";
 import { EulaResponsesClient } from "./api/resources/eulaResponses/client/Client.js";
 import { EvaluationsClient } from "./api/resources/evaluations/client/Client.js";
 import { GovernanceClient } from "./api/resources/governance/client/Client.js";
@@ -17,6 +18,7 @@ import { ModelsClient } from "./api/resources/models/client/Client.js";
 import { Oauth2Client } from "./api/resources/oauth2/client/Client.js";
 import { PermissionsClient } from "./api/resources/permissions/client/Client.js";
 import { PromptAnalyzerClient } from "./api/resources/promptAnalyzer/client/Client.js";
+import { ReportingClient } from "./api/resources/reporting/client/Client.js";
 import { RolesClient } from "./api/resources/roles/client/Client.js";
 import { RuntimeClient } from "./api/resources/runtime/client/Client.js";
 import { ScanIndicesClient } from "./api/resources/scanIndices/client/Client.js";
@@ -54,12 +56,14 @@ export class HiddenLayerClient {
     protected _assetInventory: AssetInventoryClient | undefined;
     protected _audit: AuditClient | undefined;
     protected _compliance: ComplianceClient | undefined;
+    protected _detection: DetectionClient | undefined;
     protected _evaluations: EvaluationsClient | undefined;
     protected _governance: GovernanceClient | undefined;
     protected _integrations: IntegrationsClient | undefined;
     protected _metrics: MetricsClient | undefined;
     protected _mitre: MitreClient | undefined;
     protected _modelIntel: ModelIntelClient | undefined;
+    protected _reporting: ReportingClient | undefined;
     protected _scanIndices: ScanIndicesClient | undefined;
     protected _scans: ScansClient | undefined;
     protected _supplyChain: SupplyChainClient | undefined;
@@ -133,6 +137,10 @@ export class HiddenLayerClient {
         return (this._compliance ??= new ComplianceClient(this._options));
     }
 
+    public get detection(): DetectionClient {
+        return (this._detection ??= new DetectionClient(this._options));
+    }
+
     public get evaluations(): EvaluationsClient {
         return (this._evaluations ??= new EvaluationsClient(this._options));
     }
@@ -155,6 +163,10 @@ export class HiddenLayerClient {
 
     public get modelIntel(): ModelIntelClient {
         return (this._modelIntel ??= new ModelIntelClient(this._options));
+    }
+
+    public get reporting(): ReportingClient {
+        return (this._reporting ??= new ReportingClient(this._options));
     }
 
     public get scanIndices(): ScanIndicesClient {

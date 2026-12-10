@@ -322,7 +322,7 @@ describe("RedTeamV2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { execution_strategy_type: "SINGLE", name: "x" };
-        const rawResponseBody = { errors: [{}, {}] };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
@@ -531,7 +531,7 @@ describe("RedTeamV2Client", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { execution_strategy_type: "SINGLE", name: "x" };
-        const rawResponseBody = { errors: [{}, {}] };
+        const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()

@@ -2,12 +2,9 @@
 
 import type * as core from "../../core/index.js";
 import * as errors from "../../errors/index.js";
-import type * as HiddenLayerApi from "../index.js";
 
 export class ContentTooLargeError extends errors.HiddenLayerError {
-    public declare readonly body: HiddenLayerApi.ProblemDetailsV2;
-
-    constructor(body: HiddenLayerApi.ProblemDetailsV2, rawResponse?: core.RawResponse) {
+    constructor(body?: unknown, rawResponse?: core.RawResponse) {
         super({
             message: "ContentTooLargeError",
             statusCode: 413,

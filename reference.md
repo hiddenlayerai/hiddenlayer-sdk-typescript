@@ -5763,6 +5763,84 @@ await client.compliance.projects.delete({
 </dl>
 </details>
 
+## Compliance ProjectSearches
+<details><summary><code>client.compliance.projectSearches.<a href="/src/api/resources/compliance/resources/projectSearches/client/Client.ts">create</a>({ ...params }) -> core.Page&lt;HiddenLayerApi.ProjectIndexItem, HiddenLayerApi.ProjectSearchResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Use this instead of `GET /compliance/v1/projects` to filter by risk, tags,
+scan coverage, policy coverage, severity, or runtime status, or to group results into the
+requested lens.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.compliance.projectSearches.create();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.compliance.projectSearches.create();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.compliance.ProjectSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProjectSearchesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Compliance RuleSets
 <details><summary><code>client.compliance.ruleSets.<a href="/src/api/resources/compliance/resources/ruleSets/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;HiddenLayerApi.GetRuleSetItem, HiddenLayerApi.ListRuleSetsResponse&gt;</code></summary>
 <dl>
@@ -6411,6 +6489,674 @@ await client.compliance.ruleSets.settings.delete({
 <dd>
 
 **requestOptions:** `SettingsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection Interactions
+<details><summary><code>client.detection.interactions.<a href="/src/api/resources/detection/resources/interactions/client/Client.ts">create</a>({ ...params }) -> HiddenLayerApi.CreateInteractionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Applies Runtime project policies to text interactions in the V1 input/output
+format, returning detector-oriented analysis and the original and effective payloads.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detection.interactions.create({
+    "HL-Project-Id": "internal-search-chatbot",
+    metadata: {
+        model: "gpt-5",
+        requester_id: "user-1234",
+        provider: "openai"
+    },
+    input: {
+        messages: [{
+                role: "user",
+                content: "What is the largest moon of Jupiter?"
+            }]
+    },
+    output: {
+        messages: [{
+                role: "assistant",
+                content: {
+                    type: "text",
+                    text: "The largest moon of Jupiter is Ganymede."
+                }
+            }]
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.detection.V2InteractionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `InteractionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection SavedQueries
+<details><summary><code>client.detection.savedQueries.<a href="/src/api/resources/detection/resources/savedQueries/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;HiddenLayerApi.SavedQuery, HiddenLayerApi.SavedQueryListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the tenant-scoped saved queries and the user-scoped saved queries that the caller created.
+The caller never sees a user-scoped saved query of a different user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.detection.savedQueries.list({
+    sort: "-created_at,+name"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.detection.savedQueries.list({
+    sort: "-created_at,+name"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.detection.ListSavedQueriesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SavedQueriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detection.savedQueries.<a href="/src/api/resources/detection/resources/savedQueries/client/Client.ts">create</a>({ ...params }) -> HiddenLayerApi.SavedQuery</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a saved query that the caller owns. A `user` scope makes the saved query visible only to the caller.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detection.savedQueries.create({
+    name: "name",
+    query: "query",
+    scope: "tenant"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.detection.SavedQueryCreateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SavedQueriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detection.savedQueries.<a href="/src/api/resources/detection/resources/savedQueries/client/Client.ts">get</a>({ ...params }) -> HiddenLayerApi.SavedQuery</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detection.savedQueries.get({
+    saved_query_id: "saved_query_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.detection.GetSavedQueriesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SavedQueriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detection.savedQueries.<a href="/src/api/resources/detection/resources/savedQueries/client/Client.ts">update</a>({ ...params }) -> HiddenLayerApi.SavedQuery</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields that the request body contains. These permission rules apply:
+
+- **Permission:** the caller needs `runtime:w` or `runtime:shared:w`.
+- **Saved query of a different user:** the caller needs `runtime:shared:w`. The caller cannot set `scope` to `user`.
+- **User-scoped saved query of a different user:** the response is 404.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detection.savedQueries.update({
+    saved_query_id: "saved_query_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.detection.SavedQueryUpdateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SavedQueriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.detection.savedQueries.<a href="/src/api/resources/detection/resources/savedQueries/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+These permission rules apply:
+
+- **Permission:** the caller needs `runtime:d` or `runtime:shared:d`.
+- **Saved query of a different user:** the caller needs `runtime:shared:d`.
+- **User-scoped saved query of a different user:** the response is 404.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detection.savedQueries.delete({
+    saved_query_id: "saved_query_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.detection.DeleteSavedQueriesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SavedQueriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection InteractionSearches
+<details><summary><code>client.detection.interactionSearches.<a href="/src/api/resources/detection/resources/interactionSearches/client/Client.ts">create</a>({ ...params }) -> core.Page&lt;HiddenLayerApi.InteractionDocument, HiddenLayerApi.InteractionQueryListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the interactions that match all of the filters and the free-text query `q`.
+Each item is one message. Do not send `anchor_interaction_id` together with `cursor` or
+`filters.expression`, because the server rejects these combinations with a 422 response.
+
+**Example CEL expressions (when using filters.expression):**
+- `message.role == "user"` - Find all user messages
+- `metadata.provider == "openai" && metadata.model == "gpt-4"` - Find GPT-4 interactions from OpenAI
+- `message.evaluation.action == "BLOCK"` - Find blocked interactions
+
+**Available CEL fields include:**
+- `metadata.session_id`, `metadata.model`, `metadata.provider`, `metadata.requester_id`
+- `message.message_id`, `message.role`
+- `message.evaluation.action`, `message.evaluation.policy_id`
+- `message.timestamp.value`, `message.timestamp.origin`
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.detection.interactionSearches.create({
+    q: "user@example.com",
+    limit: 25
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.detection.interactionSearches.create({
+    q: "user@example.com",
+    limit: 25
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.detection.InteractionSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `InteractionSearchesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection SessionSearches
+<details><summary><code>client.detection.sessionSearches.<a href="/src/api/resources/detection/resources/sessionSearches/client/Client.ts">create</a>({ ...params }) -> core.Page&lt;HiddenLayerApi.Session, HiddenLayerApi.SessionQueryListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the sessions that match all of the filters and the free-text query `q`.
+A session matches `filters.expression` when one or more of its interactions match the CEL expression.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.detection.sessionSearches.create({
+    q: "user@example.com",
+    limit: 25
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.detection.sessionSearches.create({
+    q: "user@example.com",
+    limit: 25
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.detection.SessionSearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SessionSearchesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Detection Sessions
+<details><summary><code>client.detection.sessions.<a href="/src/api/resources/detection/resources/sessions/client/Client.ts">get</a>({ ...params }) -> HiddenLayerApi.Session</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a single session by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.detection.sessions.get({
+    session_id: "session_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.detection.GetSessionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SessionsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -10459,6 +11205,356 @@ await client.governance.ruleSets.delete({
 </dl>
 </details>
 
+## Governance DetectionRules
+<details><summary><code>client.governance.detectionRules.<a href="/src/api/resources/governance/resources/detectionRules/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;HiddenLayerApi.DetectionRule, HiddenLayerApi.ListDetectionRulesResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the custom rules of the tenant and the system rules (`is_system: true`) in one list.
+Use `embed=expression` to include the expression of each rule. Use `embed=policies` to include the policies that use each rule.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.governance.detectionRules.list({
+    embed: "expression,policies",
+    page_size: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.governance.detectionRules.list({
+    embed: "expression,policies",
+    page_size: 50
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.governance.ListDetectionRulesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectionRulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.governance.detectionRules.<a href="/src/api/resources/governance/resources/detectionRules/client/Client.ts">create</a>({ ...params }) -> HiddenLayerApi.ResourceIdResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates the rule and a new expression for it. The server makes the expression name from the rule name.
+Returns 409 when the rule name or the expression name is already in use in the tenant.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.governance.detectionRules.create({
+    name: "name",
+    expression: "expression",
+    content_schema_id: "urn:threatdr:schema:runtime-security:session:0.6.0",
+    risk_level: "LOW"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.governance.DetectionRuleCreateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectionRulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.governance.detectionRules.<a href="/src/api/resources/governance/resources/detectionRules/client/Client.ts">get</a>({ ...params }) -> HiddenLayerApi.DetectionRule</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a custom rule of the tenant or a system rule.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.governance.detectionRules.get({
+    detection_rule_id: "detection_rule_id",
+    embed: "expression,policies"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.governance.GetDetectionRulesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectionRulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.governance.detectionRules.<a href="/src/api/resources/governance/resources/detectionRules/client/Client.ts">update</a>({ ...params }) -> HiddenLayerApi.ResourceIdResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields in the request. Send `expression` and `content_schema_id` together.
+A new `name` does not change the expression name. Returns 403 for a system rule (`is_system: true`).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.governance.detectionRules.update({
+    detection_rule_id: "detection_rule_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.governance.DetectionRuleUpdateRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectionRulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.governance.detectionRules.<a href="/src/api/resources/governance/resources/detectionRules/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Also removes the rule from the `block` and `detect` conditions of each policy definition and policy pack that uses it.
+Returns 403 for a system rule (`is_system: true`).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.governance.detectionRules.delete({
+    detection_rule_id: "detection_rule_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.governance.DeleteDetectionRulesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectionRulesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Governance PolicyPacks
 <details><summary><code>client.governance.policyPacks.<a href="/src/api/resources/governance/resources/policyPacks/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;HiddenLayerApi.PolicyPackSummary, HiddenLayerApi.ListPolicyPacksResponse&gt;</code></summary>
 <dl>
@@ -10471,8 +11567,6 @@ await client.governance.ruleSets.delete({
 
 <dl>
 <dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
 Returns pack summaries without `settings` or `detection_rules`. To read those, get the policy pack by ID.
 </dd>
@@ -10553,8 +11647,6 @@ const response = page.response;
 <dl>
 <dd>
 
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
 Creates a custom policy pack from the rule packs, individual rules, redaction configuration, and settings in the request.
 </dd>
 </dl>
@@ -10626,8 +11718,6 @@ await client.governance.policyPacks.create({
 <dl>
 <dd>
 
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
 To apply the recommendation, set the returned `id` as the project's `policy_pack_id`.
 </dd>
 </dl>
@@ -10684,20 +11774,6 @@ await client.governance.policyPacks.recommendations({
 <details><summary><code>client.governance.policyPacks.<a href="/src/api/resources/governance/resources/policyPacks/client/Client.ts">get</a>({ ...params }) -> HiddenLayerApi.PolicyPack</code></summary>
 <dl>
 <dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-</dd>
-</dl>
-</dd>
-</dl>
 
 #### 🔌 Usage
 
@@ -10757,8 +11833,6 @@ await client.governance.policyPacks.get({
 
 <dl>
 <dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
 Replaces the entire pack, including `settings`; omitted optional fields are cleared.
 </dd>
@@ -10834,8 +11908,6 @@ await client.governance.policyPacks.update({
 <dl>
 <dd>
 
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-
 Projects using the pack are moved to the pack assigned to the tenant's default project. The pack's policy, ruleset, and ruleset settings are also deleted unless another project or pack still references them.
 Returns 403 when the pack is HiddenLayer-authored; only custom packs can be deleted.
 </dd>
@@ -10902,8 +11974,6 @@ await client.governance.policyPacks.delete({
 
 <dl>
 <dd>
-
-[BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
 
 Returns the latest version of each rule pack.
 </dd>
@@ -12415,6 +13485,557 @@ await client.models.versions.locations.update({
 <dd>
 
 **requestOptions:** `LocationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity
+<details><summary><code>client.reporting.runtimeSecurity.<a href="/src/api/resources/reporting/resources/runtimeSecurity/client/Client.ts">projects</a>({ ...params }) -> core.Page&lt;HiddenLayerApi.RuntimeProjectCountsResponse.Items.Item, HiddenLayerApi.RuntimeProjectCountsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns one item for each project with a session in the time range, in ascending project ID order. To get only the `totals`, send `limit=1`. The `first`, `prev`, and `next` cursors are empty strings when that page does not exist.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.reporting.runtimeSecurity.projects({
+    start_timestamp: "2024-01-01T00:00:00Z",
+    end_timestamp: "2024-01-01T00:00:00Z",
+    limit: 50
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.reporting.runtimeSecurity.projects({
+    start_timestamp: "2024-01-01T00:00:00Z",
+    end_timestamp: "2024-01-01T00:00:00Z",
+    limit: 50
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.reporting.ProjectsRuntimeSecurityRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RuntimeSecurityClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Detections
+<details><summary><code>client.reporting.runtimeSecurity.detections.<a href="/src/api/resources/reporting/resources/runtimeSecurity/resources/detections/client/Client.ts">byRule</a>({ ...params }) -> HiddenLayerApi.DetectionsByRuleResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a `rule_detection_count` series. Each point is a detection rule name and its number of detections, in descending order of count. Detections with no rule name are not counted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.reporting.runtimeSecurity.detections.byRule({
+    start_timestamp: "2024-01-01T00:00:00Z",
+    end_timestamp: "2024-01-01T00:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.reporting.runtimeSecurity.ByRuleDetectionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DetectionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Interactions
+<details><summary><code>client.reporting.runtimeSecurity.interactions.<a href="/src/api/resources/reporting/resources/runtimeSecurity/resources/interactions/client/Client.ts">topTools</a>({ ...params }) -> HiddenLayerApi.TopToolsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a `tool_interaction_count` series, in descending order of detections. The server ranks only the tools with the most calls, at most 10 times `limit` tools. Thus a tool with few calls can be missing from the result. Tool calls with no tool name are not counted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.reporting.runtimeSecurity.interactions.topTools({
+    start_timestamp: "2024-01-01T00:00:00Z",
+    end_timestamp: "2024-01-01T00:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.reporting.runtimeSecurity.TopToolsInteractionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `InteractionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reporting.runtimeSecurity.interactions.<a href="/src/api/resources/reporting/resources/runtimeSecurity/resources/interactions/client/Client.ts">topRequestersByDetection</a>({ ...params }) -> HiddenLayerApi.TopRequestersByDetectionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a `top_requesters_by_detection` series, in descending order of total detections. Each point is a requester ID and its detections for each policy outcome. A requester with no detections, or with an empty ID, is not included. An unknown outcome counts as `NONE`. A detection in an interaction with no policy outcome changes the order, but is not in the counts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.reporting.runtimeSecurity.interactions.topRequestersByDetection({
+    start_timestamp: "2024-01-01T00:00:00Z",
+    end_timestamp: "2024-01-01T00:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.reporting.runtimeSecurity.TopRequestersByDetectionInteractionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `InteractionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.reporting.runtimeSecurity.interactions.<a href="/src/api/resources/reporting/resources/runtimeSecurity/resources/interactions/client/Client.ts">topModels</a>({ ...params }) -> HiddenLayerApi.TopModelsByInteractionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a `model_interaction_count` series, in descending order of `total`. Each point is a model name, its number of interactions, and that number for each policy outcome. An interaction with an empty model name is not counted. An unknown outcome counts as `NONE`. An interaction with no policy outcome counts in `total` only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.reporting.runtimeSecurity.interactions.topModels({
+    start_timestamp: "2024-01-01T00:00:00Z",
+    end_timestamp: "2024-01-01T00:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.reporting.runtimeSecurity.TopModelsInteractionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `InteractionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Detections ThreatLevels
+<details><summary><code>client.reporting.runtimeSecurity.detections.threatLevels.<a href="/src/api/resources/reporting/resources/runtimeSecurity/resources/detections/resources/threatLevels/client/Client.ts">timeseries</a>({ ...params }) -> HiddenLayerApi.ThreatLevelTimeseriesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the `low_count`, `medium_count`, `high_count`, and `critical_count` series, with one point for each UTC time bucket. A bucket with no data has the value 0. A detection with a different risk level, or with no risk level, is not counted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.reporting.runtimeSecurity.detections.threatLevels.timeseries({
+    start_timestamp: "2024-01-01T00:00:00Z",
+    end_timestamp: "2024-01-01T00:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.reporting.runtimeSecurity.detections.TimeseriesThreatLevelsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ThreatLevelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Interactions Traffic
+<details><summary><code>client.reporting.runtimeSecurity.interactions.traffic.<a href="/src/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/client/Client.ts">timeseries</a>({ ...params }) -> HiddenLayerApi.RuntimeSecurityTrafficResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns an `interaction_count` series and a `detection_count` series, with one point for each UTC time bucket. A bucket with no data has the value 0. `detection_count` counts each detection, so one interaction can add more than 1. Each point key is the start of a calendar bucket, so the first key can be earlier than `start_timestamp`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.reporting.runtimeSecurity.interactions.traffic.timeseries({
+    start_timestamp: "2024-01-01T00:00:00Z",
+    end_timestamp: "2024-01-01T00:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.reporting.runtimeSecurity.interactions.TimeseriesTrafficRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TrafficClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Reporting RuntimeSecurity Interactions Traffic ControlActions
+<details><summary><code>client.reporting.runtimeSecurity.interactions.traffic.controlActions.<a href="/src/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/resources/controlActions/client/Client.ts">timeseries</a>({ ...params }) -> HiddenLayerApi.ControlActionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the `NONE`, `DETECT`, `REDACT`, and `BLOCK` series, in that order, with one point for each UTC time bucket. A bucket with no data has the value 0. The control action is the action that the integration applied. It can be different from the policy outcome, for example in monitor mode. An unknown action counts as `NONE`. An interaction with no control action is not counted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.reporting.runtimeSecurity.interactions.traffic.controlActions.timeseries({
+    start_timestamp: "2024-01-01T00:00:00Z",
+    end_timestamp: "2024-01-01T00:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `HiddenLayerApi.reporting.runtimeSecurity.interactions.traffic.TimeseriesControlActionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ControlActionsClient.RequestOptions` 
     
 </dd>
 </dl>

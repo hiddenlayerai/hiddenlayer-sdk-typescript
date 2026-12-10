@@ -23,8 +23,6 @@ export class RulePacksClient {
     }
 
     /**
-     * [BETA] This endpoint is not GA or Production ready and is subject to changes at any time. Breaking changes may occur.
-     *
      * Returns the latest version of each rule pack.
      *
      * @param {HiddenLayerApi.governance.ListRulePacksRequest} request

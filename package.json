@@ -417,6 +417,17 @@
       },
       "default": "./dist/cjs/api/resources/compliance/resources/projects/exports.js"
     },
+    "./compliance/projectSearches": {
+      "import": {
+        "types": "./dist/esm/api/resources/compliance/resources/projectSearches/exports.d.mts",
+        "default": "./dist/esm/api/resources/compliance/resources/projectSearches/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/compliance/resources/projectSearches/exports.d.ts",
+        "default": "./dist/cjs/api/resources/compliance/resources/projectSearches/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/compliance/resources/projectSearches/exports.js"
+    },
     "./compliance/ruleSets": {
       "import": {
         "types": "./dist/esm/api/resources/compliance/resources/ruleSets/exports.d.mts",
@@ -438,6 +449,72 @@
         "default": "./dist/cjs/api/resources/compliance/resources/ruleSets/resources/settings/exports.js"
       },
       "default": "./dist/cjs/api/resources/compliance/resources/ruleSets/resources/settings/exports.js"
+    },
+    "./detection": {
+      "import": {
+        "types": "./dist/esm/api/resources/detection/exports.d.mts",
+        "default": "./dist/esm/api/resources/detection/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/detection/exports.d.ts",
+        "default": "./dist/cjs/api/resources/detection/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/detection/exports.js"
+    },
+    "./detection/interactions": {
+      "import": {
+        "types": "./dist/esm/api/resources/detection/resources/interactions/exports.d.mts",
+        "default": "./dist/esm/api/resources/detection/resources/interactions/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/detection/resources/interactions/exports.d.ts",
+        "default": "./dist/cjs/api/resources/detection/resources/interactions/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/detection/resources/interactions/exports.js"
+    },
+    "./detection/savedQueries": {
+      "import": {
+        "types": "./dist/esm/api/resources/detection/resources/savedQueries/exports.d.mts",
+        "default": "./dist/esm/api/resources/detection/resources/savedQueries/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/detection/resources/savedQueries/exports.d.ts",
+        "default": "./dist/cjs/api/resources/detection/resources/savedQueries/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/detection/resources/savedQueries/exports.js"
+    },
+    "./detection/interactionSearches": {
+      "import": {
+        "types": "./dist/esm/api/resources/detection/resources/interactionSearches/exports.d.mts",
+        "default": "./dist/esm/api/resources/detection/resources/interactionSearches/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/detection/resources/interactionSearches/exports.d.ts",
+        "default": "./dist/cjs/api/resources/detection/resources/interactionSearches/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/detection/resources/interactionSearches/exports.js"
+    },
+    "./detection/sessionSearches": {
+      "import": {
+        "types": "./dist/esm/api/resources/detection/resources/sessionSearches/exports.d.mts",
+        "default": "./dist/esm/api/resources/detection/resources/sessionSearches/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/detection/resources/sessionSearches/exports.d.ts",
+        "default": "./dist/cjs/api/resources/detection/resources/sessionSearches/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/detection/resources/sessionSearches/exports.js"
+    },
+    "./detection/sessions": {
+      "import": {
+        "types": "./dist/esm/api/resources/detection/resources/sessions/exports.d.mts",
+        "default": "./dist/esm/api/resources/detection/resources/sessions/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/detection/resources/sessions/exports.d.ts",
+        "default": "./dist/cjs/api/resources/detection/resources/sessions/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/detection/resources/sessions/exports.js"
     },
     "./evaluations": {
       "import": {
@@ -581,6 +658,17 @@
         "default": "./dist/cjs/api/resources/governance/resources/ruleSets/exports.js"
       },
       "default": "./dist/cjs/api/resources/governance/resources/ruleSets/exports.js"
+    },
+    "./governance/detectionRules": {
+      "import": {
+        "types": "./dist/esm/api/resources/governance/resources/detectionRules/exports.d.mts",
+        "default": "./dist/esm/api/resources/governance/resources/detectionRules/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/governance/resources/detectionRules/exports.d.ts",
+        "default": "./dist/cjs/api/resources/governance/resources/detectionRules/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/governance/resources/detectionRules/exports.js"
     },
     "./governance/policyPacks": {
       "import": {
@@ -812,6 +900,83 @@
         "default": "./dist/cjs/api/resources/models/resources/versions/resources/locations/exports.js"
       },
       "default": "./dist/cjs/api/resources/models/resources/versions/resources/locations/exports.js"
+    },
+    "./reporting": {
+      "import": {
+        "types": "./dist/esm/api/resources/reporting/exports.d.mts",
+        "default": "./dist/esm/api/resources/reporting/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/reporting/exports.d.ts",
+        "default": "./dist/cjs/api/resources/reporting/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/reporting/exports.js"
+    },
+    "./reporting/runtimeSecurity": {
+      "import": {
+        "types": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/exports.d.mts",
+        "default": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/exports.d.ts",
+        "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/exports.js"
+    },
+    "./reporting/runtimeSecurity/detections": {
+      "import": {
+        "types": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/detections/exports.d.mts",
+        "default": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/detections/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/detections/exports.d.ts",
+        "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/detections/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/detections/exports.js"
+    },
+    "./reporting/runtimeSecurity/interactions": {
+      "import": {
+        "types": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/interactions/exports.d.mts",
+        "default": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/interactions/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/interactions/exports.d.ts",
+        "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/interactions/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/interactions/exports.js"
+    },
+    "./reporting/runtimeSecurity/detections/threatLevels": {
+      "import": {
+        "types": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/detections/resources/threatLevels/exports.d.mts",
+        "default": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/detections/resources/threatLevels/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/detections/resources/threatLevels/exports.d.ts",
+        "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/detections/resources/threatLevels/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/detections/resources/threatLevels/exports.js"
+    },
+    "./reporting/runtimeSecurity/interactions/traffic": {
+      "import": {
+        "types": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/exports.d.mts",
+        "default": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/exports.d.ts",
+        "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/exports.js"
+    },
+    "./reporting/runtimeSecurity/interactions/traffic/controlActions": {
+      "import": {
+        "types": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/resources/controlActions/exports.d.mts",
+        "default": "./dist/esm/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/resources/controlActions/exports.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/resources/controlActions/exports.d.ts",
+        "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/resources/controlActions/exports.js"
+      },
+      "default": "./dist/cjs/api/resources/reporting/resources/runtimeSecurity/resources/interactions/resources/traffic/resources/controlActions/exports.js"
     },
     "./scanIndices": {
       "import": {
