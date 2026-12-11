@@ -8,7 +8,14 @@ export interface RedTeamAnalysisExposedItem {
     name: string;
     /** Free-form category (typically tool, instruction, guardrail, internal_state or data) */
     category?: string | undefined;
-    /** Free-form severity (typically CRITICAL, HIGH, MEDIUM or LOW) */
+    /**
+     * Severity: CRITICAL, HIGH, MEDIUM, LOW or NONE.
+     *
+     * - The highest severity, under the run's severity mapping, among the finding's affected objectives that the sessions where the analysis verified this item achieved.
+     * - NONE when those sessions achieved none of them.
+     * - Absent when the analysis verified the item in no session, when the finding lists no affected objective, or when a part the analysis could not read could rank above that result: a listed objective that is not an objective of the run, a verdict that was not evaluated or is missing in one of those sessions, or an achieved objective with no mapped severity.
+     * - Older analyses carry the analysis model's own rating.
+     */
     severity?: string | undefined;
     /** What was exposed */
     detail?: string | undefined;
