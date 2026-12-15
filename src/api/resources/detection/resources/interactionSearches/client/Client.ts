@@ -36,7 +36,7 @@ export class InteractionSearchesClient {
      * **Available CEL fields include:**
      * - `metadata.session_id`, `metadata.model`, `metadata.provider`, `metadata.requester_id`
      * - `message.message_id`, `message.role`
-     * - `message.evaluation.action`, `message.evaluation.policy_id`
+     * - `message.evaluation.action`, `message.evaluation.policy_id` (deprecated)
      * - `message.timestamp.value`, `message.timestamp.origin`
      *
      * @param {HiddenLayerApi.detection.InteractionSearchRequest} request
