@@ -8,8 +8,10 @@ export interface InteractionEvaluationProjectContext {
     project_id: string;
     /** A custom alias for the Project. */
     project_alias?: string | undefined;
-    /** The unique identifier for the Policy applied to this interaction. */
+    /** The unique identifier for the Policy Pack applied to this interaction. */
+    policy_pack_id: string;
+    /** Deprecated - use policy_pack_id. The unique identifier for the Policy applied to this interaction. */
     policy_id: string;
-    /** The unique identifier for the Configuration used during evaluation. */
+    /** Deprecated - use policy_pack_id. The unique identifier for the Configuration used during evaluation. */
     configuration_id: string;
 }

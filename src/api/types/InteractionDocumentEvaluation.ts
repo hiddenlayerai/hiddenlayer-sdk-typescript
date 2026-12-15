@@ -18,7 +18,7 @@ export interface InteractionDocumentEvaluation {
     effective_action?: HiddenLayerApi.RuntimeAction | undefined;
     /** The protection mode that was in effect during evaluation. */
     protection_mode?: HiddenLayerApi.ProtectionMode | undefined;
-    /** Identifier of the policy that was applied. */
+    /** Deprecated - Policy Packs replace Policies. Identifier of the policy that was applied. */
     policy_id?: string | undefined;
     /** Identifier of the ruleset used for evaluation. */
     ruleset_id?: string | undefined;

@@ -4,7 +4,7 @@
  * A policy applied to interactions within a session.
  */
 export interface SessionPolicy {
-    /** The identifier of the policy that was applied. */
+    /** Deprecated - Policy Packs replace Policies. The identifier of the policy that was applied. */
     policy_id: string;
     /** The human-readable name of the policy. */
     policy_name?: string | undefined;
