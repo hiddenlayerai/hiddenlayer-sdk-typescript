@@ -4,7 +4,7 @@
 
 This library provides access to the HiddenLayer REST API from server-side TypeScript or JavaScript. The REST API documentation is on [dev.hiddenlayer.ai](https://dev.hiddenlayer.ai); every method of this library is in [reference.md](reference.md).
 
-Upgrading from 3.x? [docs/BREAKING_CHANGES_v4.0.0.md](docs/BREAKING_CHANGES_v4.0.0.md) lists every change.
+Upgrading from 5.x? [docs/BREAKING_CHANGES_v6.0.0.md](docs/BREAKING_CHANGES_v6.0.0.md) lists every change. The guides for earlier major versions are in [docs/](docs/).
 
 ## Installation
 
