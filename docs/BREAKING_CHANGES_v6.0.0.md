@@ -1,6 +1,6 @@
 # Breaking API Changes: v5.x → v6.0.0
 
-v6.0.0 follows a change to the API specification. The client, its options and the model and community scanners stay, and every method v5.0.0 had keeps its name and path. What changes is the type of the Runtime evaluation outcome's action and of its detections' risk level, the triage severity type, the requests and responses of the compliance project, rule set and rule set settings methods, and the settings on a governance policy pack. `interactions.analyze` and `promptAnalyzer.create` are deprecated.
+v6.0.0 follows a change to the API specification. The client, its options and the model and community scanners stay, and every method v5.0.0 had keeps its name and path. What changes is the type of the Runtime evaluation outcome's action and of its detections' risk level, the triage severity type, the requests and responses of the compliance project, rule set and rule set settings methods, and the settings on a governance policy pack. `BLOCK` handling changes too: see [Runtime evaluation](#runtime-evaluation). `interactions.analyze` and `promptAnalyzer.create` are deprecated.
 
 ## Contents
 
@@ -70,7 +70,7 @@ const issues = await client.triage.issues.list({
 
 ## Compliance projects
 
-- `compliance.projects.get` returns `HiddenLayerApi.GetProjectItem` (v5.x: `HiddenLayerApi.compliance.GetProjectsResponse`, which was `GetProjectItem` with `is_default`). `GetProjectItem` now has `is_default` itself, so the fields are the same; only the type name changes. `compliance.GetProjectsResponse` and `IsDefaultProject` are removed.
+- `compliance.projects.get` returns `HiddenLayerApi.GetProjectItem` (v5.x: `HiddenLayerApi.compliance.GetProjectsResponse`, which was `GetProjectItem` with `is_default`). `GetProjectItem` now has `is_default` itself, so it replaces `GetProjectsResponse`; its other field changes follow. `compliance.GetProjectsResponse` and `IsDefaultProject` are removed.
 - `tags` and `assets` are removed from the `create` and `update` requests and from `GetProjectItem`, and `HiddenLayerApi.AssetId` with them. `tags` was deprecated: read `system_annotations`.
 - `list` no longer takes `q`. Filter with `name` or the new `alias`, each `{ eq }` or `{ contains }` and matched without regard to case.
 - `risk_level`, which is deprecated, is typed `HiddenLayerApi.ProjectRiskLevel`, `"low" | "medium" | "high"`, on `create`, `update` and `GetProjectItem`. v5.x's `ProjectDetails.RiskLevel` and `GetProjectItem.RiskLevel` also accepted any string; both are removed.
@@ -94,6 +94,7 @@ The 6.0.0 documentation of `update` says that it replaces `project_alias`, `esca
 - `create` and `update` take `HiddenLayerApi.RuleSetRequest` (v5.x: `RuleSetDetails`): `name`, and optional `description`, `tags` and the new `establish_as_baseline`. They no longer accept the fields the server sets: `created_at`, `created_by`, `modified_at`, `modified_by`, `is_editable` and `is_established`. `description` is optional (v5.x: required).
 - `create` returns `HiddenLayerApi.RuleSetId`, `{ rule_set_id }`, instead of the rule set (`GetRuleSetItem`); call `ruleSets.get` to read the rest. `update` returns `RuleSetId` (v5.x: `void`) and `delete` returns `Record<string, unknown>` (v5.x: `void`).
 - `list` no longer takes `q`; filter with `name`.
+- `create` no longer throws `HiddenLayerApi.UnprocessableEntityError`: a 422 is a `HiddenLayerError` with `statusCode` 422. `delete` no longer throws `HiddenLayerApi.NotFoundError`: the 6.0.0 documentation says an ID that does not exist returns 200. A 409 from `delete`, when a project uses the rule set, is a `HiddenLayerApi.ConflictError`.
 - On responses, `RuleSetDetails.tags` and `GetRuleSetItem.settings` are always present (v5.x: optional), and `created_by` and `modified_by` are `string | undefined` (v5.x: also `null`).
 
 ```typescript
@@ -110,7 +111,7 @@ The 6.0.0 documentation says that `update` replaces `name`, `description` and `t
 
 ## Rule set settings
 
-- `compliance.ruleSets.settings.update` takes `"If-Unmodified-Since"`, an HTTP date such as `Sat, 29 Oct 1994 19:43:31 GMT`, instead of `"If-Match"`, an entity tag. It no longer throws `HiddenLayerApi.PreconditionFailedError`: a 412 is a `HiddenLayerError` with `statusCode` 412, and a 409 is a `HiddenLayerApi.ConflictError`. `PreconditionFailedErrorBody` is removed.
+- `compliance.ruleSets.settings.update` takes `"If-Unmodified-Since"`, an HTTP date such as `Sat, 29 Oct 1994 19:43:31 GMT`, instead of `"If-Match"`, an entity tag. It no longer throws `HiddenLayerApi.PreconditionFailedError`. The 6.0.0 documentation answers an `"If-Unmodified-Since"` that isn't the settings' last modification time with a 409, a `HiddenLayerApi.ConflictError`. `PreconditionFailedError` is still exported, because `projects.update` and `ruleSets.update` still throw it, so a check for it around `settings.update` compiles but never matches. `PreconditionFailedErrorBody` is removed.
 - `settings.create` and `settings.update` return `HiddenLayerApi.UpsertRuleSetSettingsResult`, `{ rule_set_id, settings_id }`. In v5.x, `create` returned `SettingsId`, `{ settings_id }`, and `update` returned `void`. `settings.delete` returns `Record<string, unknown>` (v5.x: `void`).
 - `overlay` on `settings.list` and `settings.get` is typed `HiddenLayerApi.SettingsOverlay`, `"defaults" | "constraints"` (v5.x: `string`).
 - `settings.get` takes an optional `"If-None-Match"`. `settings.list` is no longer deprecated.
@@ -146,6 +147,7 @@ The policy pack methods (`governance.policyPacks.list`, `create`, `recommendatio
 ## Other changes
 
 - `scans.upload.start` no longer requires `model_name` and `model_version`.
+- `SsoIntegrationSamlV2`, which the `ssoIntegrations` methods return, has a new required `request_signing` (`HiddenLayerApi.SsoIntegrationRequestSigning`), so an object literal typed as `SsoIntegrationSamlV2`, as in a test, needs it.
 - `HiddenLayerApi.ContentTooLargeError`'s `body` is typed `unknown` (v5.x: `HiddenLayerApi.ProblemDetailsV2`). The beta `evaluations.redTeamV2.create` and `evaluations.redTeamV2.simulated` throw it, as does the new `detection.interactions.create`.
 
 ## New APIs
@@ -155,13 +157,14 @@ v6.0.0 adds the `client.detection` and `client.reporting` resources, `compliance
 ## Migration checklist
 
 - [ ] Replace `HiddenLayerApi.InteractionEvaluationOutcome.Action` with `HiddenLayerApi.RuntimeAction`, and `HiddenLayerApi.TriageSeverity` with `HiddenLayerApi.ThreatLevel`.
-- [ ] Add `policy_pack_id` to `InteractionEvaluationResponse` objects built in tests.
+- [ ] Add `policy_pack_id` to `InteractionEvaluationResponse` objects, and `request_signing` to `SsoIntegrationSamlV2` objects, built in tests.
 - [ ] Stop the interaction, rather than forwarding `outcome.effective_interaction`, when `outcome.action` is `BLOCK`.
 - [ ] Type the result of `compliance.projects.get` as `HiddenLayerApi.GetProjectItem`.
 - [ ] Remove `tags`, `assets` and `q` from compliance project calls, and `q` and the fields the server sets from compliance rule set calls.
 - [ ] Pass a project's `risk_level` as `"low"`, `"medium"` or `"high"`.
-- [ ] Send every field to keep when you update a compliance project or rule set.
+- [ ] To keep them, send `project_alias`, `escalation_details` and `risk_level` when you update a compliance project, and `description` and `tags` when you update a rule set.
 - [ ] Read only `rule_set_id` from `compliance.ruleSets.create`, and get the rule set for the rest.
-- [ ] Send `"If-Unmodified-Since"` instead of `"If-Match"` to `compliance.ruleSets.settings.update`.
+- [ ] Send `"If-Unmodified-Since"` instead of `"If-Match"` to `compliance.ruleSets.settings.update`, and detect a conflicting edit as `HiddenLayerApi.ConflictError`: `instanceof PreconditionFailedError` still compiles but no longer matches.
+- [ ] Detect a 422 from `compliance.ruleSets.create` by `statusCode`, and a rule set in use by `ConflictError` from `delete`, which no longer throws `NotFoundError`.
 - [ ] Pass `overlay` as `"defaults"` or `"constraints"`.
 - [ ] Stop reading `json_schema` from `PolicyPack.settings`.

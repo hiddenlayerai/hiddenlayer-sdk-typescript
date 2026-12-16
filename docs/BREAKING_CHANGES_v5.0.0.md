@@ -16,7 +16,7 @@ const location: string = report.inventory.requested_scan_location ?? "";
 
 ## Also from 4.3.0
 
-4.3.0 changed the scan result types to match what the API returns. It was released as a minor version, so a `^4.2.0` range in `package.json` already installs it; code still on 4.2.x or earlier meets these changes on the way to 5.0.0.
+4.3.0 changed the scan result types to match what the API returns. It was released as a minor version, so a `^4.2.0` range in `package.json` already installs it; code still on 4.2.x meets these changes on the way to 5.0.0. From 4.0.x or 4.1.x, also see the 4.1.0 and 4.2.0 entries in [CHANGELOG.md](../CHANGELOG.md): 4.1.0 removed the `OauthScope` type, and 4.2.0 replaced `RedTeamRunOutcome.RunStatus` with `RedTeamRunStatus`.
 
 ### SARIF export
 
@@ -50,7 +50,7 @@ On the deprecated `models.cards.list`, `ModelCardV4.model_scan_severity` is rena
 
 ### Hugging Face token
 
-`client.modelScanner.scanHuggingFaceModel` with `hfToken: true` sends the Hugging Face token configured on the machine: `HF_TOKEN`, then `HUGGING_FACE_HUB_TOKEN`, then the file `hf auth login` saves (`HF_TOKEN_PATH`, else `$HF_HOME/token`). 4.2.x sent no token, so a private or gated repository failed as an anonymous request. With `hfToken: true` and no token configured, the scan now rejects before it downloads anything. Leave `hfToken` out to scan a public repository without a token.
+`client.modelScanner.scanHuggingFaceModel` with `hfToken: true` sends the Hugging Face token configured on the machine: `HF_TOKEN`, then `HUGGING_FACE_HUB_TOKEN`, then the file `hf auth login` saves (`HF_TOKEN_PATH`, else `$HF_HOME/token`, where `HF_HOME` defaults to `$XDG_CACHE_HOME/huggingface` or `~/.cache/huggingface`). 4.2.x sent no token, so a private or gated repository failed as an anonymous request. With `hfToken: true` and no token configured, the scan now rejects before it downloads anything. Leave `hfToken` out to scan a public repository without a token.
 
 ## Migration checklist
 
@@ -59,3 +59,4 @@ On the deprecated `models.cards.list`, `ModelCardV4.model_scan_severity` is rena
 - [ ] From 4.2.x or earlier: handle `undefined` in the `ScanDetectionV3` fields `risk`, `likelihood`, `impact`, `owasp`, `cve`, `cwe` and `cwe_href`, and in `ScanFileResultV3.end_time`.
 - [ ] From 4.2.x or earlier: read `model_scanner_severity` and `ModelCardV4.ModelScannerSeverity` on model cards.
 - [ ] From 4.2.x or earlier: configure a Hugging Face token where a scan passes `hfToken: true`, or leave `hfToken` out for public repositories.
+- [ ] From 4.0.x or 4.1.x: also apply the 4.1.0 and 4.2.0 changes in [CHANGELOG.md](../CHANGELOG.md).
