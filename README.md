@@ -105,7 +105,7 @@ A non-success status code throws a `HiddenLayerError`, or the subclass the API d
 import { HiddenLayerError } from "@hiddenlayerai/hiddenlayer-sdk";
 
 try {
-    await client.scans.results.retrieveSummary({ scan_id: "scan-id" });
+    await client.scans.results.retrieveSummary({ scan_id: "00000000-0000-0000-0000-000000000000" }); // no such scan
 } catch (err) {
     if (err instanceof HiddenLayerError) {
         console.log(err.statusCode, err.body);
@@ -134,13 +134,13 @@ for await (const scan of await client.scans.jobs.list()) {
 ```ts
 const client = new HiddenLayer({ maxRetries: 0, timeoutInSeconds: 20 });
 
-await client.scans.results.retrieveSummary({ scan_id: "scan-id" }, { maxRetries: 5, timeoutInSeconds: 5 });
+await client.scans.results.retrieveSummary({ scan_id: scanId }, { maxRetries: 5, timeoutInSeconds: 5 });
 ```
 
 ## Raw responses
 
 ```ts
-const { data, rawResponse } = await client.scans.results.retrieveSummary({ scan_id: "scan-id" }).withRawResponse();
+const { data, rawResponse } = await client.scans.results.retrieveSummary({ scan_id: scanId }).withRawResponse();
 console.log(rawResponse.headers.get("x-request-id"));
 console.log(data.status);
 ```
