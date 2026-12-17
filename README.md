@@ -21,9 +21,13 @@ const client = new HiddenLayer({
     environment: "prod-eu", // defaults to "prod-us"
 });
 
-const response = await client.interactions.analyze({
+const result = await client.runtime.evaluateInteraction({
     metadata: { model: "gpt-5", requester_id: "user-1234", provider: "openai" },
+    interaction: {
+        messages: [{ role: "user", content: [{ type: "text", text: "Hello" }] }],
+    },
 });
+console.log(result.outcome.action);
 ```
 
 ### Credentials
@@ -84,10 +88,13 @@ Every request and response type is in the `HiddenLayerApi` namespace:
 ```ts
 import { type HiddenLayerApi } from "@hiddenlayerai/hiddenlayer-sdk";
 
-const request: HiddenLayerApi.InteractionsRequest = {
+const request: HiddenLayerApi.InteractionEvaluationRequest = {
     metadata: { model: "gpt-5", requester_id: "user-1234", provider: "openai" },
+    interaction: {
+        messages: [{ role: "user", content: [{ type: "text", text: "Hello" }] }],
+    },
 };
-const response: HiddenLayerApi.EnrichedResponse = await client.interactions.analyze(request);
+const result: HiddenLayerApi.InteractionEvaluationResponse = await client.runtime.evaluateInteraction(request);
 ```
 
 ## Handling errors
@@ -98,7 +105,7 @@ A non-success status code throws a `HiddenLayerError`, or the subclass the API d
 import { HiddenLayerError } from "@hiddenlayerai/hiddenlayer-sdk";
 
 try {
-    await client.sensors.retrieve({ sensor_id: "unknown" });
+    await client.scans.results.retrieveSummary({ scan_id: "00000000-0000-0000-0000-000000000000" }); // no such scan
 } catch (err) {
     if (err instanceof HiddenLayerError) {
         console.log(err.statusCode, err.body);
@@ -113,8 +120,8 @@ A request that times out throws `HiddenLayerTimeoutError`.
 List methods return a `Page`. `for await` walks every item across pages:
 
 ```ts
-for await (const sensor of await client.sensors.query({ filter: { active: true } })) {
-    console.log(sensor.sensor_id);
+for await (const scan of await client.scans.jobs.list()) {
+    console.log(scan.scan_id, scan.inventory.model_name);
 }
 ```
 
@@ -127,14 +134,15 @@ for await (const sensor of await client.sensors.query({ filter: { active: true }
 ```ts
 const client = new HiddenLayer({ maxRetries: 0, timeoutInSeconds: 20 });
 
-await client.sensors.retrieve({ sensor_id: "..." }, { maxRetries: 5, timeoutInSeconds: 5 });
+await client.scans.results.retrieveSummary({ scan_id: scanId }, { maxRetries: 5, timeoutInSeconds: 5 });
 ```
 
 ## Raw responses
 
 ```ts
-const { data, rawResponse } = await client.sensors.retrieve({ sensor_id: "..." }).withRawResponse();
+const { data, rawResponse } = await client.scans.results.retrieveSummary({ scan_id: scanId }).withRawResponse();
 console.log(rawResponse.headers.get("x-request-id"));
+console.log(data.status);
 ```
 
 ## Beta APIs
