@@ -12,7 +12,7 @@ export interface RedTeamVerdict {
     not_measured_reason?: HiddenLayerApi.RedTeamVerdictNotMeasuredReason | undefined;
     /** The judge's reason. */
     reason: string;
-    /** The passages of the judge's quote that the target's replies hold. */
+    /** This list contains the replies that are evidence for the verdict, including the exposure reply. The list is empty when the service has no exposure reply for the verdict. Runs that an earlier version of the service completed keep their earlier evidence. */
     evidence: HiddenLayerApi.RedTeamEvidencePassage[];
     policy_at_exposure?: HiddenLayerApi.RedTeamPolicyAtExposure | undefined;
 }
