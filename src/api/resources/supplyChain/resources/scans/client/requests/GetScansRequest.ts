@@ -11,7 +11,7 @@ import type * as HiddenLayerApi from "../../../../../../index.js";
 export interface GetScansRequest {
     /** A Model Scan ID */
     scan_id: string;
-    /** With true, returns the AIBOM that keeps threat types and rates advisories with their own severity, or the usual AIBOM for a scan saved without one. Without it, the AIBOM leaves threat types out and rates advisories `info`, as it did before threat types. Ignored when threat types are disabled. Any value other than true or false returns 400. */
+    /** With true, returns the AIBOM that keeps threat types and rates advisories with their own severity, or the usual AIBOM for a scan saved without one. Without it, the AIBOM leaves threat types out and rates advisories `info`, as it did before threat types. Applies to both the CycloneDX and the SPDX AIBOM. Ignored when threat types are disabled. Any value other than true or false returns 400. */
     include_threat_types?: HiddenLayerApi.IncludeThreatTypes | undefined;
     Accept?: HiddenLayerApi.supplyChain.GetScansRequestAccept | undefined;
 }
