@@ -17,7 +17,85 @@ describe("ScansClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { key: "value" };
+        const rawResponseBody = {
+            bomFormat: "CycloneDX",
+            specVersion: "1.6",
+            serialNumber: "urn:uuid:9b0c4f7e-6d2a-4f3b-8a1e-2c5d7e9f0a13",
+            version: 1,
+            metadata: {
+                timestamp: "2026-12-01T17:02:19Z",
+                tools: {
+                    components: [
+                        {
+                            type: "application",
+                            supplier: { name: "HiddenLayer", url: ["https://hiddenlayer.com"] },
+                            name: "Model Scanner",
+                            version: "26.12.0",
+                            properties: [{ name: "schemaVersion", value: "3.2.0" }],
+                        },
+                    ],
+                },
+                component: {
+                    type: "machine-learning-model",
+                    name: "fraud-classifier",
+                    version: "1",
+                    properties: [
+                        { name: "requestedScanLocation", value: "Local Model Upload" },
+                        { name: "hiddenlayer:scan:fileLocation", value: "file://model.pkl" },
+                    ],
+                },
+                properties: [
+                    { name: "status", value: "done" },
+                    { name: "scanStartTime", value: "2026-12-01T17:02:08Z" },
+                    { name: "scanEndTime", value: "2026-12-01T17:02:19Z" },
+                    { name: "hiddenlayer:scan:severity", value: "high" },
+                ],
+            },
+            components: [
+                {
+                    type: "file",
+                    name: "model.pkl",
+                    "bom-ref": "model.pkl",
+                    properties: [
+                        { name: "fileType", value: "pickle" },
+                        { name: "status", value: "done" },
+                        { name: "hiddenlayer:file:sizeBytes", value: "2048" },
+                    ],
+                    hashes: [
+                        { alg: "SHA-256", content: "1b3ec237f020dd312ebf05a7f5db668eebac942d13c9c40e885e09805c35cff5" },
+                    ],
+                },
+            ],
+            vulnerabilities: [
+                {
+                    id: "PICKLE_0055_202408",
+                    "bom-ref": "3b6fa25a-1af4-450f-90ee-402c3a826f5a",
+                    detail: "This detection rule was triggered by the presence of a function or library that can be used to execute code",
+                    description: "Arbitrary Code Execution",
+                    ratings: [{ severity: "high" }],
+                    cwes: [502],
+                    references: [
+                        {
+                            id: "AML.T0010",
+                            source: { url: "https://atlas.mitre.org/techniques/AML.T0010", name: "MITRE" },
+                        },
+                        {
+                            id: "AML.TA0004",
+                            source: { url: "https://atlas.mitre.org/tactics/AML.TA0004", name: "MITRE" },
+                        },
+                    ],
+                    affects: [{ ref: "model.pkl" }],
+                },
+                {
+                    id: "PICKLE_ADVISORY_0001",
+                    "bom-ref": "aaaaaa00-0000-0000-0000-000000000001",
+                    detail: "Pickle files can run code when they are loaded",
+                    description: "Unsafe Format",
+                    ratings: [{ severity: "info" }],
+                    affects: [{ ref: "model.pkl" }],
+                },
+            ],
+        };
 
         server
             .mockEndpoint()
@@ -34,6 +112,113 @@ describe("ScansClient", () => {
     });
 
     test("get (2)", async () => {
+        const server = mockServerPool.createServer();
+        mockHiddenLayerOAuth(server);
+
+        const client = new HiddenLayerClient({
+            maxRetries: 0,
+            clientId: "test_client_id",
+            clientSecret: "test_client_secret",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            bomFormat: "CycloneDX",
+            specVersion: "1.6",
+            serialNumber: "urn:uuid:9b0c4f7e-6d2a-4f3b-8a1e-2c5d7e9f0a13",
+            version: 1,
+            metadata: {
+                timestamp: "2026-12-01T17:02:19Z",
+                tools: {
+                    components: [
+                        {
+                            type: "application",
+                            supplier: { name: "HiddenLayer", url: ["https://hiddenlayer.com"] },
+                            name: "Model Scanner",
+                            version: "26.12.0",
+                            properties: [{ name: "schemaVersion", value: "3.2.0" }],
+                        },
+                    ],
+                },
+                component: {
+                    type: "machine-learning-model",
+                    name: "fraud-classifier",
+                    version: "1",
+                    properties: [
+                        { name: "requestedScanLocation", value: "Local Model Upload" },
+                        { name: "hiddenlayer:scan:fileLocation", value: "file://model.pkl" },
+                    ],
+                },
+                properties: [
+                    { name: "status", value: "done" },
+                    { name: "scanStartTime", value: "2026-12-01T17:02:08Z" },
+                    { name: "scanEndTime", value: "2026-12-01T17:02:19Z" },
+                    { name: "hiddenlayer:scan:severity", value: "high" },
+                ],
+            },
+            components: [
+                {
+                    type: "file",
+                    name: "model.pkl",
+                    "bom-ref": "model.pkl",
+                    properties: [
+                        { name: "fileType", value: "pickle" },
+                        { name: "status", value: "done" },
+                        { name: "hiddenlayer:file:sizeBytes", value: "2048" },
+                    ],
+                    hashes: [
+                        { alg: "SHA-256", content: "1b3ec237f020dd312ebf05a7f5db668eebac942d13c9c40e885e09805c35cff5" },
+                    ],
+                },
+            ],
+            vulnerabilities: [
+                {
+                    id: "PICKLE_0055_202408",
+                    "bom-ref": "3b6fa25a-1af4-450f-90ee-402c3a826f5a",
+                    detail: "This detection rule was triggered by the presence of a function or library that can be used to execute code",
+                    description: "Arbitrary Code Execution",
+                    ratings: [{ severity: "high" }],
+                    cwes: [502],
+                    references: [
+                        {
+                            id: "AML.T0010",
+                            source: { url: "https://atlas.mitre.org/techniques/AML.T0010", name: "MITRE" },
+                        },
+                        {
+                            id: "AML.TA0004",
+                            source: { url: "https://atlas.mitre.org/tactics/AML.TA0004", name: "MITRE" },
+                        },
+                    ],
+                    affects: [{ ref: "model.pkl" }],
+                    properties: [{ name: "hiddenlayer:threatType", value: "malicious" }],
+                },
+                {
+                    id: "PICKLE_ADVISORY_0001",
+                    "bom-ref": "aaaaaa00-0000-0000-0000-000000000001",
+                    detail: "Pickle files can run code when they are loaded",
+                    description: "Unsafe Format",
+                    ratings: [{ severity: "low" }],
+                    affects: [{ ref: "model.pkl" }],
+                    properties: [{ name: "hiddenlayer:threatType", value: "advisory" }],
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/supply-chain/v3/scans/00000000-0000-0000-0000-000000000000")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.supplyChain.scans.get({
+            scan_id: "00000000-0000-0000-0000-000000000000",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get (3)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -61,7 +246,7 @@ describe("ScansClient", () => {
         }).rejects.toThrow(HiddenLayerApi.BadRequestError);
     });
 
-    test("get (3)", async () => {
+    test("get (4)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
@@ -89,7 +274,7 @@ describe("ScansClient", () => {
         }).rejects.toThrow(HiddenLayerApi.NotFoundError);
     });
 
-    test("get (4)", async () => {
+    test("get (5)", async () => {
         const server = mockServerPool.createServer();
         mockHiddenLayerOAuth(server);
 
